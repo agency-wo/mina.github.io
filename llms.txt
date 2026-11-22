@@ -3,7 +3,7 @@
 > Family-owned watch shop and repair workshop in Durrës, Albania, open since 2009.
 > We sell brand-new watches from €50 to €249 (4,600 to 23,000 Lek) across 15
 > brands: Navimarine, Philippe Lauren, Daniel Klein, Hislon, Casio, Bigotti, Cortébert,
-> Belonni, Citizen, Lorus, POLOTIME, Pulsar, Romanson, Starking. Every watch carries a
+> Belonni, Citizen, Lorus, Lotus, POLOTIME, Pulsar, Romanson, Starking. Every watch carries a
 > 1-year guarantee, and you pay the courier on delivery anywhere in Albania with 30 days to
 > return it. We also offer expert watch repair, battery replacement, strap fitting,
 > crystal replacement and key cutting. Most services are done while you wait, with no
@@ -21,11 +21,11 @@ The site is trilingual: English (/en/), Albanian (/sq/), Italian (/it/).
 
 ## Brand pages
 
-- [Navimarine](https://watch.al/en/shop/brand/navimarine.html), [Daniel Klein](https://watch.al/en/shop/brand/daniel-klein.html), [Hislon](https://watch.al/en/shop/brand/hislon.html), [Philippe Lauren](https://watch.al/en/shop/brand/philippe-lauren.html), [Bigotti](https://watch.al/en/shop/brand/bigotti.html), [Cortébert](https://watch.al/en/shop/brand/cortebert.html), [Pulsar](https://watch.al/en/shop/brand/pulsar.html), [POLOTIME](https://watch.al/en/shop/brand/polotime.html)
+- [Navimarine](https://watch.al/en/shop/brand/navimarine.html), [Daniel Klein](https://watch.al/en/shop/brand/daniel-klein.html), [Hislon](https://watch.al/en/shop/brand/hislon.html), [Philippe Lauren](https://watch.al/en/shop/brand/philippe-lauren.html), [Bigotti](https://watch.al/en/shop/brand/bigotti.html), [Cortébert](https://watch.al/en/shop/brand/cortebert.html), [Pulsar](https://watch.al/en/shop/brand/pulsar.html), [POLOTIME](https://watch.al/en/shop/brand/polotime.html), [Casio](https://watch.al/en/shop/brand/casio.html), [Citizen](https://watch.al/en/shop/brand/citizen.html)
 
 ## Contact and visit
 
-- Address: Rruga Aleksander Goga, Durrës 2001, Albania
+- Address: Rruga Aleksander Goga, Durrës 2002, Albania
 - Hours: Monday to Saturday, 08:30 to 20:30. Closed Sunday.
 - Phone calls (answered in Albanian): +355 67 636 0510
 - WhatsApp (English, Italian): +355 67 571 6090

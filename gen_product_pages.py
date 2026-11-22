@@ -1204,7 +1204,7 @@ def build_biz_ld(lang):
         "email": "iglisi@watch.al", "image": "https://watch.al/og-image.png?v=2",
         "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": "Rruga Aleksander Goga",
-                    "addressLocality": "Durrës", "postalCode": "2001",
+                    "addressLocality": "Durrës", "postalCode": "2002",
                     "addressCountry": "AL"},
         # No aggregateRating here on purpose. The 5.0 rating is a real Google
         # Business Profile rating, but Google does not permit a business to mark up
