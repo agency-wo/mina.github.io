@@ -13,7 +13,7 @@ Rules:
    visible-content rule; the GSC incident taught us to never let them diverge).
  - Counts and the price range are computed from watches.json at build time so the
    copy can never go stale.
- - Facts only: COD, free 3-7 day delivery, 1-year guarantee, 30-day in-store
+ - Facts only: COD, free delivery (usually 1 to 2 days), 1-year guarantee, 30-day in-store
    returns, Mon-Sat 8:30-20:30, Rruga Aleksander Goga. All owner-established.
  - The SEO prose block is below the grid. "Nothing is ever added above it" used to be
    written here as an absolute and it was already false when it was written: #newArrivals
@@ -54,7 +54,7 @@ COPY = {
             ("Can I order a watch online in Albania?",
              "Yes. Pick a watch on this page and message us on WhatsApp at " + phone("en")["wa_text"] + ". We "
              "deliver anywhere in Albania with cash on delivery, so you pay when the watch "
-             "arrives. Delivery is free and normally takes 3 to 7 days."),
+             "arrives. Delivery is free and usually takes 1 to 2 days."),
             ("Do you deliver watches to Tirana?",
              "Yes, and to every other city. Orders go out to Tirana, Shkodër, Vlorë, Elbasan, "
              "Korçë and the rest of Albania with cash on delivery. You can also reserve a watch "
@@ -103,7 +103,7 @@ COPY = {
             ("Posso ordinare un orologio online in Albania?",
              "Sì. Scegliete un orologio in questa pagina e scriveteci su WhatsApp al " + phone("it")["wa_text"] +
              ". Consegniamo in tutta l'Albania con pagamento alla consegna, quindi pagate "
-             "quando l'orologio arriva. La consegna è gratuita e richiede di norma da 3 a 7 giorni."),
+             "quando l'orologio arriva. La consegna è gratuita e richiede di solito da 1 a 2 giorni."),
             ("Consegnate orologi a Tirana?",
              "Sì, e in ogni altra città. Gli ordini partono per Tirana, Scutari, Valona, Elbasan, "
              "Coriza e il resto dell'Albania con pagamento alla consegna. Potete anche riservare "
@@ -151,7 +151,7 @@ COPY = {
             ("A mund të porosis një orë online në Shqipëri?",
              "Po. Zgjidhni një orë në këtë faqe dhe na shkruani në WhatsApp në " + phone("sq")["wa_text"] + ". "
              "Dërgojmë kudo në Shqipëri me pagesë në dorëzim, pra paguani kur ora të mbërrijë. "
-             "Dërgesa është falas dhe zakonisht zgjat 3 deri në 7 ditë."),
+             "Dërgesa është falas dhe zakonisht zgjat 1 deri në 2 ditë."),
             ("A dërgoni orë në Tiranë?",
              "Po, dhe në çdo qytet tjetër. Porositë nisen për në Tiranë, Shkodër, Vlorë, Elbasan, "
              "Korçë dhe pjesën tjetër të Shqipërisë me pagesë në dorëzim. Mund të rezervoni një "

@@ -175,7 +175,7 @@ LANGS = {
         "buy_items": [
             "1-year guarantee on every watch we sell.",
             "Cash on delivery anywhere in Albania, including Tirana.",
-            "Free delivery, normally 3 to 7 days.",
+            "Free delivery, usually 1 to 2 days.",
             "30 days to return it in store if it is not right.",
             "Try it on first at our workshop on Rruga Aleksander Goga, Durrës.",
         ],
@@ -232,7 +232,7 @@ LANGS = {
         "buy_items": [
             "Garanzia di 1 anno su ogni orologio che vendiamo.",
             "Pagamento alla consegna in tutta l’Albania, Tirana inclusa.",
-            "Consegna gratuita, normalmente da 3 a 7 giorni.",
+            "Consegna gratuita, di solito da 1 a 2 giorni.",
             "30 giorni per restituirlo in negozio se non va bene.",
             "Provalo prima nel nostro laboratorio in Rruga Aleksander Goga, Durazzo.",
         ],
@@ -289,7 +289,7 @@ LANGS = {
         "buy_items": [
             "Garanci 1-vjeçare për çdo orë që shesim.",
             "Pagesë në dorëzim kudo në Shqipëri, përfshirë Tiranën.",
-            "Dërgesa falas, zakonisht 3 deri në 7 ditë.",
+            "Dërgesa falas, zakonisht 1 deri në 2 ditë.",
             "30 ditë për ta kthyer në dyqan nëse nuk ju përshtatet.",
             "Provojeni fillimisht në punishten tonë në Rrugën Aleksander Goga, Durrës.",
         ],
@@ -399,19 +399,25 @@ def build_img_html(w, lang, cfg):
     )
 
 
+# The courier time outside Durres in days, (min, max). The owner's figure, 2026-11-23:
+# usually 1 to 2 days. It is published as Offer.shippingDetails.deliveryTime.transitTime
+# on every product page, and the first RISK point and the "Free delivery" buy item say
+# the same thing in words, so the three change together.
+TRANSIT_DAYS = (1, 2)
+
 # Risk reversal. Every line compresses that language's own shop/delivery.html and must
 # never outrun it. Glyphs are the three shop_bits.DELIVERY_BAR already uses, so the site
 # speaks one visual language; fa-truck and fa-undo are NOT in the subsetted font.
 RISK = {
-    "en": {"points": [("fas fa-store", "Free delivery anywhere in Albania, 3 to 7 days"),
+    "en": {"points": [("fas fa-store", "Free delivery anywhere in Albania, usually 1 to 2 days"),
                       ("fas fa-money-bill", "Pay the courier at the door, in cash"),
                       ("fas fa-arrow-left", "Not right? Hand it back without paying")],
            "link": "How ordering works"},
-    "it": {"points": [("fas fa-store", "Consegna gratuita in tutta l&rsquo;Albania, da 3 a 7 giorni"),
+    "it": {"points": [("fas fa-store", "Consegna gratuita in tutta l&rsquo;Albania, di solito da 1 a 2 giorni"),
                       ("fas fa-money-bill", "Pagate il corriere alla porta, in contanti"),
                       ("fas fa-arrow-left", "Non va bene? Restituitelo senza pagare")],
            "link": "Come funziona l&rsquo;ordine"},
-    "sq": {"points": [("fas fa-store", "D&euml;rges&euml; falas kudo n&euml; Shqip&euml;ri, 3 deri n&euml; 7 dit&euml;"),
+    "sq": {"points": [("fas fa-store", "D&euml;rges&euml; falas kudo n&euml; Shqip&euml;ri, zakonisht 1 deri n&euml; 2 dit&euml;"),
                       ("fas fa-money-bill", "Paguani korrierin te dera, me para n&euml; dor&euml;"),
                       ("fas fa-arrow-left", "Nuk ju p&euml;rshtatet? Kthejani pa paguar")],
            "link": "Si funksionon porosia"},
@@ -1553,6 +1559,16 @@ for w in watches:
                                   "price": str(op), "priceCurrency": w.get("currency", "EUR")})
                 if "priceSpecification" in off or specs:
                     off["priceSpecification"] = specs
+                # THE TRANSIT TIME IS REWRITTEN EVERY RUN, the priceValidUntil lesson once more.
+                # It came from the page template and was owned by nobody, so when the courier
+                # time changed to the owner's figure (2026-11-23) a fix in the copy alone would
+                # have left every Product publishing the old one. Set here, a page cloned from
+                # an older template carries TRANSIT_DAYS after one run.
+                ship = off.get("shippingDetails")
+                if isinstance(ship, dict) and isinstance(ship.get("deliveryTime"), dict):
+                    ship["deliveryTime"]["transitTime"] = {
+                        "@type": "QuantitativeValue", "minValue": TRANSIT_DAYS[0],
+                        "maxValue": TRANSIT_DAYS[1], "unitCode": "DAY"}
                 if policy is not None:
                     off["hasMerchantReturnPolicy"] = policy
             return m.group(1) + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + m.group(3)

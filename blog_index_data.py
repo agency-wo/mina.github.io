@@ -112,11 +112,11 @@ ARTICLES = [
         slug='buy-watch-tirana', cat='buying',
         card=dict(
             en=dict(title='Buying a Watch in Tirana: What Your Options Are',
-                    desc='What Tirana sells at each end of the market, and the two ways to buy from a Durr&euml;s watchmaker instead: 40 minutes on the highway, or free courier in 3 to 7 days with cash on delivery.'),
+                    desc='What Tirana sells at each end of the market, and the two ways to buy from a Durr&euml;s watchmaker instead: 40 minutes on the highway, or free courier, usually in 1 to 2 days, with cash on delivery.'),
             it=dict(title='Comprare un Orologio a Tirana: Quali Sono le Opzioni',
-                    desc='Cosa vende Tirana ai due estremi del mercato, e i due modi per comprare invece da un orologiaio di Durazzo: 40 minuti di autostrada, oppure corriere gratuito dai 3 ai 7 giorni.'),
+                    desc='Cosa vende Tirana ai due estremi del mercato, e i due modi per comprare invece da un orologiaio di Durazzo: 40 minuti di autostrada, oppure corriere gratuito, di solito da 1 a 2 giorni.'),
             sq=dict(title='Blerja e një Ore në Tiranë: Cilat Janë Opsionet',
-                    desc='Çfarë shet Tirana në të dy skajet e tregut, dhe dy mënyrat për të blerë te një orëtar në Durrës: 40 minuta autostradë, ose korrier falas brenda 3 deri në 7 ditësh.'),
+                    desc='Çfarë shet Tirana në të dy skajet e tregut, dhe dy mënyrat për të blerë te një orëtar në Durrës: 40 minuta autostradë, ose korrier falas, zakonisht brenda 1 deri në 2 ditësh.'),
         ),
     ),
     dict(
@@ -169,11 +169,11 @@ ARTICLES = [
         slug='cash-on-delivery-watches-albania', cat='buying',
         card=dict(
             en=dict(title='Cash on Delivery in Albania: How Buying a Watch Works',
-                    desc='You pay the courier at the door, with the box open and the watch in your hands. Free delivery anywhere in Albania, 3 to 7 days, and refusing it costs you nothing.'),
+                    desc='You pay the courier at the door, with the box open and the watch in your hands. Free delivery anywhere in Albania, usually 1 to 2 days, and refusing it costs you nothing.'),
             it=dict(title='Pagamento alla Consegna in Albania: Come Funziona',
-                    desc='Pagate il corriere alla porta, con la scatola aperta e l’orologio nelle vostre mani. Consegna gratuita in tutta l’Albania, dai 3 ai 7 giorni, e potete rifiutarlo senza pagare nulla.'),
+                    desc='Pagate il corriere alla porta, con la scatola aperta e l’orologio nelle vostre mani. Consegna gratuita in tutta l’Albania, di solito da 1 a 2 giorni, e potete rifiutarlo senza pagare nulla.'),
             sq=dict(title='Pagesa në Dorëzim për Orët në Shqipëri: Si Funksionon',
-                    desc='E paguani korrierin te dera, me kutinë e hapur dhe orën në duart tuaja. Dërgesë falas kudo në Shqipëri, 3 deri në 7 ditë, dhe mund ta refuzoni pa ju kushtuar asgjë.'),
+                    desc='E paguani korrierin te dera, me kutinë e hapur dhe orën në duart tuaja. Dërgesë falas kudo në Shqipëri, zakonisht 1 deri në 2 ditë, dhe mund ta refuzoni pa ju kushtuar asgjë.'),
         ),
     ),
     dict(
