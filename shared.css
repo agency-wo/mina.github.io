@@ -708,3 +708,17 @@ a.hero-trust-pill:hover{background:rgba(200,168,112,.16);border-color:rgba(200,1
 @media (prefers-reduced-motion:reduce){
   .hero-dial .dial-second{animation:none;transform:rotate(126deg)}
 }
+/* Tap targets, measured at 390 px on 2026-12-02 (backlog #43). The card WhatsApp button is this
+   site's checkout and was 32 px tall; the chips 33, the Instagram dot 32 (14 x 24 on the homes,
+   where it had no box at all), footer links 17, social icons 12 x 18, the product header
+   WhatsApp 31 x 30 (it stays 31 wide: 44 would cover the wordmark, backlog #51). 44 px is the floor. The html prefix outranks each page's own <style> block,
+   which loads after this file and would otherwise win on order. */
+html .watch-cta{min-height:44px}
+html .watch-ig-link{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;min-width:2.75rem}
+html .filter-chip{min-height:44px}
+html .footer a,html .footer [aria-current="page"]{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+html .social-row a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+html .btn-primary.wa-hdr{min-height:44px}
+html .call-bar{padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+html .call-bar a{min-height:44px}
+@media (max-width:768px){html body{padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}}
