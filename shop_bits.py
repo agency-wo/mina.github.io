@@ -107,7 +107,7 @@ def price_html(price, currency, lang, small="1.1rem"):
     l = lek(price, currency)
     if not l:
         return eur
-    sec = f'<span style="font-size:{small};color:#888;font-weight:500;margin-left:.5rem">'
+    sec = f'<span style="font-size:{small};color:#6b6b6b;font-weight:500;margin-left:.5rem">'
     if lang == "sq":
         return f'{nfmt(l, lang)} L{sec}· {eur}</span>'
     return f'{eur}{sec}· {nfmt(l, lang)} L</span>'
@@ -125,7 +125,7 @@ def card_price_html(price, currency, lang):
     l = lek(price, currency)
     if not l:
         return eur
-    sec = '<span style="font-size:.78rem;color:#888;font-weight:400">'
+    sec = '<span style="font-size:.78rem;color:#6b6b6b;font-weight:400">'
     if lang == "sq":
         return f'{nfmt(l, lang)} L{sec} · {eur}</span>'
     return f'{eur}{sec} · {nfmt(l, lang)} L</span>'

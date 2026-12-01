@@ -598,7 +598,7 @@ PDP_CSS = "<style id=\"pdp-css\">" + (
     ".pdp-idrow{display:flex;align-items:baseline;gap:.25rem .7rem;flex-wrap:wrap;margin:0 0 .15rem}"
     ".pdp-idrow .watch-ref-pg{margin:0}"
     ".pdp-swiss{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;"
-    "color:#8a9abf;font-weight:600}"
+    "color:#5b6b93;font-weight:600}"
     ".pdp-pricerow{display:flex;align-items:baseline;justify-content:space-between;"
     "gap:.4rem .9rem;flex-wrap:wrap}"
     ".pdp-pricerow .watch-price-pg{margin:0}"

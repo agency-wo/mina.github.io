@@ -148,39 +148,61 @@
           currentMaxPrice = maxVal;
           renderSoon(WATCHES);
         };
-        var onSliderStart = function(e){
-          e.preventDefault();
-          var cx = e.touches ? e.touches[0].clientX : e.clientX;
+        var posOf = function(cx){
           var rect = priceWrap.getBoundingClientRect();
           var frac = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
-          var val  = snapVal(PRICE_MIN + frac * (PRICE_MAX - PRICE_MIN));
-          var isMin = Math.abs(val - minVal) <= Math.abs(val - maxVal);
+          return snapVal(PRICE_MIN + frac * (PRICE_MAX - PRICE_MIN));
+        };
+        var nearMin = function(val){ return Math.abs(val - minVal) <= Math.abs(val - maxVal); };
+        var setTo = function(isMin, val){
           if(isMin) minVal = Math.min(val, maxVal);
           else maxVal = Math.max(val, minVal);
           applyPricePos();
-          var onMove = function(ev){
-            ev.preventDefault();
-            var rect2 = priceWrap.getBoundingClientRect();
-            var cx2 = ev.touches ? ev.touches[0].clientX : ev.clientX;
-            var f2  = Math.max(0, Math.min(1, (cx2 - rect2.left) / rect2.width));
-            var v2  = snapVal(PRICE_MIN + f2 * (PRICE_MAX - PRICE_MIN));
-            if(isMin) minVal = Math.min(v2, maxVal);
-            else maxVal = Math.max(v2, minVal);
-            applyPricePos();
-          };
-          var onEnd = function(){
+        };
+        // Mouse: the press grabs the nearest handle at once.
+        priceWrap.addEventListener('mousedown', function(e){
+          e.preventDefault();
+          var val = posOf(e.clientX), isMin = nearMin(val);
+          setTo(isMin, val);
+          var onMove = function(ev){ setTo(isMin, posOf(ev.clientX)); };
+          var onUp = function(){
             document.removeEventListener('mousemove', onMove);
-            document.removeEventListener('mouseup',   onEnd);
-            document.removeEventListener('touchmove', onMove);
-            document.removeEventListener('touchend',  onEnd);
+            document.removeEventListener('mouseup', onUp);
           };
           document.addEventListener('mousemove', onMove);
-          document.addEventListener('mouseup',   onEnd);
+          document.addEventListener('mouseup', onUp);
+        });
+        // Touch (backlog #37): a vertical swipe over the strip scrolls the page; only a sideways drag
+        // or a tap moves a handle. The strip used to claim every touch, so a thumb on its way down to
+        // the watches re-filtered the grid instead of scrolling.
+        priceWrap.addEventListener('touchstart', function(e){
+          if(e.touches.length !== 1) return;
+          var x0 = e.touches[0].clientX, y0 = e.touches[0].clientY, sy0 = window.scrollY;
+          var mode = 0, isMin = nearMin(posOf(x0));   // 0 undecided, 1 dragging, -1 scrolling
+          var onMove = function(ev){
+            var t = ev.touches[0];
+            if(mode === 0){
+              var dx = Math.abs(t.clientX - x0), dy = Math.abs(t.clientY - y0);
+              if(dx < 8 && dy < 8) return;
+              mode = dx > dy ? 1 : -1;
+              if(mode === -1){ onEnd(); return; }
+            }
+            if(ev.cancelable) ev.preventDefault();
+            setTo(isMin, posOf(t.clientX));
+          };
+          var onEnd = function(ev){
+            document.removeEventListener('touchmove', onMove);
+            document.removeEventListener('touchend', onEnd);
+            document.removeEventListener('touchcancel', onEnd);
+            if(mode === 0 && ev && ev.type === 'touchend' && Math.abs(window.scrollY - sy0) < 4){
+              if(ev.cancelable) ev.preventDefault();
+              setTo(isMin, posOf(x0));
+            }
+          };
           document.addEventListener('touchmove', onMove, {passive:false});
-          document.addEventListener('touchend',  onEnd);
-        };
-        priceWrap.addEventListener('mousedown',  onSliderStart);
-        priceWrap.addEventListener('touchstart', onSliderStart, {passive:false});
+          document.addEventListener('touchend', onEnd);
+          document.addEventListener('touchcancel', onEnd);
+        }, {passive:true});
         handleMin.addEventListener('keydown', function(e){
           if(e.key==='ArrowLeft')       minVal = Math.max(PRICE_MIN, minVal-5);
           else if(e.key==='ArrowRight') minVal = Math.min(maxVal, minVal+5);
@@ -451,7 +473,7 @@
   //         shape to restore if SQ ever goes back to euro-first.
   function fmtLek(price, currency){
     if(!price || currency !== 'EUR') return '';
-    return '<span style="font-size:.78rem;color:#888;font-weight:400"> \u00b7 ' + group(Math.round(price * EUR_TO_LEK / 100) * 100) + '\u00a0L</span>';
+    return '<span style="font-size:.78rem;color:#6b6b6b;font-weight:400"> \u00b7 ' + group(Math.round(price * EUR_TO_LEK / 100) * 100) + '\u00a0L</span>';
   }
 
   // [UI-016.h] waMsg — the prefilled WhatsApp message, which IS the checkout
@@ -483,7 +505,7 @@
       : '<div class="watch-img-placeholder"><i class="fas fa-clock" aria-hidden="true"></i></div>';
     var soldOverlay = w.sold ? '<div class="sold-overlay">Shitur</div>' : '';
     var ctaHtml = w.sold
-      ? '<span style="font-size:.82rem;color:#888">Shitur</span>'
+      ? '<span style="font-size:.82rem;color:#6b6b6b">Shitur</span>'
       : '<a href="' + waMsg(w) + '" target="_blank" rel="noopener noreferrer" class="watch-cta" data-fb-contact="1" aria-label="Pyesni per ' + w.brand + ' ' + w.model + ' ne WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pyesni</a>';
     return '<article class="watch-card' + (w.sold?' sold-card':'') + '">'
       + '<div class="watch-card-img">' + imgHtml + soldOverlay
@@ -491,13 +513,13 @@
       + (hasSale(w) ? '<span class="sale-badge">−' + pctOff(w) + '%</span>' : '')
       + '</div>'
       + '<div class="watch-card-body">'
-      + '<p class="watch-brand">' + w.brand + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? '<span style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#8a9abf;font-weight:500;margin-left:.4rem;vertical-align:middle">Swiss</span>' : '') + '</p>'
+      + '<p class="watch-brand">' + w.brand + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? '<span style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6b93;font-weight:500;margin-left:.4rem;vertical-align:middle">Swiss</span>' : '') + '</p>'
       + '<h2 class="watch-model">' + w.model + '</h2>'
       + (w.reference ? '<p class="watch-ref">Ref. ' + w.reference + '</p>' : '')
       + '<p class="watch-desc">' + (w.description_sq || '') + '</p>'
       + '<div class="watch-card-footer">'
       + '<div>'
-      + '<p class="watch-price">' + /* LEK_FIRST: Albanian customers judge the Lek figure */ (lekVal(w.price,w.currency) ? group(lekVal(w.price,w.currency)) + ' L<span style="font-size:.78rem;color:#888;font-weight:400"> · ' + fmt(w.price,w.currency) + '</span>' : fmt(w.price, w.currency)) + '</p>'
+      + '<p class="watch-price">' + /* LEK_FIRST: Albanian customers judge the Lek figure */ (lekVal(w.price,w.currency) ? group(lekVal(w.price,w.currency)) + ' L<span style="font-size:.78rem;color:#6b6b6b;font-weight:400"> · ' + fmt(w.price,w.currency) + '</span>' : fmt(w.price, w.currency)) + '</p>'
       + (hasSale(w) ? '<p class="was-price-line">Më parë ' + (w.currency==='EUR'?'\u20ac':w.currency) + w.originalPrice + '</p>' : '')
       + '</div>'
       + '<a href="https://instagram.com/iglisiwatch" target="_blank" rel="noopener noreferrer" class="watch-ig-link" aria-label="Shiko n\u00eb Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>'

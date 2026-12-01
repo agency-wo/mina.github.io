@@ -89,7 +89,7 @@ def card(w, lang):
           '<div class="watch-img-placeholder"><i class="fas fa-clock" aria-hidden="true"></i></div>'
     sold_ov = f'<div class="sold-overlay">{t["sold"]}</div>' if w.get("sold") else ""
     if w.get("sold"):
-        cta = f'<span style="font-size:.82rem;color:#888">{t["sold"]}</span>'
+        cta = f'<span style="font-size:.82rem;color:#6b6b6b">{t["sold"]}</span>'
     else:
         # No reference is a data gap, not a value. "(Ref. N/A)" went out in the
         # message that IS the checkout on this site. The segment is dropped
@@ -103,7 +103,7 @@ def card(w, lang):
                f'data-fb-contact="1" aria-label="{t["cta_aria"].format(n=name)}">'
                f'<i class="fab fa-whatsapp" aria-hidden="true"></i> {t["cta"]}</a>')
     swiss_tag = ('<span style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;'
-                 'color:#8a9abf;font-weight:500;margin-left:.4rem;vertical-align:middle">Swiss</span>'
+                 'color:#5b6b93;font-weight:500;margin-left:.4rem;vertical-align:middle">Swiss</span>'
                  ) if w["brand"] in SWISS_BRANDS else ""
     # A sale is an originalPrice ABOVE the price. The badge was a typed "-10%" on every card,
     # right only for the one discounted watch there was; pct_off is the one definition, and

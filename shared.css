@@ -593,7 +593,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px soli
 .blog-nudge-btn:hover{background:var(--accent-gold);color:#0a0f1a}
 @media(max-width:768px){.blog-nudge-btn{display:block;width:100%;text-align:center;box-sizing:border-box}}
 .sale-badge{position:absolute;top:.75rem;left:.75rem;background:#c0392b;color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.28rem .7rem;border-radius:9999px}
-.was-price-line{font-size:.75rem;color:#999;font-weight:400;font-family:'Inter','Inter Fallback',sans-serif;margin-top:.15rem;line-height:1}
+.was-price-line{font-size:.75rem;color:#6b6b6b;font-weight:400;font-family:'Inter','Inter Fallback',sans-serif;margin-top:.15rem;line-height:1}
 
 /* [UI-019] in-app browser hooks. /inapp.js sets these classes on <html> before first paint.
    Hosts that float a translucent bar over the top of the page (Meta, TikTok) were hiding the
