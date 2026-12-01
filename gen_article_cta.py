@@ -57,6 +57,7 @@ from pathlib import Path
 # single SKU and skipped the category layer. shop_bits is a data module, not a gen_*
 # module, so importing it runs no work.
 from shop_bits import BRAND_SLUGS
+from catalog_stats import UNDER, lek
 
 BASE = Path(__file__).parent
 LANGS = ("en", "it", "sq")
@@ -129,8 +130,13 @@ AUDIENCE = {"mens-watches-albania": "men", "best-watch-gifts-men-albania": "men"
             "womens-watches-albania": "women", "best-watch-gifts-women-albania": "women"}
 _OTHER_SIDE = {"men": "women", "women": "men"}
 
+# Articles whose premise is a price ceiling, in Lek, keyed by EN family like AUDIENCE. The
+# under-10,000 guide's own box suggested the Cortebert Rectangular Multifunction at 14,000 L
+# (before that a Hislon at 13,900 L): the hash knew the role, not that the title is a limit.
+CEILING = {"watches-under-10000-lek": UNDER}
 
-def pick(role, seed="", brand=None, exclude=(), audience=None):
+
+def pick(role, seed="", brand=None, exclude=(), audience=None, ceiling=None):
     """[DB-021.a] The current best watch for a role. Raises rather than returns None.
 
     Everything except entry and top is ROTATED by a hash of the article slug. The
@@ -156,6 +162,10 @@ def pick(role, seed="", brand=None, exclude=(), audience=None):
     dropping only watches sorted to the other side. If no tier has a watch left for that
     side, the pick is redone without it: a box offering the wrong side is a copy problem,
     a stock-sync that raises is a site that stops following the shop.
+
+    `ceiling` (Lek, exclusive) narrows the same way for an article whose title is a price limit
+    (CEILING). If no tier has a watch under it, the cheapest live watch is offered: the nearest
+    thing to the promise, never a watch picked as if the limit did not exist.
     """
     assert role in ROLES, f"unknown cta role {role!r}; known: {sorted(ROLES)}"
     for cands in ROLES[role]():
@@ -163,6 +173,8 @@ def pick(role, seed="", brand=None, exclude=(), audience=None):
             cands = [w for w in cands if w["brand"] == brand]
         if audience:
             cands = [w for w in cands if w.get("gender") != _OTHER_SIDE[audience]]
+        if ceiling:
+            cands = [w for w in cands if 0 < lek(w["price"], w.get("currency", "EUR")) < ceiling]
         if not cands:
             continue
         if role in FIXED:
@@ -188,6 +200,8 @@ def pick(role, seed="", brand=None, exclude=(), audience=None):
             if cand["id"] not in exclude:
                 return cand
         return ranked[0]      # a repeat beats a build failure if a tier is fully used up
+    if ceiling:
+        return _cheapest(_live())                  # nothing under the limit in stock
     if audience:
         return pick(role, seed, brand, exclude)   # nothing on this side in stock
     raise AssertionError(f"role {role!r} resolved to no watch; is anything in stock?")
@@ -467,7 +481,7 @@ def main():
                         f"{p}: data-cta-brand={brand_i!r} matches no brand in watches.json"
                     seed = fam if not sm else f"{fam}:{sm.group(1)}"
                     wi = pick(role_i, seed, brand_i, exclude=set(chosen.values()),
-                              audience=AUDIENCE.get(fam))
+                              audience=AUDIENCE.get(fam), ceiling=CEILING.get(fam))
                     chosen[i] = wi["id"]
                     tally[role_i] = tally.get(role_i, 0) + 1
                     offered.add(wi["id"])
@@ -498,7 +512,7 @@ def main():
             if has_cta:
                 # the closing card takes the LAST box's watch, which is the one directly above
                 # it; on a page with no bridge at all it falls back to a rotated pick as before
-                wid = page_offered[-1] if page_offered else pick("popular", fam, audience=AUDIENCE.get(fam))["id"]
+                wid = page_offered[-1] if page_offered else pick("popular", fam, audience=AUDIENCE.get(fam), ceiling=CEILING.get(fam))["id"]
                 href = f'/{lang}/shop/{wid}.html'
                 assert (BASE / href.lstrip("/")).exists(), f"{p}: {href} does not exist"
                 # the same name the bridge buttons print, built the same way, so a card
