@@ -96,7 +96,7 @@ every product page as a side effect. Run it as a script. `tools/test_sync_stock.
 
 ## The gates
 
-All are read-only and exit 1 on findings. `tools/gates/run.py` runs all eight in ONE process so
+All are read-only and exit 1 on findings. `tools/gates/run.py` runs every gate in ONE process so
 `tools/gates/corpus.py` can cache the corpus across them: measured 9,565 reads served from 620
 actual file opens, where the eight separate processes did ~13,000 opens of 848 files.
 
@@ -110,6 +110,7 @@ actual file opens, where the eight separate processes did ~13,000 opens of 848 f
 | `python scripts/verify-contact.py` | `CONTACT GATE PASS` |
 | `python scripts/faq-build.py --verify` | `problems: 0` |
 | `python mina.github.io/tools/test_sync_stock.py` | `OK` |
+| `python mina.github.io/tools/gates/verify-icons.py` | `ICON GATE PASS` |
 
 `verify-blog-index.py` compares against **git HEAD**, so an intentional copy edit reads red until it
 is committed. That is by design: confirm the change was deliberate, then commit.
@@ -274,7 +275,10 @@ Breaking one of these has caused a real incident. They are not style preferences
   data, not script, and is allowed.
 - **Font Awesome is subsetted to 64 declared glyphs** in `shared.css`. A class outside the subset
   renders as **nothing** and no text-based check can see it. This is the most repeated bug in the
-  repo's history.
+  repo's history. Being declared is not enough: four declared classes (money-bill, store, watch, filter) are not in
+  the font, and on 2026-12-02 two of them were blank on 330 pages. `verify-icons.py` now fails any class
+  that is undeclared or missing from the font, through the committed snapshot `font-glyphs.json`;
+  after changing a font file run it with `--refresh` (needs fontTools).
 - **A media query adds no specificity, so a responsive override must come LAST.** Put
   `@media(max-width:600px){.watch-price{font-size:1.2rem}}` above the base `.watch-price{...
   font-size:1.45rem}` and the phone silently gets 1.45rem: same specificity, later rule wins.

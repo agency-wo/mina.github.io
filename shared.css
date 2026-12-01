@@ -17,10 +17,10 @@
            solid and 5 brands, as content rules on the two faces above. A class
            outside those 64 renders as NOTHING: no glyph, no fallback box, no
            console error, and no text-based check can see it. CLAUDE.md calls it
-           the most repeated bug in the repo's history. Six classes sit in the
-           HTML right now with no declaration here and are blank on the page:
-           fa-chart-line, fa-handshake, fa-stopwatch, fa-exclamation-triangle,
-           fa-info-circle and fa-lightbulb. A new icon is declared HERE FIRST,
+           the most repeated bug in the repo's history. Four declared here
+           are NOT in the font and stay blank (money-bill, store, watch,
+           filter); tools/gates/verify-icons.py fails any page that uses one,
+           or any undeclared class. A new icon is declared HERE FIRST,
            then used.
            The 64 are NOT contiguous, and that is the trap: 55 are buried in the
            17 KB minified run on line 26, five sit under the FONT AWESOME banner

@@ -146,7 +146,7 @@ LANGS = {
         "swiss_label": "Swiss Brand",
         "trust": [
             ('<span class="trust-item" style="color:#1a7a3f;font-weight:600">'
-             '<i class="fas fa-money-bill" aria-hidden="true" style="color:#1a7a3f"></i>'
+             '<i class="fas fa-euro-sign" aria-hidden="true" style="color:#1a7a3f"></i>'
              " Cash on delivery</span>"),
             ('<span class="trust-item">'
              '<i class="fas fa-shield-alt" aria-hidden="true"></i>'
@@ -205,7 +205,7 @@ LANGS = {
         "swiss_label": "Marchio Svizzero",
         "trust": [
             ('<span class="trust-item" style="color:#1a7a3f;font-weight:600">'
-             '<i class="fas fa-money-bill" aria-hidden="true" style="color:#1a7a3f"></i>'
+             '<i class="fas fa-euro-sign" aria-hidden="true" style="color:#1a7a3f"></i>'
              " Pagamento alla consegna</span>"),
             ('<span class="trust-item">'
              '<i class="fas fa-shield-alt" aria-hidden="true"></i>'
@@ -262,7 +262,7 @@ LANGS = {
         "swiss_label": "Markë Zvicerane",
         "trust": [
             ('<span class="trust-item" style="color:#1a7a3f;font-weight:600">'
-             '<i class="fas fa-money-bill" aria-hidden="true" style="color:#1a7a3f"></i>'
+             '<i class="fas fa-euro-sign" aria-hidden="true" style="color:#1a7a3f"></i>'
              " Para në dorëzim</span>"),
             ('<span class="trust-item">'
              '<i class="fas fa-shield-alt" aria-hidden="true"></i>'
@@ -409,16 +409,16 @@ TRANSIT_DAYS = (1, 2)
 # never outrun it. Glyphs are the three shop_bits.DELIVERY_BAR already uses, so the site
 # speaks one visual language; fa-truck and fa-undo are NOT in the subsetted font.
 RISK = {
-    "en": {"points": [("fas fa-store", "Free delivery anywhere in Albania, usually 1 to 2 days"),
-                      ("fas fa-money-bill", "Pay the courier at the door, in cash"),
+    "en": {"points": [("fas fa-map-marker-alt", "Free delivery anywhere in Albania, usually 1 to 2 days"),
+                      ("fas fa-euro-sign", "Pay the courier at the door, in cash"),
                       ("fas fa-arrow-left", "Not right? Hand it back without paying")],
            "link": "How ordering works"},
-    "it": {"points": [("fas fa-store", "Consegna gratuita in tutta l&rsquo;Albania, di solito da 1 a 2 giorni"),
-                      ("fas fa-money-bill", "Pagate il corriere alla porta, in contanti"),
+    "it": {"points": [("fas fa-map-marker-alt", "Consegna gratuita in tutta l&rsquo;Albania, di solito da 1 a 2 giorni"),
+                      ("fas fa-euro-sign", "Pagate il corriere alla porta, in contanti"),
                       ("fas fa-arrow-left", "Non va bene? Restituitelo senza pagare")],
            "link": "Come funziona l&rsquo;ordine"},
-    "sq": {"points": [("fas fa-store", "D&euml;rges&euml; falas kudo n&euml; Shqip&euml;ri, zakonisht 1 deri n&euml; 2 dit&euml;"),
-                      ("fas fa-money-bill", "Paguani korrierin te dera, me para n&euml; dor&euml;"),
+    "sq": {"points": [("fas fa-map-marker-alt", "D&euml;rges&euml; falas kudo n&euml; Shqip&euml;ri, zakonisht 1 deri n&euml; 2 dit&euml;"),
+                      ("fas fa-euro-sign", "Paguani korrierin te dera, me para n&euml; dor&euml;"),
                       ("fas fa-arrow-left", "Nuk ju p&euml;rshtatet? Kthejani pa paguar")],
            "link": "Si funksionon porosia"},
 }

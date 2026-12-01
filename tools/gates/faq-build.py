@@ -285,7 +285,7 @@ TOPIC = [
     (r"(?i)strap|bracelet|\bband\b|cinturin|brac[ci]al|\brrip|brez", "fa-link"),
     (r"(?i)quartz|mechanic|movement|quarzo|meccanic|moviment|kuarc|mekanik|l[ëe]vizj", "fa-cogs"),
     (r"(?i)clean|polish|puliz|lucid|pastr|l[ëe]moj", "fa-broom"),
-    (r"(?i)stor(e|age|ing)|conserv|ruajt", "fa-store"),
+    (r"(?i)stor(e|age|ing)|conserv|ruajt", "fa-briefcase"),
     (r"(?i)repair|servic|fix|riparaz|revision|servis|rregull|ripar", "fa-tools"),
     (r"(?i)\bsize|\bmm\b|diamet|wrist|misur|polso|madh[ëe]si|kyç", "fa-ruler"),
     (r"(?i)gift|present|regal|dhurat", "fa-gift"),
@@ -300,9 +300,9 @@ TOPIC = [
 # When a topic repeats on consecutive rows, fall to a glyph in the SAME semantic family rather
 # than dropping through the whole list, which used to strand unrelated questions on fa-whatsapp.
 ALT = {"fa-battery-three-quarters": "fa-battery-half", "fa-tools": "fa-cog", "fa-cogs": "fa-cog",
-       "fa-clock": "fa-hourglass-half", "fa-gem": "fa-search", "fa-tag": "fa-money-bill",
+       "fa-clock": "fa-hourglass-half", "fa-gem": "fa-search", "fa-tag": "fa-euro-sign",
        "fa-map-marker-alt": "fa-map-pin", "fa-link": "fa-ruler", "fa-swimmer": "fa-tint",
-       "fa-shield-alt": "fa-lock", "fa-store": "fa-shopping-bag", "fa-broom": "fa-oil-can",
+       "fa-shield-alt": "fa-lock", "fa-briefcase": "fa-shopping-bag", "fa-broom": "fa-oil-can",
        "fa-key": "fa-lock", "fa-gift": "fa-heart", "fa-bolt": "fa-compass",
        "fa-ruler": "fa-balance-scale", "fa-whatsapp": "fa-envelope",
        "fa-tint": "fa-exclamation-circle"}
