@@ -122,6 +122,15 @@
         sortEl.addEventListener('change', function(){ currentSort = this.value; renderWatches(WATCHES); });
       }
 
+      // Phones (2026-12-02): the filters sit behind one button, so the first watch is on the first screen.
+      var filtersToggle = document.querySelector('.filters-toggle');
+      if(filtersToggle){
+        filtersToggle.addEventListener('click', function(){
+          var open = document.documentElement.classList.toggle('filters-open');
+          filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
       var priceWrap = document.getElementById('priceSliderWrap');
       var priceFill = document.getElementById('priceSliderFill');
       var handleMin = document.getElementById('handleMin');

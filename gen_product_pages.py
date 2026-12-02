@@ -644,6 +644,22 @@ PDP_CSS = "<style id=\"pdp-css\">" + (
     ".watch-info{gap:.85rem}"
     ".watch-info>.back-link{display:none}"
     ".watch-cta-main{width:100%;justify-content:center;font-size:1rem;padding:.85rem 1.5rem}"
+    # THE BUY BAR (2026-12-02, add_call_bar): price, order and call, fixed at the bottom. Two
+    # classes outrank shared.css's .call-bar rules; the body reserves its height; the floating
+    # WhatsApp circle would only repeat the bar's button.
+    ".call-bar.pdp-buybar{display:flex;align-items:center;gap:.6rem;background:#fff;"
+    "color:var(--btn-start,#06153b);border-top:1px solid var(--border-light,#eaeaea);"
+    "box-shadow:0 -4px 18px rgba(0,0,0,.1);text-align:left;"
+    "padding:.45rem .75rem calc(.45rem + env(safe-area-inset-bottom,0px))}"
+    ".pdp-buybar .buybar-price{margin-right:auto;font-weight:700;font-size:1.1rem;white-space:nowrap}"
+    ".pdp-buybar .buybar-wa{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;"
+    "min-height:44px;padding:0 1.1rem;border-radius:9999px;background:#1a7a3f;color:#fff;"
+    "font-weight:700;font-size:.92rem;white-space:nowrap}"
+    ".pdp-buybar .buybar-tel{display:inline-flex;align-items:center;justify-content:center;width:44px;"
+    "min-height:44px;border-radius:9999px;border:1.5px solid var(--btn-start,#06153b);"
+    "color:var(--btn-start,#06153b)}"
+    ".whatsapp-float{display:none}"
+    "html body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}"
     "}"
     # THE PHONE HEADER (2026-10-15). The page template gives the header WhatsApp button an
     # inline padding:.6rem 1.4rem, which beat the compact .btn-primary.wa-hdr rule beside it,
@@ -670,16 +686,33 @@ def replace_pdp_css(html: str, new: str) -> str:
     return out
 
 
-def add_call_bar(html: str, lang: str) -> str:
+def add_call_bar(html: str, lang: str, w=None) -> str:
     """[DB-017.m] The sticky phone bar exists on the homepage and the delivery page but never on
-    a product page, though shared.css already styles it and pixel.js already lifts the
-    consent banner 40px assuming it is there."""
-    if 'class="call-bar"' in html:
-        return html
-    bar = (f'<div class="call-bar" role="complementary" aria-label="{CALL_BAR_ARIA[lang]}">'
-           f'<a href="tel:{phone(lang)["tel"]}">'
-           f'<i class="fas fa-phone-alt" aria-hidden="true"></i> '
-           f'{phone(lang)["text"]}</a></div>')
+    a product page, though shared.css already styles it.
+
+    For a watch on sale it is a BUY BAR (2026-12-02): price, Order on WhatsApp and a call button.
+    On a 390 x 664 phone screen (an 844 px phone minus its browser bars) the page's own order button
+    started at 710 px, so a buyer saw the photo and no price or button. The bar is rebuilt every
+    run, so a price change reaches it. A sold watch, or one without a price, keeps the plain call
+    bar. The bar holds no nested <div>, which is what lets the regex below replace it whole."""
+    html = re.sub(r'<div class="call-bar[^"]*"[^>]*>.*?</div>', "", html, count=1, flags=re.S)
+    tel = phone(lang)["tel"]
+    price, cur = (w or {}).get("price"), (w or {}).get("currency", "EUR")
+    if w and price and not w.get("sold"):
+        l = lek(price, cur)
+        shown = f"{nfmt(l, lang)} L" if (lang == "sq" and l) else f"€{price}"
+        bar = (f'<div class="call-bar pdp-buybar" role="complementary" aria-label="{CALL_BAR_ARIA[lang]}">'
+               f'<span class="buybar-price">{shown}</span>'
+               f'<a class="buybar-wa" href="{wa_url("order", w, lang)}" target="_blank" '
+               f'rel="noopener noreferrer" data-fb-contact="pdp-bar">'
+               f'<i class="fab fa-whatsapp" aria-hidden="true"></i> {LANGS[lang]["cta_label"]}</a>'
+               f'<a class="buybar-tel" href="tel:{tel}" aria-label="{phone(lang)["text"]}">'
+               f'<i class="fas fa-phone-alt" aria-hidden="true"></i></a></div>')
+    else:
+        bar = (f'<div class="call-bar" role="complementary" aria-label="{CALL_BAR_ARIA[lang]}">'
+               f'<a href="tel:{tel}">'
+               f'<i class="fas fa-phone-alt" aria-hidden="true"></i> '
+               f'{phone(lang)["text"]}</a></div>')
     out, n = re.subn(r'(?=<a href="[^"]*" class="whatsapp-float")', lambda _: bar, html, count=1)
     assert n == 1, "whatsapp-float anchor not found for call bar"
     return out
@@ -1579,7 +1612,7 @@ for w in watches:
         new_html = replace_pdp_css(new_html, PDP_CSS)
         new_html = rewrite_ambient_wa(new_html, w, lang)
         new_html = replace_biz_ld(new_html, lang)
-        new_html = add_call_bar(new_html, lang)
+        new_html = add_call_bar(new_html, lang, w)
         new_html = fix_footer_year(new_html)
         new_html = strip_runtime_renderer(new_html)
         new_html = pre_render_twitter(new_html, t, meta_desc, w)
