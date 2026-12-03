@@ -91,6 +91,15 @@
 .svp-step h3{font-size:.95rem;font-weight:800;margin-top:1rem;margin-bottom:.4rem;color:var(--text-primary)}
 .svp-step p{font-size:.82rem;color:var(--text-secondary);line-height:1.55;margin:0}
 .svp-step-arr{display:flex;align-items:center;justify-content:center;height:4.5rem;color:rgba(180,148,92,.32);font-size:1.2rem}
+.svp-price{list-style:none;padding:0;margin:0;border:1px solid var(--border-light);border-radius:1.1rem;overflow:hidden}
+.svp-price-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.25rem;padding:.95rem 1.4rem;border-bottom:1px solid var(--border-light)}
+.svp-price-row:last-child{border-bottom:none}
+.svp-price-row:nth-child(odd){background:var(--bg-soft)}
+.svp-price-name{display:block;font-size:.9rem;font-weight:700;color:var(--text-primary)}
+.svp-price-sub{display:block;font-size:.78rem;color:var(--text-secondary);line-height:1.5;margin-top:.12rem}
+.svp-price-val{font-size:.95rem;font-weight:800;color:var(--accent-gold);white-space:nowrap;justify-self:end}
+.svp-price-note{display:flex;align-items:flex-start;gap:.55rem;font-size:.79rem;color:var(--text-secondary);line-height:1.55;margin:1.1rem 0 0}
+.svp-price-note i{color:var(--accent-gold);margin-top:.2rem;flex-shrink:0}
 .svp-reads-hd{margin-bottom:.85rem}
 .svp-reads-hd h2{font-size:1.2rem;font-weight:800;margin-bottom:.2rem}
 .svp-reads-hd p{font-size:.83rem;color:var(--text-secondary);margin:0}
@@ -154,7 +163,7 @@
 .val-success p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
 @media(max-width:960px){.svp-cards{grid-template-columns:1fr 1fr}.svp-feat{grid-template-columns:1fr;padding:2rem}.svp-feat-num{display:none}.svp-process{padding:2rem 1.75rem}.svp-faq{padding:2rem 1.75rem}.svp-shop-inner{grid-template-columns:1fr}.svp-shop{padding:2rem}}
 @media(max-width:800px){.val-top{grid-template-columns:1fr;gap:2rem}.val-section{padding:2rem 1.75rem}}
-@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
+@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-price-row{grid-template-columns:1fr;gap:.3rem}.svp-price-val{justify-self:start}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
 @media(max-width:480px){.val-row{grid-template-columns:1fr}.val-section{padding:1.75rem 1.25rem}}</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -183,7 +192,7 @@
       {"@type": "Question", "name": "What strap materials do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "We fit leather, metal (stainless steel, gold-plated), and rubber straps. We also size metal bracelets and replace spring bars. Bring your watch and the new strap, or browse our in-store selection."}},
       {"@type": "Question", "name": "How long does strap fitting take?", "acceptedAnswer": {"@type": "Answer", "text": "Most strap and spring bar replacements take a few minutes while you wait. Bracelet sizing takes slightly longer depending on how many links need removing."}},
       {"@type": "Question", "name": "How do I know what size strap I need?", "acceptedAnswer": {"@type": "Answer", "text": "The strap width is measured at the lug where it attaches to the case, in millimetres. Common sizes are 18mm, 20mm, and 22mm. Bring your watch and we’ll measure it and help you choose the right size."}},
-      {"@type": "Question", "name": "How much does strap replacement cost?", "acceptedAnswer": {"@type": "Answer", "text": "From €5 for a spring bar replacement or basic strap fitting. The cost varies depending on the strap material and any additional work needed. We tell you the price before we start."}},
+      {"@type": "Question", "name": "How much does strap replacement cost?", "acceptedAnswer": {"@type": "Answer", "text": "A strap is 400 to 1,000 Lek and a metal bracelet 400 to 1,500 Lek, depending on the one you choose. A spring bar is 50 Lek and a crown 200 to 500 Lek. We tell you the price before we start."}},
       {"@type": "Question", "name": "Do you sell watch straps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - we have a selection of leather, rubber and metal straps in store. Bring your watch and we’ll find the right fit on the spot."}},
       {"@type": "Question", "name": "Do I need an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "No - walk-ins are always welcome. Strap fitting and spring bar replacement are done immediately while you wait. No booking required."}}
     ]
@@ -324,6 +333,45 @@
           </ul>
           <span class="svp-feat-badge"><i class="fas fa-gem" aria-hidden="true"></i>&ensp;All materials</span>
         </div>
+      </div>
+
+      <!-- Price list -->
+      <div class="svp-process" id="prices" data-animate>
+        <div class="svp-process-hd">
+          <h2>What Straps, Bracelets and Crowns Cost</h2>
+          <p>The price list from the shop, in Lekë. We confirm the price with you before we start.</p>
+        </div>
+        <ul class="svp-price" role="list">
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Strap</span>
+              <span class="svp-price-sub">400, 600, 800 or 1,000, depending on the strap</span>
+            </span>
+            <span class="svp-price-val">400 to 1,000 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Metal bracelet</span>
+              <span class="svp-price-sub">400, 500, 700, 1,000 or 1,500, depending on the bracelet</span>
+            </span>
+            <span class="svp-price-val">400 to 1,500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Crown</span>
+              <span class="svp-price-sub">200, 300 or 500, depending on the crown</span>
+            </span>
+            <span class="svp-price-val">200 to 500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Spring bar</span>
+              <span class="svp-price-sub">The pin that holds the strap to the case</span>
+            </span>
+            <span class="svp-price-val">50 Lekë</span>
+          </li>
+        </ul>
+        <p class="svp-price-note"><i class="fas fa-exclamation-circle" aria-hidden="true"></i>Other repairs and services are priced by the work, and you hear the price before we start.</p>
       </div>
 
       <!-- Section label -->
@@ -653,7 +701,7 @@
               <span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>How much does strap replacement cost?</span>
               <i class="fas fa-chevron-down" aria-hidden="true"></i>
             </summary>
-            <div class="faq-answer"><p>From &euro;5 for a spring bar replacement or basic strap fitting. The cost varies depending on the strap material and any additional work needed. We tell you the price before we start.</p></div>
+            <div class="faq-answer"><p>A strap is 400 to 1,000 Lek and a metal bracelet 400 to 1,500 Lek, depending on the one you choose. A spring bar is 50 Lek and a crown 200 to 500 Lek. We tell you the price before we start.</p></div>
           </details>
           <details class="faq-item">
             <summary class="faq-question">

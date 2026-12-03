@@ -91,6 +91,15 @@
 .svp-step h3{font-size:.95rem;font-weight:800;margin-top:1rem;margin-bottom:.4rem;color:var(--text-primary)}
 .svp-step p{font-size:.82rem;color:var(--text-secondary);line-height:1.55;margin:0}
 .svp-step-arr{display:flex;align-items:center;justify-content:center;height:4.5rem;color:rgba(180,148,92,.32);font-size:1.2rem}
+.svp-price{list-style:none;padding:0;margin:0;border:1px solid var(--border-light);border-radius:1.1rem;overflow:hidden}
+.svp-price-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.25rem;padding:.95rem 1.4rem;border-bottom:1px solid var(--border-light)}
+.svp-price-row:last-child{border-bottom:none}
+.svp-price-row:nth-child(odd){background:var(--bg-soft)}
+.svp-price-name{display:block;font-size:.9rem;font-weight:700;color:var(--text-primary)}
+.svp-price-sub{display:block;font-size:.78rem;color:var(--text-secondary);line-height:1.5;margin-top:.12rem}
+.svp-price-val{font-size:.95rem;font-weight:800;color:var(--accent-gold);white-space:nowrap;justify-self:end}
+.svp-price-note{display:flex;align-items:flex-start;gap:.55rem;font-size:.79rem;color:var(--text-secondary);line-height:1.55;margin:1.1rem 0 0}
+.svp-price-note i{color:var(--accent-gold);margin-top:.2rem;flex-shrink:0}
 .svp-reads-hd{margin-bottom:.85rem}
 .svp-reads-hd h2{font-size:1.2rem;font-weight:800;margin-bottom:.2rem}
 .svp-reads-hd p{font-size:.83rem;color:var(--text-secondary);margin:0}
@@ -154,7 +163,7 @@
 .val-success p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
 @media(max-width:960px){.svp-cards{grid-template-columns:1fr 1fr}.svp-feat{grid-template-columns:1fr;padding:2rem}.svp-feat-num{display:none}.svp-process{padding:2rem 1.75rem}.svp-faq{padding:2rem 1.75rem}.svp-shop-inner{grid-template-columns:1fr}.svp-shop{padding:2rem}}
 @media(max-width:800px){.val-top{grid-template-columns:1fr;gap:2rem}.val-section{padding:2rem 1.75rem}}
-@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
+@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-price-row{grid-template-columns:1fr;gap:.3rem}.svp-price-val{justify-self:start}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
 @media(max-width:480px){.val-row{grid-template-columns:1fr}.val-section{padding:1.75rem 1.25rem}}</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -183,7 +192,7 @@
       {"@type": "Question", "name": "What types of watch crystals are there?", "acceptedAnswer": {"@type": "Answer", "text": "The three main types are mineral glass (standard, scratch-resistant), Hardlex (Seiko’s treated mineral glass), and sapphire crystal (the hardest and most scratch-resistant, found on higher-end watches). We work with all three types."}},
       {"@type": "Question", "name": "How long does crystal replacement take?", "acceptedAnswer": {"@type": "Answer", "text": "Most replacements are done the same day. If we need to source a specific crystal for your case, we’ll let you know the timeline before you leave the watch with us."}},
       {"@type": "Question", "name": "Can a scratched crystal be polished instead of replaced?", "acceptedAnswer": {"@type": "Answer", "text": "Light surface scratches on mineral glass can sometimes be polished out. Sapphire crystal is too hard to polish effectively. Deep scratches, cracks, or chips always require replacement. Bring it in and we’ll give you an honest assessment."}},
-      {"@type": "Question", "name": "How much does crystal replacement cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the watch model and crystal type. We’ll quote you before we start - no surprises. Bring the watch in for a free assessment."}},
+      {"@type": "Question", "name": "How much does crystal replacement cost?", "acceptedAnswer": {"@type": "Answer", "text": "A glass 1.5 mm thick is 500 Lek, and one of 2, 2.5 or 3 mm is 700 Lek. Sapphire and other crystals depend on the watch, and we quote before we start. Bring the watch in for a free assessment."}},
       {"@type": "Question", "name": "How do I know if my crystal needs replacing?", "acceptedAnswer": {"@type": "Answer", "text": "Obvious signs: cracks, chips, or deep scratches that catch your fingernail. Also watch for fogging under the crystal (moisture ingress), or a loose or lifted crystal that compromises the water seal."}},
       {"@type": "Question", "name": "Do I need an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "No - walk-ins are always welcome. We’ll assess the crystal on the spot and give you a timeline and price before we proceed."}}
     ]
@@ -324,6 +333,31 @@
           </ul>
           <span class="svp-feat-badge"><i class="fas fa-gem" aria-hidden="true"></i>&ensp;All crystal types</span>
         </div>
+      </div>
+
+      <!-- Price list -->
+      <div class="svp-process" id="prices" data-animate>
+        <div class="svp-process-hd">
+          <h2>What a New Glass Costs</h2>
+          <p>The price list from the shop, in Lekë. We confirm the price with you before we start.</p>
+        </div>
+        <ul class="svp-price" role="list">
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Glass, 1.5 mm thick</span>
+              <span class="svp-price-sub">The thinnest on the list</span>
+            </span>
+            <span class="svp-price-val">500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Glass, 2, 2.5 or 3 mm thick</span>
+              <span class="svp-price-sub">One price for the three thicker sizes</span>
+            </span>
+            <span class="svp-price-val">700 Lekë</span>
+          </li>
+        </ul>
+        <p class="svp-price-note"><i class="fas fa-exclamation-circle" aria-hidden="true"></i>Sapphire and any other crystal outside this list depends on the watch, and you hear the price before we start.</p>
       </div>
 
       <!-- Section label -->
@@ -653,7 +687,7 @@
               <span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>How much does crystal replacement cost?</span>
               <i class="fas fa-chevron-down" aria-hidden="true"></i>
             </summary>
-            <div class="faq-answer"><p>It depends on the watch model and crystal type. We&rsquo;ll quote you before we start - no surprises. Bring the watch in for a free assessment.</p></div>
+            <div class="faq-answer"><p>A glass 1.5 mm thick is 500 Lek, and one of 2, 2.5 or 3 mm is 700 Lek. Sapphire and other crystals depend on the watch, and we quote before we start. Bring the watch in for a free assessment.</p></div>
           </details>
           <details class="faq-item">
             <summary class="faq-question">

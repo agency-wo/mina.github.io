@@ -90,6 +90,15 @@
 .svp-step h3{font-size:.95rem;font-weight:800;margin-top:1rem;margin-bottom:.4rem;color:var(--text-primary)}
 .svp-step p{font-size:.82rem;color:var(--text-secondary);line-height:1.55;margin:0}
 .svp-step-arr{display:flex;align-items:center;justify-content:center;height:4.5rem;color:rgba(180,148,92,.32);font-size:1.2rem}
+.svp-price{list-style:none;padding:0;margin:0;border:1px solid var(--border-light);border-radius:1.1rem;overflow:hidden}
+.svp-price-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.25rem;padding:.95rem 1.4rem;border-bottom:1px solid var(--border-light)}
+.svp-price-row:last-child{border-bottom:none}
+.svp-price-row:nth-child(odd){background:var(--bg-soft)}
+.svp-price-name{display:block;font-size:.9rem;font-weight:700;color:var(--text-primary)}
+.svp-price-sub{display:block;font-size:.78rem;color:var(--text-secondary);line-height:1.5;margin-top:.12rem}
+.svp-price-val{font-size:.95rem;font-weight:800;color:var(--accent-gold);white-space:nowrap;justify-self:end}
+.svp-price-note{display:flex;align-items:flex-start;gap:.55rem;font-size:.79rem;color:var(--text-secondary);line-height:1.55;margin:1.1rem 0 0}
+.svp-price-note i{color:var(--accent-gold);margin-top:.2rem;flex-shrink:0}
 .svp-reads-hd{margin-bottom:.85rem}
 .svp-reads-hd h2{font-size:1.2rem;font-weight:800;margin-bottom:.2rem}
 .svp-reads-hd p{font-size:.83rem;color:var(--text-secondary);margin:0}
@@ -153,7 +162,7 @@
 .val-success p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
 @media(max-width:960px){.svp-cards{grid-template-columns:1fr 1fr}.svp-feat{grid-template-columns:1fr;padding:2rem}.svp-feat-num{display:none}.svp-process{padding:2rem 1.75rem}.svp-faq{padding:2rem 1.75rem}.svp-shop-inner{grid-template-columns:1fr}.svp-shop{padding:2rem}}
 @media(max-width:800px){.val-top{grid-template-columns:1fr;gap:2rem}.val-section{padding:2rem 1.75rem}}
-@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
+@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-price-row{grid-template-columns:1fr;gap:.3rem}.svp-price-val{justify-self:start}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
 @media(max-width:480px){.val-row{grid-template-columns:1fr}.val-section{padding:1.75rem 1.25rem}}</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -166,7 +175,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Che tipi di cinturino montate?","acceptedAnswer":{"@type":"Answer","text":"Montiamo cinturini in pelle, metallo (maglia, bracciale) e gomma (silicone). Se avete già il cinturino nuovo, lo montiamo noi. Altrimenti possiamo consigliare l’opzione più adatta all’orologio."}},
-    {"@type":"Question","name":"Quanto costa la sostituzione del cinturino?","acceptedAnswer":{"@type":"Answer","text":"Il prezzo dipende dal tipo di cinturino e dal lavoro necessario. Vi diciamo il costo prima di iniziare. Per il solo montaggio (se avete già il cinturino) il prezzo è molto contenuto."}},
+    {"@type":"Question","name":"Quanto costa la sostituzione del cinturino?","acceptedAnswer":{"@type":"Answer","text":"Un cinturino costa da 400 a 1.000 lek e un bracciale in metallo da 400 a 1.500 lek, secondo quello che scegliete. Una barretta a molla costa 50 lek e una corona da 200 a 500 lek. Vi diciamo il costo prima di iniziare. Per il solo montaggio (se avete già il cinturino) il prezzo è molto contenuto."}},
     {"@type":"Question","name":"Quanto tempo ci vuole?","acceptedAnswer":{"@type":"Answer","text":"Il montaggio cinturino viene completato in giornata per la maggior parte dei modelli. Per ridimensionamenti bracciale o lavori più complessi potrebbe volerci qualche ora in più."}},
     {"@type":"Question","name":"Riparate anche la corona dell’orologio?","acceptedAnswer":{"@type":"Answer","text":"Sì. La corona e l’albero fanno parte del servizio di montaggio. Se la corona è allentata, si è staccata o non funziona correttamente, la ripariamo in una sola visita."}},
     {"@type":"Question","name":"Potete ridimensionare il bracciale metallico?","acceptedAnswer":{"@type":"Answer","text":"Sì. Aggiungiamo o rimuoviamo maglie per adattare il bracciale al vostro polso. Portate l’orologio e il ridimensionamento viene fatto al momento."}},
@@ -249,6 +258,45 @@
           <span class="svp-feat-badge"><i class="fas fa-shield-alt" aria-hidden="true"></i>&ensp;Tutti i materiali</span>
         </div>
       </div>
+      <!-- Price list -->
+      <div class="svp-process" id="prices" data-animate>
+        <div class="svp-process-hd">
+          <h2>Quanto Costano Cinturini, Bracciali e Corone</h2>
+          <p>Il listino del negozio, in Lekë. Vi confermiamo il prezzo prima di iniziare.</p>
+        </div>
+        <ul class="svp-price" role="list">
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Cinturino</span>
+              <span class="svp-price-sub">400, 600, 800 o 1.000, secondo il cinturino</span>
+            </span>
+            <span class="svp-price-val">da 400 a 1.000 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Bracciale in metallo</span>
+              <span class="svp-price-sub">400, 500, 700, 1.000 o 1.500, secondo il bracciale</span>
+            </span>
+            <span class="svp-price-val">da 400 a 1.500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Corona</span>
+              <span class="svp-price-sub">200, 300 o 500, secondo la corona</span>
+            </span>
+            <span class="svp-price-val">da 200 a 500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Barretta a molla</span>
+              <span class="svp-price-sub">Il perno che tiene il cinturino alla cassa</span>
+            </span>
+            <span class="svp-price-val">50 Lekë</span>
+          </li>
+        </ul>
+        <p class="svp-price-note"><i class="fas fa-exclamation-circle" aria-hidden="true"></i>Le altre riparazioni e gli altri servizi hanno un prezzo secondo il lavoro, e lo sapete prima che iniziamo.</p>
+      </div>
+
       <p class="svp-label" aria-hidden="true">Anche nel nostro laboratorio</p>
       <div class="svp-cards">
         <div class="svp-card" data-animate>
@@ -407,7 +455,7 @@
         <div class="svp-faq-hd"><h2>Domande Frequenti</h2><p>Tutto quello che potreste voler sapere prima di venire da noi.</p></div>
         <div class="svp-faq-body">
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-shield-alt faq-icon" aria-hidden="true"></i>Che tipi di cinturino montate?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Montiamo cinturini in pelle, metallo (maglia, bracciale) e gomma (silicone). Se avete gi&agrave; il cinturino nuovo, lo montiamo noi. Altrimenti possiamo consigliare l&rsquo;opzione pi&ugrave; adatta all&rsquo;orologio.</p></div></details>
-          <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>Quanto costa la sostituzione del cinturino?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Il prezzo dipende dal tipo di cinturino e dal lavoro necessario. Vi diciamo il costo prima di iniziare. Per il solo montaggio (se avete gi&agrave; il cinturino) il prezzo &egrave; molto contenuto.</p></div></details>
+          <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>Quanto costa la sostituzione del cinturino?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Un cinturino costa da 400 a 1.000 lek e un bracciale in metallo da 400 a 1.500 lek, secondo quello che scegliete. Una barretta a molla costa 50 lek e una corona da 200 a 500 lek. Vi diciamo il costo prima di iniziare. Per il solo montaggio (se avete già il cinturino) il prezzo è molto contenuto.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-hourglass-half faq-icon" aria-hidden="true"></i>Quanto tempo ci vuole?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Il montaggio cinturino viene completato in giornata per la maggior parte dei modelli. Per ridimensionamenti bracciale o lavori pi&ugrave; complessi potrebbe volerci qualche ora in pi&ugrave;.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-star faq-icon" aria-hidden="true"></i>Riparate anche la corona dell&rsquo;orologio?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>S&igrave;. La corona e l&rsquo;albero fanno parte del servizio di montaggio. Se la corona &egrave; allentata, si &egrave; staccata o non funziona correttamente, la ripariamo in una sola visita.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-exclamation-circle faq-icon" aria-hidden="true"></i>Potete ridimensionare il bracciale metallico?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>S&igrave;. Aggiungiamo o rimuoviamo maglie per adattare il bracciale al vostro polso. Portate l&rsquo;orologio e il ridimensionamento viene fatto al momento.</p></div></details>

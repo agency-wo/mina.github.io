@@ -90,6 +90,15 @@
 .svp-step h3{font-size:.95rem;font-weight:800;margin-top:1rem;margin-bottom:.4rem;color:var(--text-primary)}
 .svp-step p{font-size:.82rem;color:var(--text-secondary);line-height:1.55;margin:0}
 .svp-step-arr{display:flex;align-items:center;justify-content:center;height:4.5rem;color:rgba(180,148,92,.32);font-size:1.2rem}
+.svp-price{list-style:none;padding:0;margin:0;border:1px solid var(--border-light);border-radius:1.1rem;overflow:hidden}
+.svp-price-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.25rem;padding:.95rem 1.4rem;border-bottom:1px solid var(--border-light)}
+.svp-price-row:last-child{border-bottom:none}
+.svp-price-row:nth-child(odd){background:var(--bg-soft)}
+.svp-price-name{display:block;font-size:.9rem;font-weight:700;color:var(--text-primary)}
+.svp-price-sub{display:block;font-size:.78rem;color:var(--text-secondary);line-height:1.5;margin-top:.12rem}
+.svp-price-val{font-size:.95rem;font-weight:800;color:var(--accent-gold);white-space:nowrap;justify-self:end}
+.svp-price-note{display:flex;align-items:flex-start;gap:.55rem;font-size:.79rem;color:var(--text-secondary);line-height:1.55;margin:1.1rem 0 0}
+.svp-price-note i{color:var(--accent-gold);margin-top:.2rem;flex-shrink:0}
 .svp-reads-hd{margin-bottom:.85rem}
 .svp-reads-hd h2{font-size:1.2rem;font-weight:800;margin-bottom:.2rem}
 .svp-reads-hd p{font-size:.83rem;color:var(--text-secondary);margin:0}
@@ -153,7 +162,7 @@
 .val-success p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
 @media(max-width:960px){.svp-cards{grid-template-columns:1fr 1fr}.svp-feat{grid-template-columns:1fr;padding:2rem}.svp-feat-num{display:none}.svp-process{padding:2rem 1.75rem}.svp-faq{padding:2rem 1.75rem}.svp-shop-inner{grid-template-columns:1fr}.svp-shop{padding:2rem}}
 @media(max-width:800px){.val-top{grid-template-columns:1fr;gap:2rem}.val-section{padding:2rem 1.75rem}}
-@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
+@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-price-row{grid-template-columns:1fr;gap:.3rem}.svp-price-val{justify-self:start}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
 @media(max-width:480px){.val-row{grid-template-columns:1fr}.val-section{padding:1.75rem 1.25rem}}</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -168,7 +177,7 @@
     {"@type":"Question","name":"Cosa include la revisione dell’orologio?","acceptedAnswer":{"@type":"Answer","text":"Per un orologio al quarzo: diagnosi del movimento, sostituzione componenti difettosi, pulizia e test. Per un meccanico: smontaggio completo, pulizia a ultrasuoni, lubrificazione, regolazione e rimontaggio. Controlliamo anche la guarnizione di impermeabilità."}},
     {"@type":"Question","name":"Quanto tempo richiede la riparazione?","acceptedAnswer":{"@type":"Answer","text":"Le riparazioni al quarzo vengono solitamente completate in giornata. Le revisioni meccaniche richiedono 1–3 giorni in base alla complessità e alla disponibilità dei ricambi. Vi diamo una stima precisa prima di iniziare."}},
     {"@type":"Question","name":"Lavorate su tutte le marche?","acceptedAnswer":{"@type":"Answer","text":"Sì - orologi al quarzo e meccanici, moda e svizzeri, vintage e moderni. Portate il vostro orologio e vi daremo una valutazione onesta sul posto."}},
-    {"@type":"Question","name":"Quanto costa la riparazione?","acceptedAnswer":{"@type":"Answer","text":"Dipende dal tipo di problema e dalla marca. La diagnosi è gratuita - vi diciamo il costo prima di fare qualsiasi intervento. Nessuna sorpresa."}},
+    {"@type":"Question","name":"Quanto costa la riparazione?","acceptedAnswer":{"@type":"Answer","text":"Una batteria costa da 200 a 600 lek, un cinturino da 400 a 1.000, un bracciale in metallo da 400 a 1.500, un vetro 500 o 700, una corona da 200 a 500 e una barretta a molla 50. Per il resto dipende dal tipo di problema e dalla marca. La diagnosi è gratuita - vi diciamo il costo prima di fare qualsiasi intervento."}},
     {"@type":"Question","name":"Come faccio a sapere se il mio orologio ha bisogno di una revisione?","acceptedAnswer":{"@type":"Answer","text":"Segnali tipici: perde o guadagna tempo anche con la batteria nuova, si ferma e riparte, corona dura da girare, lancette che saltano. Se notate uno di questi sintomi, portate l’orologio per una diagnosi gratuita."}},
     {"@type":"Question","name":"Serve un appuntamento?","acceptedAnswer":{"@type":"Answer","text":"No - entrate pure senza prenotazione. Diamo un’occhiata subito. Per le revisioni meccaniche complete potrebbe essere necessario lasciare l’orologio per 1–3 giorni."}}
   ]}</script>
@@ -249,6 +258,59 @@
           <span class="svp-feat-badge"><i class="fas fa-cogs" aria-hidden="true"></i>&ensp;Tutti i tipi di orologi</span>
         </div>
       </div>
+      <!-- Price list -->
+      <div class="svp-process" id="prices" data-animate>
+        <div class="svp-process-hd">
+          <h2>Quanto Costano le Riparazioni Più Comuni</h2>
+          <p>Il listino del negozio, in Lekë. Vi confermiamo il prezzo prima di iniziare.</p>
+        </div>
+        <ul class="svp-price" role="list">
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Batteria</span>
+              <span class="svp-price-sub">200, 300, 400 o 600, secondo la pila che usa l’orologio</span>
+            </span>
+            <span class="svp-price-val">da 200 a 600 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Cinturino</span>
+              <span class="svp-price-sub">400, 600, 800 o 1.000, secondo il cinturino</span>
+            </span>
+            <span class="svp-price-val">da 400 a 1.000 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Bracciale in metallo</span>
+              <span class="svp-price-sub">400, 500, 700, 1.000 o 1.500, secondo il bracciale</span>
+            </span>
+            <span class="svp-price-val">da 400 a 1.500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Vetro</span>
+              <span class="svp-price-sub">500 con spessore 1,5 mm, 700 con 2, 2,5 o 3 mm</span>
+            </span>
+            <span class="svp-price-val">500 o 700 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Corona</span>
+              <span class="svp-price-sub">200, 300 o 500, secondo la corona</span>
+            </span>
+            <span class="svp-price-val">da 200 a 500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Barretta a molla</span>
+              <span class="svp-price-sub">Il perno che tiene il cinturino alla cassa</span>
+            </span>
+            <span class="svp-price-val">50 Lekë</span>
+          </li>
+        </ul>
+        <p class="svp-price-note"><i class="fas fa-exclamation-circle" aria-hidden="true"></i>Le altre riparazioni e gli altri servizi hanno un prezzo secondo il lavoro, e lo sapete prima che iniziamo.</p>
+      </div>
+
       <p class="svp-label" aria-hidden="true">Anche nel nostro laboratorio</p>
       <div class="svp-cards">
         <div class="svp-card" data-animate>
@@ -409,7 +471,7 @@
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-cogs faq-icon" aria-hidden="true"></i>Cosa include la revisione dell&rsquo;orologio?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Per un orologio al quarzo: diagnosi del movimento, sostituzione componenti difettosi, pulizia e test. Per un meccanico: smontaggio completo, pulizia a ultrasuoni, lubrificazione, regolazione e rimontaggio. Controlliamo anche la guarnizione di impermeabilit&agrave;.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-hourglass-half faq-icon" aria-hidden="true"></i>Quanto tempo richiede la riparazione?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Le riparazioni al quarzo vengono solitamente completate in giornata. Le revisioni meccaniche richiedono 1&ndash;3 giorni in base alla complessit&agrave; e alla disponibilit&agrave; dei ricambi. Vi diamo una stima precisa prima di iniziare.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-star faq-icon" aria-hidden="true"></i>Lavorate su tutte le marche?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>S&igrave; - orologi al quarzo e meccanici, moda e svizzeri, vintage e moderni. Portate il vostro orologio e vi daremo una valutazione onesta sul posto.</p></div></details>
-          <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>Quanto costa la riparazione?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Dipende dal tipo di problema e dalla marca. La diagnosi &egrave; gratuita - vi diciamo il costo prima di fare qualsiasi intervento. Nessuna sorpresa.</p></div></details>
+          <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>Quanto costa la riparazione?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Una batteria costa da 200 a 600 lek, un cinturino da 400 a 1.000, un bracciale in metallo da 400 a 1.500, un vetro 500 o 700, una corona da 200 a 500 e una barretta a molla 50. Per il resto dipende dal tipo di problema e dalla marca. La diagnosi è gratuita - vi diciamo il costo prima di fare qualsiasi intervento.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-search faq-icon" aria-hidden="true"></i>Come faccio a sapere se il mio orologio ha bisogno di una revisione?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Segnali tipici: perde o guadagna tempo anche con la batteria nuova, si ferma e riparte, corona dura da girare, lancette che saltano. Se notate uno di questi sintomi, portate l&rsquo;orologio per una diagnosi gratuita.</p></div></details>
           <details class="faq-item"><summary class="faq-question"><span class="faq-q-label"><i class="fas fa-calendar-alt faq-icon" aria-hidden="true"></i>Serve un appuntamento?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>No - entrate pure senza prenotazione. Diamo un&rsquo;occhiata subito. Per le revisioni meccaniche complete potrebbe essere necessario lasciare l&rsquo;orologio per 1&ndash;3 giorni.</p></div></details>
         </div>

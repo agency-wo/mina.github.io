@@ -91,6 +91,15 @@
 .svp-step h3{font-size:.95rem;font-weight:800;margin-top:1rem;margin-bottom:.4rem;color:var(--text-primary)}
 .svp-step p{font-size:.82rem;color:var(--text-secondary);line-height:1.55;margin:0}
 .svp-step-arr{display:flex;align-items:center;justify-content:center;height:4.5rem;color:rgba(180,148,92,.32);font-size:1.2rem}
+.svp-price{list-style:none;padding:0;margin:0;border:1px solid var(--border-light);border-radius:1.1rem;overflow:hidden}
+.svp-price-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.25rem;padding:.95rem 1.4rem;border-bottom:1px solid var(--border-light)}
+.svp-price-row:last-child{border-bottom:none}
+.svp-price-row:nth-child(odd){background:var(--bg-soft)}
+.svp-price-name{display:block;font-size:.9rem;font-weight:700;color:var(--text-primary)}
+.svp-price-sub{display:block;font-size:.78rem;color:var(--text-secondary);line-height:1.5;margin-top:.12rem}
+.svp-price-val{font-size:.95rem;font-weight:800;color:var(--accent-gold);white-space:nowrap;justify-self:end}
+.svp-price-note{display:flex;align-items:flex-start;gap:.55rem;font-size:.79rem;color:var(--text-secondary);line-height:1.55;margin:1.1rem 0 0}
+.svp-price-note i{color:var(--accent-gold);margin-top:.2rem;flex-shrink:0}
 .svp-reads-hd{margin-bottom:.85rem}
 .svp-reads-hd h2{font-size:1.2rem;font-weight:800;margin-bottom:.2rem}
 .svp-reads-hd p{font-size:.83rem;color:var(--text-secondary);margin:0}
@@ -154,7 +163,7 @@
 .val-success p{font-size:.84rem;color:var(--text-secondary);line-height:1.6}
 @media(max-width:960px){.svp-cards{grid-template-columns:1fr 1fr}.svp-feat{grid-template-columns:1fr;padding:2rem}.svp-feat-num{display:none}.svp-process{padding:2rem 1.75rem}.svp-faq{padding:2rem 1.75rem}.svp-shop-inner{grid-template-columns:1fr}.svp-shop{padding:2rem}}
 @media(max-width:800px){.val-top{grid-template-columns:1fr;gap:2rem}.val-section{padding:2rem 1.75rem}}
-@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
+@media(max-width:640px){.svp-cards{grid-template-columns:1fr}.svp-trust{grid-template-columns:repeat(2,1fr)}.svp-trust-item:nth-child(2){border-right:none}.svp-trust-item{border-bottom:1px solid #f0ebe4}.svp-trust-item:nth-child(3),.svp-trust-item:nth-child(4){border-bottom:none}.svp-steps{grid-template-columns:1fr;gap:1.5rem}.svp-price-row{grid-template-columns:1fr;gap:.3rem}.svp-price-val{justify-self:start}.svp-step-arr{display:none}.svp-wrap{padding:1.5rem 1rem 3rem;gap:1.75rem}.svp-cta{padding:2rem 1.5rem}.svp-shop{padding:1.75rem 1.25rem}}
 @media(max-width:480px){.val-row{grid-template-columns:1fr}.val-section{padding:1.75rem 1.25rem}}</style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -182,7 +191,7 @@
     "mainEntity": [
       {"@type": "Question", "name": "Çfarë llojesh rripash montoni?", "acceptedAnswer": {"@type": "Answer", "text": "Montojmë rripe lëkure, metali (bracelete), gome/silikon për shumicën e orëve. Në dyqan mbajmë një zgjedhje të mirë rripash në masat më të zakonshme. Nëse keni blerë rrip gjetkë dhe doni ta montoni, sillni orën dhe rrip së bashku - e bëjmë ndërsa prisni."}},
       {"@type": "Question", "name": "Sa kohë zë montimi i rripit?", "acceptedAnswer": {"@type": "Answer", "text": "Montimi standard i rripit kryhet ndërsa prisni - zakonisht brenda 5–15 minutave. Rregullimi i gjatësisë së braceletit metalik gjithashtu kryhet të njëjtën ditë."}},
-      {"@type": "Question", "name": "Sa kushton ndërrimi i rripit?", "acceptedAnswer": {"@type": "Answer", "text": "Çmimi varet nga lloji i rripit dhe nëse rripin e blini tek ne ose e sillni vetë. Ju tregojmë çmimin e saktë para se të fillojmë - pa surpriza, pa kosto fshehura."}},
+      {"@type": "Question", "name": "Sa kushton ndërrimi i rripit?", "acceptedAnswer": {"@type": "Answer", "text": "Rripi kushton 400 deri 1.000 lekë dhe zinxhiri 400 deri 1.500 lekë, sipas atij që zgjidhni. Susta kushton 50 lekë dhe kurora 200 deri 500 lekë. Nëse rripin e sillni vetë, ju tregojmë çmimin e saktë para se të fillojmë."}},
       {"@type": "Question", "name": "A mund të montoni çdo rrip në çdo orë?", "acceptedAnswer": {"@type": "Answer", "text": "Shumica e rripave janë kompatibël me orët që kanë ansa standarde. Disa orë kanë madhësi ose forma specifike ansash - sillni orën dhe do t’ju tregojmë nëse rripi i dëshiruar përshtatet."}},
       {"@type": "Question", "name": "Si di nëse rripi im ka nevojë për ndërrim?", "acceptedAnswer": {"@type": "Answer", "text": "Shenjat kryesore: lëkura e thyer ose e plasaritur; ngjyra që largohet; lëkura e lodhur ose e vjetëruar; sustë e thyer ose e dobët; braceleti metalik me hallka të lira ose të grisura. Nëse rripi nuk duket mirë ose nuk funksionon si duhet, është koha për ndërrimin."}},
       {"@type": "Question", "name": "A kërkohet takim paraprak?", "acceptedAnswer": {"@type": "Answer", "text": "Jo - vizitat pa takim janë gjithmonë të mirëpritura. Punojmë sipas radhës së mbërritjes. Montimi standard i rripit kryhet menjëherë - pa nevojë të lini orën."}}
@@ -323,6 +332,45 @@
           </ul>
           <span class="svp-feat-badge"><i class="fas fa-gem" aria-hidden="true"></i>&ensp;Të gjitha materialet</span>
         </div>
+      </div>
+
+      <!-- Price list -->
+      <div class="svp-process" id="prices" data-animate>
+        <div class="svp-process-hd">
+          <h2>Sa Kushtojnë Rripat, Zinxhirët dhe Kurorat</h2>
+          <p>Lista e çmimeve të dyqanit, në Lekë. Jua konfirmojmë çmimin para se të fillojmë.</p>
+        </div>
+        <ul class="svp-price" role="list">
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Rrip</span>
+              <span class="svp-price-sub">400, 600, 800 ose 1.000, sipas rripit</span>
+            </span>
+            <span class="svp-price-val">400 deri 1.000 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Zinxhir</span>
+              <span class="svp-price-sub">400, 500, 700, 1.000 ose 1.500, sipas zinxhirit</span>
+            </span>
+            <span class="svp-price-val">400 deri 1.500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Kurorë</span>
+              <span class="svp-price-sub">200, 300 ose 500, sipas kurorës</span>
+            </span>
+            <span class="svp-price-val">200 deri 500 Lekë</span>
+          </li>
+          <li class="svp-price-row" role="listitem">
+            <span>
+              <span class="svp-price-name">Sustë</span>
+              <span class="svp-price-sub">Kunji që mban rripin te kasa e orës</span>
+            </span>
+            <span class="svp-price-val">50 Lekë</span>
+          </li>
+        </ul>
+        <p class="svp-price-note"><i class="fas fa-exclamation-circle" aria-hidden="true"></i>Riparimet dhe shërbimet e tjera kanë çmim sipas punës, dhe jua themi para se të fillojmë.</p>
       </div>
 
       <!-- Section label -->
@@ -609,7 +657,7 @@
               <span class="faq-q-label"><i class="fas fa-euro-sign faq-icon" aria-hidden="true"></i>Sa kushton ndërrimi i rripit?</span>
               <i class="fas fa-chevron-down" aria-hidden="true"></i>
             </summary>
-            <div class="faq-answer"><p>Çmimi varet nga lloji i rripit dhe nëse rripin e blini tek ne ose e sillni vetë. Ju tregojmë çmimin e saktë para se të fillojmë - pa surpriza, pa kosto fshehura.</p></div>
+            <div class="faq-answer"><p>Rripi kushton 400 deri 1.000 lekë dhe zinxhiri 400 deri 1.500 lekë, sipas atij që zgjidhni. Susta kushton 50 lekë dhe kurora 200 deri 500 lekë. Nëse rripin e sillni vetë, ju tregojmë çmimin e saktë para se të fillojmë.</p></div>
           </details>
           <details class="faq-item">
             <summary class="faq-question">
