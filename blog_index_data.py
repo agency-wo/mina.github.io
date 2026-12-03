@@ -539,11 +539,11 @@ ARTICLES = [
         slug='watch-crystal-replacement-durres', cat='care',
         card=dict(
             en=dict(title='Cracked Watch Glass? Crystal Replacement in Durr&euml;s',
-                    desc='A cracked crystal removes the water seal entirely. Iglisi Watch replaces mineral and sapphire crystals same day if we have your size in stock. Any brand, no appointment.'),
+                    desc='A cracked crystal removes the water seal entirely. Iglisi Watch replaces mineral and acrylic crystals same day if we have your size in stock. Any brand, no appointment.'),
             it=dict(title='Vetro Rotto? Sostituzione del Cristallo a Durazzo',
-                    desc='Cristallo rotto o crepato a Durazzo? Iglisi Watch sostituisce cristalli minerali e zaffiro il giorno stesso se abbiamo la misura. Senza appuntamento, qualsiasi marca.'),
+                    desc='Cristallo rotto o crepato a Durazzo? Iglisi Watch sostituisce cristalli minerali e in plastica il giorno stesso se abbiamo la misura. Senza appuntamento, qualsiasi marca.'),
             sq=dict(title='Xhami i Thyer? Z&euml;vend&euml;simi i Kristalt&euml; n&euml; Durr&euml;s',
-                    desc='Kristal i &ccedil;ar ose i thyer n&euml; Durr&euml;s? Iglisi Watch z&euml;vend&euml;son kristale minerale dhe safiri t&euml; nj&euml;jt&euml;n dit&euml; n&euml;se kemi m&euml;simin tuaj. Pa takim, &ccedil;do mark&euml;.'),
+                    desc='Kristal i &ccedil;ar ose i thyer n&euml; Durr&euml;s? Iglisi Watch z&euml;vend&euml;son kristale minerale dhe akrilike t&euml; nj&euml;jt&euml;n dit&euml; n&euml;se kemi m&euml;simin tuaj. Pa takim, &ccedil;do mark&euml;.'),
         ),
     ),
     dict(
