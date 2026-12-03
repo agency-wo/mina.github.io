@@ -35,6 +35,15 @@ BOM = b"\xef\xbb\xbf"
 # badge; a DELETED (retired) entry leaves the grid, the ItemList and the brand
 # pages entirely — its product page becomes a redirect stub. Data stays in
 # watches.json forever; clearing the flag brings everything back.
+# The phone filter button (2026-12-02): below 600 px the controls sit behind it (shared.css), so the
+# first watch is on the first screen. shop.js toggles html.filters-open. Emitted here, beside the
+# delivery bar, because this generator rewrites what stands before the controls on every run.
+FILTERS_TOGGLE = {lg: ('<button type="button" class="filters-toggle" aria-expanded="false">'
+                       '<i class="fas fa-search" aria-hidden="true"></i> ' + t + '</button>')
+                  for lg, t in (("en", "Filter and sort"), ("it", "Filtra e ordina"),
+                                ("sq", "Filtro dhe rendit"))}
+
+
 W = [w for w in json.loads((BASE / "watches.json").read_text(encoding="utf-8-sig"))
      if not w.get("deleted")]
 S = catalog_stats.load()
@@ -493,10 +502,11 @@ def main():
         norm = re.sub(r'<nav class="shop-crumb".*?</nav>', "", norm, flags=re.S)
         norm = re.sub(r'<style>\.shop-deliv.*?</style>', "", norm, flags=re.S)
         norm = re.sub(r'<div class="shop-deliv">.*?</div></div>', "", norm, flags=re.S)
+        norm = re.sub(r'<button type="button" class="filters-toggle".*?</button>', "", norm, flags=re.S)
         anchor = '<div class="shop-controls">'
         assert norm.count(anchor) == 1, f"{lang}: shop-controls anchor x{norm.count(anchor)}"
         norm = norm.replace(anchor, CRUMB_CSS + crumb_html(lang)
-                            + DELIVERY_CSS + delivery_bar_html(lang) + anchor, 1)
+                            + DELIVERY_CSS + delivery_bar_html(lang) + FILTERS_TOGGLE[lang] + anchor, 1)
 
         # 4. below-grid geo lead + FAQ section, just before </main>
         sec = seo_section_html(lang, W)

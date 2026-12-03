@@ -170,7 +170,15 @@
   /* Offset the call bar on mobile (call bar sits at bottom on small screens) */
   var style = document.createElement('style');
   style.textContent =
-    '@media(max-width:768px){#iglisi-consent{bottom:40px}}' +
+    /* Phones (2026-12-02): one compact row, 118 -> about 60 px of a 664 px first screen; Accept and
+       Decline the same size and both readable; over the call bar while it is open. */
+    '@media(max-width:768px){#iglisi-consent{display:flex;align-items:center;gap:.6rem;'+
+      'padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px))!important}' +
+    '#iglisi-consent p{flex:1 1 auto;margin:0!important;font-size:.72rem!important;line-height:1.35!important}' +
+    '#iglisi-consent>div{flex:none;gap:.4rem!important;flex-wrap:nowrap!important}' +
+    '#iglisi-consent button{flex:none!important;min-width:4.4rem!important;min-height:40px;'+
+      'padding:.4rem .6rem!important;font-size:.78rem!important;font-weight:700!important}}' +
+    '#iglisi-decline{color:rgba(255,255,255,.9)!important;border-color:rgba(255,255,255,.5)!important}' +
     '#iglisi-accept:hover{opacity:.88}' +
     '#iglisi-decline:hover{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.45)}';
   document.head.appendChild(style);
