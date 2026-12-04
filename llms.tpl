@@ -26,7 +26,7 @@ The site is trilingual: English (/en/), Albanian (/sq/), Italian (/it/).
 ## Contact and visit
 
 - Address: Rruga Aleksander Goga, Durrës 2002, Albania
-- Hours: Monday to Saturday, 08:30 to 20:30. Closed Sunday.
+- Hours: Monday to Saturday, 08:30 to 13:30 and 16:30 to 20:30. Closed Sunday.
 - Phone calls (answered in Albanian): +355 67 636 0510
 - WhatsApp (English, Italian): +355 67 571 6090
 - WhatsApp (Albanian / Shqip): +355 67 636 0510

@@ -236,18 +236,23 @@ def crumb_jsonld(lang, page_url, brand=None, leaf=None):
 
 
 # --- open-now walk-in indicator -------------------------------------------------
-# Mon-Sat 08:30-20:30, closed Sunday (matches the LocalBusiness openingHoursSpecification).
+# Mon-Sat 08:30-13:30 and 16:30-20:30, closed Sunday (the owner's Google profile from
+# 2026-12-04; matches the LocalBusiness openingHoursSpecification, two windows). "am" is the
+# morning window's text and "break" the 13:30-16:30 gap; shared.js picks by the minute.
 # Uses Europe/Tirane so a visitor abroad still sees the shop's real state, and degrades
 # to the plain hours line when JS is unavailable.
 OPEN_NOW_TEXT = {
-    "en": {"fallback": "Mon to Sat, 8:30 to 20:30",
-           "open": "Open now, until 20:30", "soon": "Opens today at 8:30",
+    "en": {"fallback": "Mon to Sat, 8:30 to 13:30 and 16:30 to 20:30",
+           "am": "Open now, until 13:30", "open": "Open now, until 20:30",
+           "break": "Opens again today at 16:30", "soon": "Opens today at 8:30",
            "tomorrow": "Opens tomorrow at 8:30", "monday": "Opens Monday at 8:30"},
-    "it": {"fallback": "Lun-Sab, 8:30-20:30",
-           "open": "Aperto ora, fino alle 20:30", "soon": "Apre oggi alle 8:30",
+    "it": {"fallback": "Lun-Sab, 8:30-13:30 e 16:30-20:30",
+           "am": "Aperto ora, fino alle 13:30", "open": "Aperto ora, fino alle 20:30",
+           "break": "Riapre oggi alle 16:30", "soon": "Apre oggi alle 8:30",
            "tomorrow": "Apre domani alle 8:30", "monday": "Apre lunedì alle 8:30"},
-    "sq": {"fallback": "Hën-Sht, 8:30-20:30",
-           "open": "Hapur tani, deri 20:30", "soon": "Hapet sot në 8:30",
+    "sq": {"fallback": "Hën-Sht, 8:30-13:30 dhe 16:30-20:30",
+           "am": "Hapur tani, deri 13:30", "open": "Hapur tani, deri 20:30",
+           "break": "Rihapet sot në 16:30", "soon": "Hapet sot në 8:30",
            "tomorrow": "Hapet nesër në 8:30", "monday": "Hapet të hënën në 8:30"},
 }
 

@@ -156,7 +156,7 @@ LANGS = {
              " Brand new &amp; genuine</span>"),
             ('<span class="trust-item">'
              '<i class="fas fa-clock" aria-hidden="true"></i>'
-             " Mon–Sat 8:30–20:30</span>"),
+             " Mon–Sat 8:30–13:30 and 16:30–20:30</span>"),
         ],
         "title_tail": "Buy in Durrës, Albania",
         # [DB-017.b] the fallback tail, used when the full one will not fit the
@@ -215,7 +215,7 @@ LANGS = {
              " Nuovo &amp; originale</span>"),
             ('<span class="trust-item">'
              '<i class="fas fa-clock" aria-hidden="true"></i>'
-             " Lun–Sab 8:30–20:30</span>"),
+             " Lun–Sab 8:30–13:30 e 16:30–20:30</span>"),
         ],
         "title_tail": "Orologi a Durazzo",
         "title_tail_short": "Durazzo",
@@ -272,7 +272,7 @@ LANGS = {
              " E re &amp; origjinale</span>"),
             ('<span class="trust-item">'
              '<i class="fas fa-clock" aria-hidden="true"></i>'
-             " Hën–Sht 8:30–20:30</span>"),
+             " Hën–Sht 8:30–13:30 dhe 16:30–20:30</span>"),
         ],
         "title_tail": "Blej Orë në Durrës",
         "title_tail_short": "Durrës",

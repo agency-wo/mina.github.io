@@ -14,7 +14,7 @@ Rules:
  - Counts and the price range are computed from watches.json at build time so the
    copy can never go stale.
  - Facts only: COD, free delivery (usually 1 to 2 days), 1-year guarantee, 30-day in-store
-   returns, Mon-Sat 8:30-20:30, Rruga Aleksander Goga. All owner-established.
+   returns, Mon-Sat 8:30-13:30 and 16:30-20:30, Rruga Aleksander Goga. All owner-established.
  - The SEO prose block is below the grid. "Nothing is ever added above it" used to be
    written here as an absolute and it was already false when it was written: #newArrivals
    ships six cards above the grid, and the brand nav now sits there too. What the
@@ -33,7 +33,7 @@ COPY = {
     "en": {
         "lead": ("Every watch on this page is in stock at our shop on Rruga Aleksander Goga in "
                  "Durrës: watches from {b} brands, €{lo} to €{hi}, each brand new with a 1-year "
-                 "guarantee. Try them on Monday to Saturday, 8:30 to 20:30, or order on WhatsApp "
+                 "guarantee. Try them on Monday to Saturday, 8:30 to 13:30 and 16:30 to 20:30, or order on WhatsApp "
                  "with cash on delivery in Tirana, Shkodër, Vlorë, Elbasan, Korçë and anywhere "
                  "else in Albania."),
         # The top of the range, named. "premium watches albania" ranks at position 8.9 and
@@ -65,12 +65,12 @@ COPY = {
              "Lauren, all brand new."),
             ("Can I try a watch on before buying?",
              "Of course. The shop is on Rruga Aleksander Goga in Durrës, open Monday to Saturday "
-             "from 8:30 to 20:30, no appointment needed. Every watch on this page is physically "
+             "from 8:30 to 13:30 and 16:30 to 20:30, no appointment needed. Every watch on this page is physically "
              "in the shop."),
             ("Do you also repair watches?",
              "Yes, the same workshop repairs watches: battery changes in under 2 minutes while "
              "you wait, straps, crystals and full servicing, Monday to Saturday from 8:30 to "
-             "20:30."),
+             "13:30 and 16:30 to 20:30."),
             ("What guarantee do the watches come with?",
              "Every watch we sell carries our own 1-year guarantee, and you have 30 days to "
              "return it in store if it is not right. The watches are brand new and unused."),
@@ -89,7 +89,7 @@ COPY = {
         "lead": ("Ogni orologio in questa pagina è disponibile nel nostro negozio in Rruga "
                  "Aleksander Goga a Durazzo: orologi di {b} marchi, da €{lo} a €{hi}, tutti "
                  "nuovi con garanzia di 1 anno. Provateli dal lunedì al sabato, dalle 8:30 alle "
-                 "20:30, oppure ordinate su WhatsApp con pagamento alla consegna a Tirana, "
+                 "13:30 e dalle 16:30 alle 20:30, oppure ordinate su WhatsApp con pagamento alla consegna a Tirana, "
                  "Scutari, Valona, Elbasan, Coriza e ovunque in Albania."),
         "top": ("Se cercate la fascia alta di quello che teniamo e non l&rsquo;entrata, &egrave; "
                 "lo scaffale con marcatura svizzera: Hislon e Cort&eacute;bert, fino a "
@@ -114,12 +114,12 @@ COPY = {
              "Philippe Lauren, tutti nuovi."),
             ("Posso provare un orologio prima di comprarlo?",
              "Certo. Il negozio è in Rruga Aleksander Goga a Durazzo, aperto dal lunedì al sabato "
-             "dalle 8:30 alle 20:30, senza appuntamento. Ogni orologio di questa pagina è "
+             "dalle 8:30 alle 13:30 e dalle 16:30 alle 20:30, senza appuntamento. Ogni orologio di questa pagina è "
              "fisicamente in negozio."),
             ("Riparate anche orologi?",
              "Sì, lo stesso laboratorio ripara orologi: cambio batteria in meno di 2 minuti "
              "mentre aspettate, cinturini, vetri e revisioni complete, dal lunedì al sabato "
-             "dalle 8:30 alle 20:30."),
+             "dalle 8:30 alle 13:30 e dalle 16:30 alle 20:30."),
             ("Che garanzia hanno gli orologi?",
              "Ogni orologio che vendiamo ha la nostra garanzia di 1 anno, e avete 30 giorni per "
              "restituirlo in negozio se non va bene. Gli orologi sono nuovi e mai usati."),
@@ -137,7 +137,7 @@ COPY = {
     "sq": {
         "lead": ("Çdo orë në këtë faqe është gjendje në dyqanin tonë në Rrugën Aleksander Goga në "
                  "Durrës: orë nga {b} marka, nga €{lo} deri €{hi}, të gjitha të reja me "
-                 "garanci 1-vjeçare. Provojini nga e hëna në të shtunë, 8:30 deri 20:30, ose "
+                 "garanci 1-vjeçare. Provojini nga e hëna në të shtunë, 8:30 deri 13:30 dhe 16:30 deri 20:30, ose "
                  "porositni në WhatsApp me pagesë në dorëzim në Tiranë, Shkodër, Vlorë, Elbasan, "
                  "Korçë dhe kudo tjetër në Shqipëri."),
         "top": ("Nëse doni pjesën më të lartë të asaj që mbajmë dhe jo hyrjen, është rafti me "
@@ -162,12 +162,12 @@ COPY = {
              "Philippe Lauren, të gjitha të reja."),
             ("A mund ta provoj një orë para se ta blej?",
              "Sigurisht. Dyqani është në Rrugën Aleksander Goga në Durrës, i hapur nga e hëna në "
-             "të shtunë nga 8:30 deri 20:30, pa caktim takimi. Çdo orë në këtë faqe ndodhet "
+             "të shtunë nga 8:30 deri 13:30 dhe 16:30 deri 20:30, pa caktim takimi. Çdo orë në këtë faqe ndodhet "
              "fizikisht në dyqan."),
             ("A riparoni edhe orë?",
              "Po, e njëjta punishte riparon orë: ndërrim baterie në më pak se 2 minuta ndërsa "
              "prisni, rripa, xhama dhe servisime të plota, nga e hëna në të shtunë nga 8:30 "
-             "deri 20:30."),
+             "deri 13:30 dhe 16:30 deri 20:30."),
             ("Çfarë garancie kanë orët?",
              "Çdo orë që shesim ka garancinë tonë 1-vjeçare, dhe keni 30 ditë për ta kthyer në "
              "dyqan nëse nuk ju përshtatet. Orët janë të reja dhe të papërdorura."),
