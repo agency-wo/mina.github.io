@@ -175,8 +175,7 @@ LANGS = {
         "buy_items": [
             "1-year guarantee on every watch we sell.",
             "Cash on delivery anywhere in Albania, including Tirana.",
-            "Free delivery, usually 1 to 2 days.",
-            "30 days to return it in store if it is not right.",
+            "Delivery €3 (300 Lek), usually 1 to 2 days.",
             "Try it on first at our workshop on Rruga Aleksander Goga, Durrës.",
         ],
         "related_h": "What else we would show you at the counter",
@@ -232,8 +231,7 @@ LANGS = {
         "buy_items": [
             "Garanzia di 1 anno su ogni orologio che vendiamo.",
             "Pagamento alla consegna in tutta l’Albania, Tirana inclusa.",
-            "Consegna gratuita, di solito da 1 a 2 giorni.",
-            "30 giorni per restituirlo in negozio se non va bene.",
+            "Consegna €3 (300 Lek), di solito da 1 a 2 giorni.",
             "Provalo prima nel nostro laboratorio in Rruga Aleksander Goga, Durazzo.",
         ],
         "related_h": "Cosa vi mostreremmo al banco",
@@ -289,8 +287,7 @@ LANGS = {
         "buy_items": [
             "Garanci 1-vjeçare për çdo orë që shesim.",
             "Pagesë në dorëzim kudo në Shqipëri, përfshirë Tiranën.",
-            "Dërgesa falas, zakonisht 1 deri në 2 ditë.",
-            "30 ditë për ta kthyer në dyqan nëse nuk ju përshtatet.",
+            "Dërgesa 300 lekë (€3), zakonisht 1 deri në 2 ditë.",
             "Provojeni fillimisht në punishten tonë në Rrugën Aleksander Goga, Durrës.",
         ],
         "related_h": "Çfarë do t’ju tregonim te banaku",
@@ -401,23 +398,34 @@ def build_img_html(w, lang, cfg):
 
 # The courier time outside Durres in days, (min, max). The owner's figure, 2026-11-23:
 # usually 1 to 2 days. It is published as Offer.shippingDetails.deliveryTime.transitTime
-# on every product page, and the first RISK point and the "Free delivery" buy item say
+# on every product page, and the first RISK point and the "Delivery" buy item say
 # the same thing in words, so the three change together.
 TRANSIT_DAYS = (1, 2)
+
+# Delivery costs 3 euro anywhere in Albania (owner, 2026-12-07; it was free). Published
+# as Offer.shippingDetails.shippingRate, rewritten every run like TRANSIT_DAYS, and said
+# in words by the first RISK point, the "Delivery" buy item and shop_bits.DELIVERY_BAR.
+SHIPPING_EUR = 3
+
+# The 30-day return is gone (owner, 2026-12-07: "return is 1 year that's the guarantee
+# not 30 days"). What remains is the legal right to withdraw from a distance purchase,
+# 14 days (law 9902/2008 as amended; law 116/2026 neni 60 from 2027), so the Offer's
+# MerchantReturnPolicy says 14, not 30. Rewritten every run.
+RETURN_DAYS = 14
 
 # Risk reversal. Every line compresses that language's own shop/delivery.html and must
 # never outrun it. Glyphs are the three shop_bits.DELIVERY_BAR already uses, so the site
 # speaks one visual language; fa-truck and fa-undo are NOT in the subsetted font.
 RISK = {
-    "en": {"points": [("fas fa-map-marker-alt", "Free delivery anywhere in Albania, usually 1 to 2 days"),
+    "en": {"points": [("fas fa-map-marker-alt", "Delivery anywhere in Albania for &euro;3, usually 1 to 2 days"),
                       ("fas fa-euro-sign", "Pay the courier at the door, in cash"),
                       ("fas fa-arrow-left", "Not right? Hand it back without paying")],
            "link": "How ordering works"},
-    "it": {"points": [("fas fa-map-marker-alt", "Consegna gratuita in tutta l&rsquo;Albania, di solito da 1 a 2 giorni"),
+    "it": {"points": [("fas fa-map-marker-alt", "Consegna in tutta l&rsquo;Albania a &euro;3, di solito da 1 a 2 giorni"),
                       ("fas fa-euro-sign", "Pagate il corriere alla porta, in contanti"),
                       ("fas fa-arrow-left", "Non va bene? Restituitelo senza pagare")],
            "link": "Come funziona l&rsquo;ordine"},
-    "sq": {"points": [("fas fa-map-marker-alt", "D&euml;rges&euml; falas kudo n&euml; Shqip&euml;ri, zakonisht 1 deri n&euml; 2 dit&euml;"),
+    "sq": {"points": [("fas fa-map-marker-alt", "D&euml;rges&euml; kudo n&euml; Shqip&euml;ri me 300 lek&euml;, zakonisht 1 deri n&euml; 2 dit&euml;"),
                       ("fas fa-euro-sign", "Paguani korrierin te dera, me para n&euml; dor&euml;"),
                       ("fas fa-arrow-left", "Nuk ju p&euml;rshtatet? Kthejani pa paguar")],
            "link": "Si funksionon porosia"},
@@ -1602,8 +1610,15 @@ for w in watches:
                     ship["deliveryTime"]["transitTime"] = {
                         "@type": "QuantitativeValue", "minValue": TRANSIT_DAYS[0],
                         "maxValue": TRANSIT_DAYS[1], "unitCode": "DAY"}
+                if isinstance(ship, dict):
+                    ship["shippingRate"] = {"@type": "MonetaryAmount",
+                                            "value": str(SHIPPING_EUR), "currency": "EUR"}
                 if policy is not None:
                     off["hasMerchantReturnPolicy"] = policy
+                # After the first run the policy already lives in the Offer, so the
+                # Product-level pop above finds nothing: set the window where it sits now.
+                if isinstance(off.get("hasMerchantReturnPolicy"), dict):
+                    off["hasMerchantReturnPolicy"]["merchantReturnDays"] = RETURN_DAYS
             return m.group(1) + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + m.group(3)
 
         new_html = re.sub(r'(<script type="application/ld\+json" id="ld-json">)(.*?)(</script>)',

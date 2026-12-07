@@ -173,8 +173,8 @@ def build_main(slug, brand, lang, items):
         + crumb_html(lang, brand=brand)
         # Same strip the shop index carries, in the same place: directly under the
         # crumb, above the grid. A brand hub is where someone chooses a watch, and
-        # it was the one buying page that never told them delivery is free, that
-        # they pay the courier, or that they have 30 days. Same component, so the
+        # it was the one buying page that never told them what delivery costs, that
+        # they pay the courier, or about the guarantee. Same component, so the
         # terms can never drift between the two pages.
         + DELIVERY_CSS + delivery_bar_html(lang)
         + '<div class="max-w-7xl mx-auto px-6">'

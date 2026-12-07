@@ -186,20 +186,22 @@ DELIVERY_CSS = (
     "</style>"
 )
 
-# Wording is a summary of {lang}/shop/delivery.html and must not outrun it: free
-# delivery, pay the courier, 30 days. No figure that is not on that page.
+# Wording is a summary of {lang}/shop/delivery.html and must not outrun it:
+# delivery for 3 euro (owner, 2026-12-07), pay the courier, the 1-year guarantee.
+# The 30-day return is gone (owner, 2026-12-07: "return is 1 year that's the
+# guarantee not 30 days"). No figure that is not on that page.
 DELIVERY_BAR = {
-    "en": (("fas fa-map-marker-alt", "Free delivery anywhere in Albania"),
+    "en": (("fas fa-map-marker-alt", "Delivery anywhere in Albania: &euro;3"),
            ("fas fa-euro-sign", "Pay the courier when it arrives"),
-           ("fas fa-arrow-left", "30 days to return it"),
+           ("fas fa-shield-alt", "1-year guarantee on every watch"),
            "How ordering works"),
-    "it": (("fas fa-map-marker-alt", "Consegna gratuita in tutta l&rsquo;Albania"),
+    "it": (("fas fa-map-marker-alt", "Consegna in tutta l&rsquo;Albania: &euro;3"),
            ("fas fa-euro-sign", "Pagate il corriere alla consegna"),
-           ("fas fa-arrow-left", "30 giorni per il reso"),
+           ("fas fa-shield-alt", "Garanzia di 1 anno su ogni orologio"),
            "Come funziona l&rsquo;ordine"),
-    "sq": (("fas fa-map-marker-alt", "D&euml;rges&euml; falas kudo n&euml; Shqip&euml;ri"),
+    "sq": (("fas fa-map-marker-alt", "D&euml;rges&euml; kudo n&euml; Shqip&euml;ri: 300 lek&euml;"),
            ("fas fa-euro-sign", "Paguani korrierin kur mb&euml;rrin"),
-           ("fas fa-arrow-left", "30 dit&euml; p&euml;r ta kthyer"),
+           ("fas fa-shield-alt", "Garanci 1-vje&ccedil;are p&euml;r &ccedil;do or&euml;"),
            "Si funksionon porosia"),
 }
 

@@ -495,8 +495,8 @@ def main():
         # 3. visible Home > Shop crumb, placed on the LIGHT content area just above the
         #    filter controls. It must NOT go above the hero: a pale band between the dark
         #    sticky header and the dark hero cuts the top of the page in half.
-        #    Directly under it sits the delivery bar: free delivery, pay on arrival,
-        #    30 days to return, linking to shop/delivery.html. It answers the three
+        #    Directly under it sits the delivery bar: delivery for 3 euro, pay on arrival,
+        #    the 1-year guarantee, linking to shop/delivery.html. It answers the three
         #    objections a buyer outside Durres has before they will open a card.
         norm = re.sub(r'<style>\.shop-crumb.*?</nav>', "", norm, flags=re.S)   # drop any old copy
         norm = re.sub(r'<nav class="shop-crumb".*?</nav>', "", norm, flags=re.S)

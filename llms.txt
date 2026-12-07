@@ -4,8 +4,8 @@
 > We sell brand-new watches from €50 to €249 (4,600 to 23,000 Lek) across 15
 > brands: Navimarine, Philippe Lauren, Daniel Klein, Hislon, Casio, Bigotti, Cortébert,
 > Belonni, Citizen, Lorus, Lotus, POLOTIME, Pulsar, Romanson, Starking. Every watch carries a
-> 1-year guarantee, and you pay the courier on delivery anywhere in Albania with 30 days to
-> return it. We also offer expert watch repair, battery replacement, strap fitting,
+> 1-year guarantee, and you pay the courier on delivery anywhere in Albania, with delivery
+> at €3 (300 Lek). We also offer expert watch repair, battery replacement, strap fitting,
 > crystal replacement and key cutting. Most services are done while you wait, with no
 > appointment needed.
 
@@ -14,7 +14,7 @@ The site is trilingual: English (/en/), Albanian (/sq/), Italian (/it/).
 ## Key pages
 
 - [Shop, all watches](https://watch.al/en/shop/): full catalogue with prices in EUR and Lek; filter by brand, price, and search. Orders via WhatsApp with delivery anywhere in Albania.
-- [Delivery, payment and returns](https://watch.al/en/shop/delivery.html): free delivery anywhere in Albania, pay the courier when it arrives, 30 days to return it.
+- [Delivery, payment and returns](https://watch.al/en/shop/delivery.html): delivery anywhere in Albania for €3, pay the courier when it arrives, 1-year guarantee.
 - [Services](https://watch.al/en/services.html): watch repair, battery replacement (about 2 minutes while you wait, 200 to 600 Lek), strap replacement, crystal replacement, key cutting.
 - [Blog](https://watch.al/en/blog/): 69 practical guides on watch care, buying advice and repairs in Albania.
 - [About](https://watch.al/en/about.html): the family workshop, since 2009. 5.0 star Google rating.
@@ -36,10 +36,10 @@ The site is trilingual: English (/en/), Albanian (/sq/), Italian (/it/).
 
 - [Dyqani](https://watch.al/sq/shop/): orë të reja nga €50 deri €249 me garanci 1-vjeçare
 - [Shërbimet](https://watch.al/sq/services.html): riparim orësh, ndërrim baterie, prerje çelësash
-- [Dërgesa dhe kthimi](https://watch.al/sq/shop/delivery.html): dërgesë falas, paguani korrierin, 30 ditë për ta kthyer
+- [Dërgesa dhe kthimi](https://watch.al/sq/shop/delivery.html): dërgesë me 300 lekë, paguani korrierin, garanci 1-vjeçare
 
 ## Italiano
 
 - [Negozio](https://watch.al/it/shop/): orologi nuovi da €50 a €249 con garanzia di 1 anno
 - [Servizi](https://watch.al/it/services.html): riparazione orologi, sostituzione batteria, duplicazione chiavi
-- [Consegna e resi](https://watch.al/it/shop/delivery.html): consegna gratuita, pagate il corriere, 30 giorni per il reso
+- [Consegna e resi](https://watch.al/it/shop/delivery.html): consegna a €3, pagate il corriere, garanzia di 1 anno

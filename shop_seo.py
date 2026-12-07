@@ -13,8 +13,8 @@ Rules:
    visible-content rule; the GSC incident taught us to never let them diverge).
  - Counts and the price range are computed from watches.json at build time so the
    copy can never go stale.
- - Facts only: COD, free delivery (usually 1 to 2 days), 1-year guarantee, 30-day in-store
-   returns, Mon-Sat 8:30-13:30 and 16:30-20:30, Rruga Aleksander Goga. All owner-established.
+ - Facts only: COD, delivery 3 euro (usually 1 to 2 days), 1-year guarantee (the 30-day
+   return ended 2026-12-07, owner), Mon-Sat 8:30-13:30 and 16:30-20:30, Rruga Aleksander Goga. All owner-established.
  - The SEO prose block is below the grid. "Nothing is ever added above it" used to be
    written here as an absolute and it was already false when it was written: #newArrivals
    ships six cards above the grid, and the brand nav now sits there too. What the
@@ -46,7 +46,7 @@ COPY = {
         "top": ("If you want the premium end of what we stock rather than the entry point, "
                 "that is the Swiss-marked shelf: Hislon and Cort&eacute;bert, up to "
                 "&euro;{hi}. Every Hislon prints SAPPHIRE on the dial and the "
-                "Cort&eacute;bert is marked Swiss Made. Same 1-year guarantee, same free "
+                "Cort&eacute;bert is marked Swiss Made. Same 1-year guarantee, same "
                 "delivery, same cash on delivery as everything else on this page."),
         "faq_h": "Buying a watch from us",
         "brands_h": "Browse by brand",
@@ -54,7 +54,7 @@ COPY = {
             ("Can I order a watch online in Albania?",
              "Yes. Pick a watch on this page and message us on WhatsApp at " + phone("en")["wa_text"] + ". We "
              "deliver anywhere in Albania with cash on delivery, so you pay when the watch "
-             "arrives. Delivery is free and usually takes 1 to 2 days."),
+             "arrives. Delivery costs €3 (300 Lek) and usually takes 1 to 2 days."),
             ("Do you deliver watches to Tirana?",
              "Yes, and to every other city. Orders go out to Tirana, Shkodër, Vlorë, Elbasan, "
              "Korçë and the rest of Albania with cash on delivery. You can also reserve a watch "
@@ -72,8 +72,9 @@ COPY = {
              "you wait, straps, crystals and full servicing, Monday to Saturday from 8:30 to "
              "13:30 and 16:30 to 20:30."),
             ("What guarantee do the watches come with?",
-             "Every watch we sell carries our own 1-year guarantee, and you have 30 days to "
-             "return it in store if it is not right. The watches are brand new and unused."),
+             "Every watch we sell carries our own 1-year guarantee from the date of purchase: "
+             "if it stops working because of a manufacturing fault, we repair or replace it. "
+             "The watches are brand new and unused."),
         ],
         "desc": ("Brand-new watches from €{lo}, most under €100, with a 1-year guarantee. Order "
                  "on WhatsApp with cash on delivery in Tirana and across Albania, or try them on "
@@ -95,7 +96,7 @@ COPY = {
                 "lo scaffale con marcatura svizzera: Hislon e Cort&eacute;bert, fino a "
                 "&euro;{hi}. Ogni Hislon porta SAPPHIRE stampato sul quadrante e il "
                 "Cort&eacute;bert &egrave; marcato Swiss Made. Stessa garanzia di 1 anno, "
-                "stessa consegna gratuita e stesso pagamento alla consegna del resto della "
+                "stessa consegna e stesso pagamento alla consegna del resto della "
                 "pagina."),
         "faq_h": "Comprare un orologio da noi",
         "brands_h": "Sfoglia per marca",
@@ -103,7 +104,7 @@ COPY = {
             ("Posso ordinare un orologio online in Albania?",
              "Sì. Scegliete un orologio in questa pagina e scriveteci su WhatsApp al " + phone("it")["wa_text"] +
              ". Consegniamo in tutta l'Albania con pagamento alla consegna, quindi pagate "
-             "quando l'orologio arriva. La consegna è gratuita e richiede di solito da 1 a 2 giorni."),
+             "quando l'orologio arriva. La consegna costa €3 (300 Lek) e richiede di solito da 1 a 2 giorni."),
             ("Consegnate orologi a Tirana?",
              "Sì, e in ogni altra città. Gli ordini partono per Tirana, Scutari, Valona, Elbasan, "
              "Coriza e il resto dell'Albania con pagamento alla consegna. Potete anche riservare "
@@ -121,8 +122,9 @@ COPY = {
              "mentre aspettate, cinturini, vetri e revisioni complete, dal lunedì al sabato "
              "dalle 8:30 alle 13:30 e dalle 16:30 alle 20:30."),
             ("Che garanzia hanno gli orologi?",
-             "Ogni orologio che vendiamo ha la nostra garanzia di 1 anno, e avete 30 giorni per "
-             "restituirlo in negozio se non va bene. Gli orologi sono nuovi e mai usati."),
+             "Ogni orologio che vendiamo ha la nostra garanzia di 1 anno dalla data d'acquisto: "
+             "se smette di funzionare per un difetto di fabbrica, lo ripariamo o lo sostituiamo. "
+             "Gli orologi sono nuovi e mai usati."),
         ],
         "desc": ("Orologi nuovi da €{lo}, la maggior parte sotto €100, con garanzia 1 anno. "
                  "Ordina su WhatsApp con pagamento alla consegna a Tirana e in tutta l'Albania, "
@@ -143,7 +145,7 @@ COPY = {
         "top": ("Nëse doni pjesën më të lartë të asaj që mbajmë dhe jo hyrjen, është rafti me "
                 "shenjë zvicerane: Hislon dhe Cort&eacute;bert, deri në &euro;{hi}. Çdo Hislon "
                 "e ka SAPPHIRE të shtypur mbi ciferblat dhe Cort&eacute;bert është i shënuar "
-                "Swiss Made. E njëjta garanci 1-vjeçare, e njëjta dërgesë falas dhe e njëjta "
+                "Swiss Made. E njëjta garanci 1-vjeçare, e njëjta dërgesë dhe e njëjta "
                 "pagesë në dorëzim si gjithçka tjetër në këtë faqe."),
         "faq_h": "Si të blini një orë nga ne",
         "brands_h": "Shfleto sipas markës",
@@ -151,7 +153,7 @@ COPY = {
             ("A mund të porosis një orë online në Shqipëri?",
              "Po. Zgjidhni një orë në këtë faqe dhe na shkruani në WhatsApp në " + phone("sq")["wa_text"] + ". "
              "Dërgojmë kudo në Shqipëri me pagesë në dorëzim, pra paguani kur ora të mbërrijë. "
-             "Dërgesa është falas dhe zakonisht zgjat 1 deri në 2 ditë."),
+             "Dërgesa kushton 300 lekë (€3) dhe zakonisht zgjat 1 deri në 2 ditë."),
             ("A dërgoni orë në Tiranë?",
              "Po, dhe në çdo qytet tjetër. Porositë nisen për në Tiranë, Shkodër, Vlorë, Elbasan, "
              "Korçë dhe pjesën tjetër të Shqipërisë me pagesë në dorëzim. Mund të rezervoni një "
@@ -169,8 +171,9 @@ COPY = {
              "prisni, rripa, xhama dhe servisime të plota, nga e hëna në të shtunë nga 8:30 "
              "deri 13:30 dhe 16:30 deri 20:30."),
             ("Çfarë garancie kanë orët?",
-             "Çdo orë që shesim ka garancinë tonë 1-vjeçare, dhe keni 30 ditë për ta kthyer në "
-             "dyqan nëse nuk ju përshtatet. Orët janë të reja dhe të papërdorura."),
+             "Çdo orë që shesim ka garancinë tonë 1-vjeçare nga data e blerjes: nëse ndalon "
+             "së punuari për shkak të një defekti fabrike, e riparojmë ose e zëvendësojmë. "
+             "Orët janë të reja dhe të papërdorura."),
         ],
         "desc": ("Orë të reja nga €{lo}, shumica nën €100, me garanci 1 vit. Porosit në WhatsApp "
                  "me pagesë në dorëzim në Tiranë dhe në gjithë Shqipërinë, ose provoji në Durrës."),
