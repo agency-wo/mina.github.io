@@ -169,22 +169,22 @@ ARTICLES = [
         slug='cash-on-delivery-watches-albania', cat='buying',
         card=dict(
             en=dict(title='Cash on Delivery in Albania: How Buying a Watch Works',
-                    desc='You pay the courier at the door, with the box open and the watch in your hands. Delivery anywhere in Albania for €3, usually 1 to 2 days, and refusing it costs you nothing.'),
+                    desc='You pay the courier at the door, with the box open and the watch in your hands. Delivery anywhere in Albania for €3, usually 1 to 2 days, and if you refuse it, that €3 is all you pay.'),
             it=dict(title='Pagamento alla Consegna in Albania: Come Funziona',
-                    desc='Pagate il corriere alla porta, con la scatola aperta e l’orologio nelle vostre mani. Consegna in tutta l’Albania a €3, di solito da 1 a 2 giorni, e potete rifiutarlo senza pagare nulla.'),
+                    desc='Pagate il corriere alla porta, con la scatola aperta e l’orologio nelle vostre mani. Consegna in tutta l’Albania a €3, di solito da 1 a 2 giorni, e se lo rifiutate pagate solo quei €3.'),
             sq=dict(title='Pagesa në Dorëzim për Orët në Shqipëri: Si Funksionon',
-                    desc='E paguani korrierin te dera, me kutinë e hapur dhe orën në duart tuaja. Dërgesë kudo në Shqipëri me 300 lekë, zakonisht 1 deri në 2 ditë, dhe mund ta refuzoni pa ju kushtuar asgjë.'),
+                    desc='E paguani korrierin te dera, me kutinë e hapur dhe orën në duart tuaja. Dërgesë kudo në Shqipëri me 300 lekë, zakonisht 1 deri në 2 ditë, dhe nëse e refuzoni paguani vetëm ato 300 lekë.'),
         ),
     ),
     dict(
         slug='watch-returns-exchange-guarantee', cat='buying',
         card=dict(
             en=dict(title='Returns, Exchanges and the 1-Year Guarantee',
-                    desc='Refuse it at the door and pay nothing. Ordered by courier? The law gives you 14 days to change your mind. A 1-year guarantee on every watch, and what it does not cover.'),
+                    desc='Refuse it at the door and pay only €3. Ordered by courier? The law gives you 14 days to change your mind. A 1-year guarantee on every watch, and what it does not cover.'),
             it=dict(title='Resi, Cambi e la Garanzia di 1 Anno',
-                    desc='Rifiutatelo alla porta e non pagate nulla. Ordinato con il corriere? La legge vi dà 14 giorni per ripensarci. Garanzia di 1 anno su ogni orologio, e cosa non copre.'),
+                    desc='Rifiutatelo alla porta e pagate solo €3. Ordinato con il corriere? La legge vi dà 14 giorni per ripensarci. Garanzia di 1 anno su ogni orologio, e cosa non copre.'),
             sq=dict(title='Kthimet, Ndërrimet dhe Garancia 1-Vjeçare',
-                    desc='Refuzojeni te dera dhe nuk paguani asgjë. E porositët me korrier? Ligji ju jep 14 ditë për të ndryshuar mendje. Garanci 1-vjeçare për çdo orë, dhe çfarë nuk mbulon.'),
+                    desc='Refuzojeni te dera dhe paguani vetëm 300 lekë. E porositët me korrier? Ligji ju jep 14 ditë për të ndryshuar mendje. Garanci 1-vjeçare për çdo orë, dhe çfarë nuk mbulon.'),
         ),
     ),
     dict(
@@ -585,11 +585,11 @@ ARTICLES = [
         slug='buy-watch-without-trying-on', cat='buying',
         card=dict(
             en=dict(title='Is It Safe to Buy a Watch Without Trying It On?',
-                    desc='You pay at the door with the watch in your hands, you can refuse it for nothing, and we size the bracelet free at the counter. Why you do not need to measure anything first.'),
+                    desc='You pay at the door with the watch in your hands, you can refuse it for €3, and we size the bracelet free at the counter. Why you do not need to measure anything first.'),
             it=dict(title='&Egrave; Sicuro Comprare un Orologio Senza Provarlo?',
-                    desc='Pagate alla porta con l&rsquo;orologio in mano, potete rifiutarlo senza spendere nulla, e il bracciale lo adattiamo gratis al banco. Perch&eacute; non serve misurare niente.'),
+                    desc='Pagate alla porta con l&rsquo;orologio in mano, potete rifiutarlo pagando solo €3, e il bracciale lo adattiamo gratis al banco. Perch&eacute; non serve misurare niente.'),
             sq=dict(title='A &euml;sht&euml; e Sigurt&euml; t&euml; Blesh Or&euml; pa e Provuar?',
-                    desc='E paguani te dera me or&euml;n n&euml; dor&euml;, mund ta refuzoni pa ju kushtuar asgj&euml;, dhe braceletin ua p&euml;rshtatim falas te banaku. Pse nuk ju duhet t&euml; matni asgj&euml;.'),
+                    desc='E paguani te dera me or&euml;n n&euml; dor&euml;, mund ta refuzoni për vetëm 300 lekë, dhe braceletin ua p&euml;rshtatim falas te banaku. Pse nuk ju duhet t&euml; matni asgj&euml;.'),
         ),
     ),
     dict(

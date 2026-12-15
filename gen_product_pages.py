@@ -419,15 +419,15 @@ RETURN_DAYS = 14
 RISK = {
     "en": {"points": [("fas fa-map-marker-alt", "Delivery anywhere in Albania for &euro;3, usually 1 to 2 days"),
                       ("fas fa-euro-sign", "Pay the courier at the door, in cash"),
-                      ("fas fa-arrow-left", "Not right? Hand it back without paying")],
+                      ("fas fa-arrow-left", "Not for you? Hand it back for only &euro;3")],
            "link": "How ordering works"},
     "it": {"points": [("fas fa-map-marker-alt", "Consegna in tutta l&rsquo;Albania a &euro;3, di solito da 1 a 2 giorni"),
                       ("fas fa-euro-sign", "Pagate il corriere alla porta, in contanti"),
-                      ("fas fa-arrow-left", "Non va bene? Restituitelo senza pagare")],
+                      ("fas fa-arrow-left", "Non fa per voi? Restituitelo pagando solo &euro;3")],
            "link": "Come funziona l&rsquo;ordine"},
     "sq": {"points": [("fas fa-map-marker-alt", "D&euml;rges&euml; kudo n&euml; Shqip&euml;ri me 300 lek&euml;, zakonisht 1 deri n&euml; 2 dit&euml;"),
                       ("fas fa-euro-sign", "Paguani korrierin te dera, me para n&euml; dor&euml;"),
-                      ("fas fa-arrow-left", "Nuk ju p&euml;rshtatet? Kthejani pa paguar")],
+                      ("fas fa-arrow-left", "Nuk ju p&euml;rshtatet? Kthejani p&euml;r vet&euml;m 300 lek&euml;")],
            "link": "Si funksionon porosia"},
 }
 
