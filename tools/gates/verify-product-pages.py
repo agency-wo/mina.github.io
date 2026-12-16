@@ -95,7 +95,7 @@ GENDER_ROW = {
 # Albanian product page said "New", and the sold one "Sold", in English.
 COND_WORDS = {"New": {"en": "New", "it": "Nuovo", "sq": "I ri"},
               "Pre-owned": {"en": "Pre-owned", "it": "Usato", "sq": "I përdorur"}}
-SOLD_WORD = {"en": "Sold", "it": "Venduto", "sq": "Shitur"}
+SOLD_WORD = {"en": "Sold out", "it": "Esaurito", "sq": "Mbaroi stoku"}
 COND_ROW = {"en": "Condition", "it": "Condizione", "sq": "Gjendja"}
 
 

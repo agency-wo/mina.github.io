@@ -49,14 +49,14 @@ W = [w for w in json.loads((BASE / "watches.json").read_text(encoding="utf-8-sig
 S = catalog_stats.load()
 
 L = {
- "en": dict(sold="Sold", cta="Enquire", ig="See on Instagram", ref="Ref.",
+ "en": dict(sold="Sold out", cta="Enquire", ig="See on Instagram", ref="Ref.",
             cta_aria="Enquire about {n} via WhatsApp",
             wa="Hi\u2019s", was="Was ",
             msg="Hi, I\u2019m interested in the {b} {m}{r} listed on your website."),
- "it": dict(sold="Venduto", cta="Richiedi", ig="Vedi su Instagram", ref="Rif.",
+ "it": dict(sold="Esaurito", cta="Richiedi", ig="Vedi su Instagram", ref="Rif.",
             cta_aria="Richiedi info su {n} via WhatsApp", was="Prima ",
             msg="Salve, sono interessato all'orologio {b} {m}{r} sul vostro sito."),
- "sq": dict(sold="Shitur", cta="Pyesni", ig="Shiko n\u00eb Instagram", ref="Ref.",
+ "sq": dict(sold="Mbaroi stoku", cta="Pyesni", ig="Shiko n\u00eb Instagram", ref="Ref.",
             cta_aria="Pyesni per {n} ne WhatsApp", was="M\u00eb par\u00eb ",
             msg="Pershendetje, jam i interesuar per oren {b} {m}{r} ne faqen tuaj."),
 }
@@ -98,7 +98,7 @@ def card(w, lang):
           '<div class="watch-img-placeholder"><i class="fas fa-clock" aria-hidden="true"></i></div>'
     sold_ov = f'<div class="sold-overlay">{t["sold"]}</div>' if w.get("sold") else ""
     if w.get("sold"):
-        cta = f'<span style="font-size:.82rem;color:#6b6b6b">{t["sold"]}</span>'
+        cta = f'<span class="sold-pill">{t["sold"]}</span>'
     else:
         # No reference is a data gap, not a value. "(Ref. N/A)" went out in the
         # message that IS the checkout on this site. The segment is dropped
@@ -397,7 +397,7 @@ def build_new_page(lang, src):
     # on the brand pages (gen_brand_pages.py, same anchor on any ?v=).
     if '<script src="/stock-live.js' not in html:
         html = re.sub(r'(<script src="/shared\.js\?v=\d+" defer></script>)',
-                      r'\1\n  <script src="/stock-live.js?v=2" defer></script>',
+                      r'\1\n  <script src="/stock-live.js?v=3" defer></script>',
                       html, count=1)
     assert '<script src="/stock-live.js' in html, f"{lang}: new.html stock-live.js missing"
     return html

@@ -365,7 +365,7 @@ def build_page(slug, brand, lang):
     # cache-bust sweep must not be able to reach in here at all.
     if '<script src="/stock-live.js' not in html:
         html = re.sub(r'(<script src="/shared\.js\?v=\d+" defer></script>)',
-                      r'\1\n  <script src="/stock-live.js?v=2" defer></script>',
+                      r'\1\n  <script src="/stock-live.js?v=3" defer></script>',
                       html, count=1)
     assert '<script src="/stock-live.js' in html, f"{lang}/{slug}: stock-live.js missing"
     return html

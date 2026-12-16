@@ -36,7 +36,7 @@ SWISS_BRANDS = {"Hislon", "Cortébert"}
 # Google reads first said New on pages whose visitors were shown Nuovo or I ri.
 COND_LABEL = {"it": {"New": "Nuovo", "Pre-owned": "Usato"},
               "sq": {"New": "I ri", "Pre-owned": "I përdorur"}}
-SOLD_LABEL = {"en": "Sold", "it": "Venduto", "sq": "Shitur"}
+SOLD_LABEL = {"en": "Sold out", "it": "Esaurito", "sq": "Mbaroi stoku"}
 
 
 def cond_label(cond, lang):

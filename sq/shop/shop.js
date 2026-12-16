@@ -512,9 +512,9 @@
     var imgHtml = w.image
       ? '<a href="/sq/shop/' + w.id + '.html" aria-label="' + w.brand + ' ' + w.model + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? ' Swiss Watch' : '') + '"><picture><source srcset="' + w.image.replace(/\.jpe?g$/i, '.webp') + '" type="image/webp"><img src="' + w.image + '" alt="' + w.brand + ' ' + w.model + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? ' Swiss Watch' : '') + '" loading="lazy"></picture></a>'
       : '<div class="watch-img-placeholder"><i class="fas fa-clock" aria-hidden="true"></i></div>';
-    var soldOverlay = w.sold ? '<div class="sold-overlay">Shitur</div>' : '';
+    var soldOverlay = w.sold ? '<div class="sold-overlay">Mbaroi stoku</div>' : '';
     var ctaHtml = w.sold
-      ? '<span style="font-size:.82rem;color:#6b6b6b">Shitur</span>'
+      ? '<span class="sold-pill">Mbaroi stoku</span>'
       : '<a href="' + waMsg(w) + '" target="_blank" rel="noopener noreferrer" class="watch-cta" data-fb-contact="1" aria-label="Pyesni per ' + w.brand + ' ' + w.model + ' ne WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Pyesni</a>';
     return '<article class="watch-card' + (w.sold?' sold-card':'') + '">'
       + '<div class="watch-card-img">' + imgHtml + soldOverlay

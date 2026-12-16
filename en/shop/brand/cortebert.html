@@ -135,14 +135,14 @@ html.shop-filtered #newArrivals,html.shop-filtered nav.brand-nav{display:none}
 @media(max-width:600px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:1rem;padding:0 .75rem 3rem}.shop-controls{flex-direction:column;align-items:stretch;padding:.75rem 1rem;gap:.6rem}.shop-hero{padding:2.5rem 1rem 2rem}.shop-search-wrap{order:-1;max-width:100%}.shop-search-wrap i{display:none}.shop-search{font-size:1rem;padding:.55rem 1rem}.watch-card-body{padding:1rem 1rem .85rem}.watch-model{font-size:1.1rem}.watch-desc{font-size:.8rem;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.watch-price{font-size:1.2rem}.watch-cta{font-size:.76rem;padding:.42rem .85rem}.watch-card-footer{gap:.5rem}.shop-count{padding:0 .75rem .5rem}}
 .watch-card{background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-card);overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;transition:transform var(--transition-base),box-shadow var(--transition-base)}
 .watch-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px -8px rgba(180,148,92,.22)}
-.watch-card.sold-card{opacity:.6;pointer-events:none}
+.watch-card.sold-card{pointer-events:none}.sold-card .watch-badge{display:none}.sold-card .watch-card-img img{padding:1rem 1rem 3.7rem;filter:grayscale(.75);opacity:.6}.sold-card .watch-card-footer .watch-price{filter:grayscale(1);opacity:.7}
 .watch-card-img{position:relative;background:#fff;aspect-ratio:1/1;overflow:hidden;border-bottom:1px solid #ede8df}
 .watch-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1.5rem}
 .watch-img-placeholder{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--accent-gold);opacity:.35;font-size:3.5rem}
 .watch-badge{position:absolute;top:.75rem;right:.75rem;background:var(--btn-start);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.28rem .7rem;border-radius:9999px}
 .watch-card-img .sale-badge{position:absolute;top:1.15rem;left:-2.1rem;width:7.5rem;text-align:center;background:#06153b;color:#b4945c;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.32rem 0;border-radius:0;transform:rotate(-45deg);z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .was-price-line{font-size:.78rem;color:#aaa;text-decoration:line-through;margin:.1rem 0 0}
-.sold-overlay{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase}
+.sold-overlay{position:absolute;left:0;right:0;bottom:0;padding:.6rem .5rem .65rem;background:#06153b;border-top:2px solid #b4945c;color:#fff;text-align:center;white-space:nowrap;font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.2;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.sold-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1.1rem;border:1px solid #d9d0bf;border-radius:9999px;background:#faf6ec;color:#5c574d;font-size:.82rem;font-weight:600;white-space:nowrap}@media(max-width:600px){.sold-pill{align-self:stretch}.sold-overlay{font-size:.88rem;letter-spacing:.06em;padding:.45rem .25rem .5rem}.sold-card .watch-card-img img{padding:.6rem .6rem 2.6rem}}@media(max-width:359px){.sold-overlay{font-size:.76rem}.sold-pill{padding:.5rem .3rem;font-size:.74rem}}
 .watch-card-body{background:#fff;padding:1.4rem 1.5rem 1.25rem;flex:1;display:flex;flex-direction:column}
 .watch-brand{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-gold-accessible);margin-bottom:.2rem}
 .watch-model{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:800;color:var(--btn-start);line-height:1.2;margin-bottom:.35rem}
@@ -286,7 +286,7 @@ html.shop-filtered #newArrivals,html.shop-filtered nav.brand-nav{display:none}
   <script src="/tt-policy.js" defer></script>
   <script src="/pixel.js" defer></script>
   <script src="/shared.js?v=26" defer></script>
-  <script src="/stock-live.js?v=2" defer></script>
+  <script src="/stock-live.js?v=3" defer></script>
   
   <!-- End Meta Pixel Code -->
 

@@ -502,9 +502,9 @@
     var imgHtml = w.image
       ? '<a href="/it/shop/' + w.id + '.html" aria-label="' + w.brand + ' ' + w.model + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? ' Swiss Watch' : '') + '"><picture><source srcset="' + w.image.replace(/\.jpe?g$/i, '.webp') + '" type="image/webp"><img src="' + w.image + '" alt="' + w.brand + ' ' + w.model + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? ' Swiss Watch' : '') + '" loading="lazy"></picture></a>'
       : '<div class="watch-img-placeholder"><i class="fas fa-clock" aria-hidden="true"></i></div>';
-    var soldOverlay = w.sold ? '<div class="sold-overlay">Venduto</div>' : '';
+    var soldOverlay = w.sold ? '<div class="sold-overlay">Esaurito</div>' : '';
     var ctaHtml = w.sold
-      ? '<span style="font-size:.82rem;color:#6b6b6b">Venduto</span>'
+      ? '<span class="sold-pill">Esaurito</span>'
       : '<a href="' + waMsg(w) + '" target="_blank" rel="noopener noreferrer" class="watch-cta" data-fb-contact="1" aria-label="Richiedi info su ' + w.brand + ' ' + w.model + ' via WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i> Richiedi</a>';
     return '<article class="watch-card' + (w.sold?' sold-card':'') + '">'
       + '<div class="watch-card-img">' + imgHtml + soldOverlay
