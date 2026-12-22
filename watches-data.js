@@ -1515,7 +1515,7 @@ window.WATCHES_DATA = [
     "price": 103,
     "currency": "EUR",
     "image": "/images/watches/daniel-klein-14248.webp",
-    "sold": false,
+    "sold": true,
     "added": "2026-09-07",
     "styles": [
       "chronograph",
