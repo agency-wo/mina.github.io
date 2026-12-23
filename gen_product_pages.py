@@ -367,6 +367,25 @@ def build_price_html(price, currency, lang="en"):
 #         Sold overrides the condition badge, and the discount ribbon logic below.
 #         Both words in the page's language (shop_bits.cond_label, SOLD_LABEL): this
 #         printed the English "New" and "Sold" on every Italian and Albanian page.
+#         A watch with a folder in /w3d/ also turns by hand: w3d.js lays the canvas over the
+#         photo once the photo is painted, so the photo stays the LCP and the fallback.
+#         The hint is shown by the class w3d.js sets, never without a working canvas.
+W3D_JS = hashlib.sha1((BASE / "w3d.js").read_bytes()).hexdigest()[:8]
+W3D_HINT = {"en": "Drag to turn it", "it": "Trascina per girarlo", "sq": "T&euml;rhiqeni p&euml;r ta rrotulluar"}
+
+
+def w3d_folder(w):
+    """The watch's 3D folder and a version from its bytes, or None."""
+    d = BASE / "w3d" / w["id"]
+    files = [d / n for n in ("mesh.bin", "photo.webp", "under.webp")]
+    if not all(p.exists() for p in files):
+        return None
+    h = hashlib.sha1()
+    for p in files:
+        h.update(p.read_bytes())
+    return f"/w3d/{w['id']}/", h.hexdigest()[:8]
+
+
 def build_img_html(w, lang, cfg):
     image = w.get("image", "")
     if not image:
@@ -385,13 +404,23 @@ def build_img_html(w, lang, cfg):
     op, p = w.get("originalPrice"), w.get("price")
     if op and p and op > p:
         sale = f'<span class="sale-badge">-{pct_off(p, op)}%</span>'
-    return (
-        f'<div class="watch-img-wrap">'
+    pic = (
         f"<picture>"
         f'<source srcset="{webp}" type="image/webp">'
         f'<img src="{jpg}" alt="{alt}" fetchpriority="high" loading="eager">'
         f"</picture>"
-        f'<span class="watch-badge-pg">{badge}</span>{sale}'
+    )
+    hint = ""
+    turn = None if sold else w3d_folder(w)
+    if turn:
+        pic = f'<div class="pdp-3d" data-w3d="{turn[0]}" data-v="{turn[1]}">{pic}</div>'
+        hint = (f'<span class="pdp-turn" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" '
+                f'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+                f'<path d="M3 9.5c2 3.2 5.4 4.8 9 4.8s7-1.6 9-4.8"/><path d="M3.4 14 3 9.5l4.4.5M20.6 14 21 9.5l-4.4.5"/></svg>'
+                f'{W3D_HINT[lang]}</span><script src="/w3d.js?v={W3D_JS}" defer></script>')
+    return (
+        f'<div class="watch-img-wrap{" is-3d" if turn else ""}">{pic}'
+        f'<span class="watch-badge-pg">{badge}</span>{sale}{hint}'
         f"</div>"
     )
 
@@ -681,6 +710,25 @@ PDP_CSS = "<style id=\"pdp-css\">" + (
     ".btn-primary.wa-hdr{padding:.5rem .6rem!important;min-width:0}"
     "}"
 ) + "</style>"
+
+
+# Only on the pages that have a 3D folder, so the others keep their bytes (and their lastmod).
+# The turning watch (w3d.js). The square sits inside the frame, the canvas fills the square.
+# multiply drops the photo's white ground onto the soft one, so photo and canvas look the same.
+W3D_CSS = (
+    ".watch-img-wrap.is-3d{background:radial-gradient(circle at 50% 44%,#fff 42%,#f1f2f5 78%,#e6e8ed 100%)}"
+    ".pdp-3d{position:absolute;inset:.75rem}"
+    ".watch-img-wrap .pdp-3d img{padding:0;mix-blend-mode:multiply}"
+    ".pdp-turn{position:absolute;right:.85rem;bottom:.85rem;z-index:2;display:inline-flex;"
+    "align-items:center;gap:.4rem;white-space:nowrap;padding:.3rem .75rem;border-radius:9999px;"
+    "background:rgba(255,255,255,.86);border:1px solid #e3e5ea;color:#3c4356;font-size:.78rem;line-height:1.3;"
+    "opacity:0;transition:opacity .4s;pointer-events:none}"
+    ".pdp-3d.w3d-on~.pdp-turn{opacity:1}"
+    ".pdp-3d.w3d-used~.pdp-turn{opacity:0}"
+    ".stock-oos .pdp-turn{display:none}"
+    ".stock-oos .pdp-3d canvas{filter:grayscale(.75);opacity:.6!important}"
+    "@media(max-width:768px){.pdp-3d{inset:.5rem}.pdp-turn{right:.6rem;bottom:.6rem;font-size:.74rem}}"
+)
 
 
 # [DB-017.l] replace_pdp_css — refresh the pdp-css style block, or install it once
@@ -1624,7 +1672,10 @@ for w in watches:
         new_html = re.sub(r'(<script type="application/ld\+json" id="ld-json">)(.*?)(</script>)',
                           _set_ld_desc, new_html, count=1, flags=re.S)
 
-        new_html = replace_pdp_css(new_html, PDP_CSS)
+        css = PDP_CSS
+        if w3d_folder(w) and not w.get("sold"):
+            css = css.replace("</style>", W3D_CSS + "</style>")
+        new_html = replace_pdp_css(new_html, css)
         new_html = rewrite_ambient_wa(new_html, w, lang)
         new_html = replace_biz_ld(new_html, lang)
         new_html = add_call_bar(new_html, lang, w)

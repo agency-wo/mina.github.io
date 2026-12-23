@@ -34,9 +34,9 @@
       "gold-tone"
     ],
     "gender": "women",
-    "description_en": "A refined ladies' watch with a rose gold-tone case and bracelet. Slim profile, elegant dial, sapphire crystal, and reliable quartz movement - effortless everyday style.",
-    "description_it": "Orologio da donna raffinato con cassa e bracciale in oro rosa. Profilo sottile, quadrante elegante, cristallo zaffiro e movimento al quarzo affidabile.",
-    "description_sq": "Orë elegante për femra me kasë dhe byzylyk në ngjyrë ari rozë. Profil i hollë, cadran elegant, xham safiri dhe lëvizje kuarci e besueshme."
+    "description_en": "A ladies' watch in two-tone steel with a gold-tone, crystal-set bezel and a two-tone bracelet. White mother-of-pearl dial with crystal indices, gold-tone hands, a magnified date window at 3, and a sapphire crystal. Quartz movement.",
+    "description_it": "Orologio da donna in acciaio bicolore con lunetta color oro con cristalli e bracciale bicolore. Quadrante in madreperla bianca con indici in cristallo, lancette color oro, finestrella data con lente alle 3 e vetro zaffiro. Movimento al quarzo.",
+    "description_sq": "Orë për femra në çelik dyngjyrësh me lunetë në ngjyrë ari me kristale dhe byzylyk dyngjyrësh. Ciferblat sedefi i bardhë me tregues prej kristali, akrepa në ngjyrë ari, dritare date me lente në orën 3 dhe xham safiri. Mekanizëm kuarci."
   },
   {
     "id": "watch-3",
@@ -152,9 +152,9 @@
       "gold-tone"
     ],
     "gender": "men",
-    "description_en": "The Classic CL214S-04SS in two-tone stainless steel - silver case with gold-tone accents. Fluted bezel, clean silver dial with gold-tone hands and indices, sapphire crystal, and date window. Timeless dress elegance at its finest.",
-    "description_it": "Il Classic CL214S-04SS in acciaio inossidabile bicolore - cassa argentata con dettagli dorati. Lunetta zigrinata, quadrante argentato con lancette e indici dorati, cristallo zaffiro e finestrella data. Eleganza senza tempo.",
-    "description_sq": "Classic CL214S-04SS ne celiku inox dy-tone - kase argjendi me detaje te arta. Bezel i gdhendur, cadran argjendi me akrape dhe tregues te arte, xham safiri dhe dritare date. Elegance klasike ne kulmin e saj."
+    "description_en": "The Classic CL214S-04SS in brushed and polished stainless steel. Black dial with silver-tone hands and applied baton indices, a smooth bezel, sapphire crystal, and a date window at 3. A dress watch that goes with everything.",
+    "description_it": "Il Classic CL214S-04SS in acciaio inossidabile spazzolato e lucido. Quadrante nero con lancette e indici a bastone applicati color argento, lunetta liscia, vetro zaffiro e finestrella data alle 3. Un orologio elegante che va con tutto.",
+    "description_sq": "Classic CL214S-04SS në çelik inox të brushuar dhe të lëmuar. Ciferblat i zi me akrepa dhe tregues shiritash të aplikuar në ngjyrë argjendi, lunetë e lëmuar, xham safiri dhe dritare date në orën 3. Një orë elegante që shkon me gjithçka."
   },
   {
     "id": "watch-9",
