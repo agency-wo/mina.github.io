@@ -135,6 +135,17 @@ def regenerate(watches, why):
     print(why)
 
 
+def sale_drift():
+    """[DB-027] True when the pages show a sale that is over, or miss one that has begun.
+
+    The daily run exits early when no stock flag moved, so without this the pages would keep the
+    sale prices after 31 December until somebody edited a watch."""
+    sys.path.insert(0, str(BASE))
+    from catalog_stats import sale_on
+    shown = 'data-iws="' in (BASE / "en" / "shop" / "index.html").read_text(encoding="utf-8-sig")
+    return shown != sale_on()
+
+
 def main():
     # --regen: rebuild from whatever watches.json says now, no CRM call. This is
     # the admin-panel path: the flag is already written, the site has to catch up.
@@ -144,6 +155,10 @@ def main():
         return
     stock = fetch_stock()
     if stock is None:
+        if sale_drift():        # the end of a sale does not wait for the stock feed
+            watches = json.loads((BASE / "watches.json").read_text(encoding="utf-8-sig"))
+            regenerate(watches, "sale boundary passed: prices rebuilt without the stock feed")
+            return              # exit 0, or the Action would not commit what was just rebuilt
         sys.exit(2)
     watches = json.loads((BASE / "watches.json").read_text(encoding="utf-8-sig"))
     changed, report = apply_stock(watches, stock)
@@ -157,6 +172,9 @@ def main():
         for wid in report["unlinked"]:
             print("  -", wid)
 
+    if not changed and sale_drift():
+        regenerate(watches, "sale boundary passed: prices rebuilt")
+        return
     if not changed:
         print("already reconciled — zero diff by design")
         return

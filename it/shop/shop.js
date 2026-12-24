@@ -87,7 +87,7 @@
       // max of 249 could never be reached by a snapped handle.
       (function(){
         var ps = [];
-        WATCHES.forEach(function(w){ if(!w.deleted && w.price) ps.push(w.price); });
+        WATCHES.forEach(function(w){ if(!w.deleted && w.price) ps.push(w.price, sold(w).price); });
         if(!ps.length) return;
         PRICE_MIN = Math.floor(Math.min.apply(null, ps) / 5) * 5;
         PRICE_MAX = Math.ceil(Math.max.apply(null, ps) / 5) * 5;
@@ -283,6 +283,11 @@
   // same question in gen_shop_index.card(). pctOff is catalog_stats.pct_off: half-up, as
   // Math.floor(x + 0.5), because Python's round() is banker's and the two would part at .5.
   function hasSale(w){ return !!w.price && w.originalPrice > w.price; }
+  // [DB-027] the year-end sale: IWSale in inapp.js gives each record as it is sold now, and the
+  // record itself once the sale is over. The data file always holds the regular price.
+  function sold(w){ return window.IWSale ? window.IWSale.view(w) : w; }
+  function badgePct(w){ return window.IWSale ? window.IWSale.pct(w) : pctOff(w); }
+  function saleAttr(w){ return window.IWSale ? window.IWSale.attr(w, SEP) : ''; }
   function pctOff(w){ return Math.floor((w.originalPrice - w.price) * 100 / w.originalPrice + 0.5); }
 
   function initStyleChips(WATCHES){
@@ -294,7 +299,8 @@
     if(!present.length) return;
     var html = ['<button class="filter-chip active" aria-pressed="true" data-style="all">' + STYLE_ALL_LABEL + '</button>'];
     // "On sale" leads the categories while anything is discounted, and is gone when nothing is
-    if(WATCHES.some(function(w){ return !w.deleted && !w.sold && hasSale(w); })){
+    // (while the year-end sale covers every watch the chip would filter nothing, so it steps aside)
+    if(WATCHES.some(function(w){ return !w.deleted && !w.sold && hasSale(w) && !sold(w).regularPrice; })){
       html.push('<button class="filter-chip" data-style="sale">' + SALE_LABEL + '</button>');
     }
     present.forEach(function(s){
@@ -373,7 +379,7 @@
   function renderWatches(watches){
     // [DB-006] deleted (retired) entries leave the catalog everywhere; SOLD
     // ones stay visible with their badge — the two must never be confused
-    var filtered = watches.filter(function(w){ return !w.deleted; });
+    var filtered = watches.filter(function(w){ return !w.deleted; }).map(sold);
     if(currentFilter !== 'all') filtered = filtered.filter(function(w){ return w.condition === currentFilter; });
 
     if(currentBrand !== 'all'){
@@ -509,7 +515,7 @@
     return '<article class="watch-card' + (w.sold?' sold-card':'') + '">'
       + '<div class="watch-card-img">' + imgHtml + soldOverlay
       + '<span class="watch-badge">' + cond + '</span>'
-      + (hasSale(w) ? '<span class="sale-badge">−' + pctOff(w) + '%</span>' : '')
+      + (hasSale(w) ? '<span class="sale-badge">−' + badgePct(w) + '%</span>' : '')
       + '</div>'
       + '<div class="watch-card-body">'
       + '<p class="watch-brand">' + w.brand + (SWISS_BRANDS.indexOf(w.brand) !== -1 ? '<span style="font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6b93;font-weight:500;margin-left:.4rem;vertical-align:middle">Swiss</span>' : '') + '</p>'
@@ -518,7 +524,7 @@
       + '<p class="watch-desc">' + (w.description_it || w.description_en || '') + '</p>'
       + '<div class="watch-card-footer">'
       + '<div>'
-      + '<p class="watch-price">' + fmt(w.price, w.currency) + fmtLek(w.price, w.currency) + '</p>'
+      + '<p class="watch-price"' + saleAttr(w) + '>' + fmt(w.price, w.currency) + fmtLek(w.price, w.currency) + '</p>'
       + (hasSale(w) ? '<p class="was-price-line">Prima ' + (w.currency==='EUR'?'€':w.currency) + w.originalPrice + '</p>' : '')
       + '</div>'
       + '<a href="https://instagram.com/iglisiwatch" target="_blank" rel="noopener noreferrer" class="watch-ig-link" aria-label="Vedi su Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>'

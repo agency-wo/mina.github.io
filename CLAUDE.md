@@ -179,6 +179,13 @@ Breaking one of these has caused a real incident. They are not style preferences
   file cannot follow Google. Read it from that constant, and confirm it against the profile before
   publishing it anywhere. A dropping count is normal. `scripts/fix-reviews.py` is retired and
   raises if run.
+- **A sale on every watch is a view, never an edit of `watches.json`** (2026-12-24, 10% off until the end of
+  31 December 2026, [DB-027]). The data keeps the regular price; `catalog_stats.SALE` and `sale_view()` lower it,
+  `inapp.js` ([UI-021]) counts down, and both stop at the same second: open pages restore themselves, the stock job
+  rebuilds the rest that night. The 10% holds in euro **and** in Lek, so a few watches come out a euro lower. **The end
+  date is never moved**: the page counts down to it, and a limited time that is not true is banned by consumer law. For
+  the next sale change `SALE` and the constants in `inapp.js` together, plus the wording and the two extra schedules
+  in `stock-sync.yml`. Test with `IW_NOW=<ISO time>` in front of a generator, the stock job or a gate.
 - Some counts must be **recomputed, not incremented** (steel watches, blue dials, subdials). When a
   new item cannot be classified, **drop the total rather than guess at it.**
 

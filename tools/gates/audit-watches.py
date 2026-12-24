@@ -91,6 +91,8 @@ def jsonld_blocks(html):
 #         what catches a stale price and an un-localized SQ/IT title in the same
 #         assertion.
 def main():
+    sys.path.insert(0, str(BASE))
+    from catalog_stats import sale_view
     # --- load both data files ---
     j = {x["id"]: x for x in json.loads(corpus.sig((BASE / "watches.json")))}
     t = corpus.sig((BASE / "watches-data.js"))
@@ -200,19 +202,20 @@ def main():
                     flag(f"{i} [{lang}]: unpriced watch still carries a price meta")
                 continue
 
-            if str(off.get("price")) != str(w["price"]):
-                flag(f"{i} [{lang}]: offer price {off.get('price')!r} != {w['price']}")
+            s = sale_view(w)   # [DB-027] the watch as it is sold today
+            if str(off.get("price")) != str(s["price"]):
+                flag(f"{i} [{lang}]: offer price {off.get('price')!r} != {s['price']}")
             alls = [p["price"] for p in off.get("priceSpecification", [])
                     if p.get("priceCurrency") == "ALL"]
-            if alls and str(alls[0]) != str(lek(w["price"])):
-                flag(f"{i} [{lang}]: ALL price {alls[0]!r} != {lek(w['price'])}")
+            if alls and str(alls[0]) != str(lek(s["price"])):
+                flag(f"{i} [{lang}]: ALL price {alls[0]!r} != {lek(s['price'])}")
             # A sale's regular price (2026-10-15): exactly one StrikethroughPrice, equal to
             # originalPrice, while the watch is on sale, and none otherwise. Google shows it
             # struck through beside the price, so a stale one advertises a discount that ended.
             strikes = [p for p in off.get("priceSpecification", [])
                        if str(p.get("priceType", "")).endswith("StrikethroughPrice")]
-            op = w.get("originalPrice")
-            want_strike = [str(op)] if op and op > w["price"] else []
+            op = s.get("originalPrice")
+            want_strike = [str(op)] if op and op > s["price"] else []
             if [str(p.get("price")) for p in strikes] != want_strike:
                 flag(f"{i} [{lang}]: StrikethroughPrice {[p.get('price') for p in strikes]} "
                      f"!= {want_strike} (originalPrice {op!r})")
@@ -225,8 +228,8 @@ def main():
             og = re.search(r'property="product:price:amount" content="([^"]*)"', html)
             if not og:
                 flag(f"{i} [{lang}]: missing og product:price:amount meta")
-            elif og.group(1) != str(w["price"]):
-                flag(f"{i} [{lang}]: og price {og.group(1)!r} != {w['price']}")
+            elif og.group(1) != str(s["price"]):
+                flag(f"{i} [{lang}]: og price {og.group(1)!r} != {s['price']}")
 
         # sitemap coverage
         n_url = len(re.findall(rf"<loc>https://watch\.al/(?:en|it|sq)/shop/{re.escape(i)}\.html</loc>", sitemap))
@@ -261,6 +264,9 @@ def main():
                         and not prod.get("review") and not prod.get("aggregateRating"):
                     flag(f"{wid or prod.get('name')} [{lang}]: shop-index ItemList Product "
                          f"with no offers, review or rating")
+                if off and wid in j and str(off.get("price")) != str(sale_view(j[wid]).get("price")):
+                    flag(f"{wid} [{lang}]: shop-index ItemList Offer {off.get('price')!r} != "
+                         f"{sale_view(j[wid]).get('price')}")
                 if off and str(off.get("price")) in ("0", "None", ""):
                     flag(f"{wid or prod.get('name')} [{lang}]: shop-index ItemList Offer "
                          f"quotes price {off.get('price')!r}")
@@ -301,8 +307,9 @@ def main():
                     flag(f"{wid or node.get('name')} [{lang}]: homepage Offer for a watch the "
                          f"catalogue no longer lists")
                     continue
-                if str(off.get("price")) != str(w.get("price")):
-                    flag(f"{wid} [{lang}]: homepage Offer price {off.get('price')!r} != {w.get('price')}")
+                if str(off.get("price")) != str(sale_view(w).get("price")):
+                    flag(f"{wid} [{lang}]: homepage Offer price {off.get('price')!r} != "
+                         f"{sale_view(w).get('price')}")
                 if off.get("priceCurrency") != w.get("currency", "EUR"):
                     flag(f"{wid} [{lang}]: homepage Offer currency {off.get('priceCurrency')!r}")
                 want = ("https://schema.org/OutOfStock" if w.get("sold")
@@ -339,6 +346,7 @@ def main():
                 continue
             seen[kind].add(wid)
             got = re.search(r'€(\d+)<(?:small|span)[^>]*> &middot; ([\d.,]+) L<', block)
+            w = sale_view(w)
             want = f"€{w.get('price')} · {nfmt(lek(w.get('price')), lang)} L"
             if not got:
                 flag(f"{lang}/index.html: {kind} card for {wid} has no price line; "
@@ -547,7 +555,7 @@ def main():
     # from it. The card badge was a typed "-10%" until then, right only for the one discounted
     # watch there was, so the static cards are held to the data here. shop.js mirrors them, and
     # the headless check is what proves that half: this gate cannot run a browser.
-    from catalog_stats import pct_off
+    from catalog_stats import SALE, badge_pct, sale_attr, sale_on, was_text
     for w in j.values():
         op = w.get('originalPrice')
         if op is None or w.get('deleted'):
@@ -565,18 +573,55 @@ def main():
             w = j.get(href.group(1)) if href else None
             if not w:
                 continue
+            w = sale_view(w)
             op, p = w.get('originalPrice'), w.get('price')
             badge = re.search(r'<span class="sale-badge">−(\d+)%</span>', block)
-            was = re.search(r'<p class="was-price-line">[^<]*€(\d+)</p>', block)
+            was = re.search(r'<p class="was-price-line">([^<]*)</p>', block)
             if op and p and op > p:
-                if not badge or int(badge.group(1)) != pct_off(p, op):
+                if not badge or int(badge.group(1)) != badge_pct(w):
                     flag(f"{lang}/shop/index.html: {w['id']} badge "
-                         f"{badge.group(0) if badge else 'missing'}, expected −{pct_off(p, op)}%")
-                if not was or int(was.group(1)) != op:
+                         f"{badge.group(0) if badge else 'missing'}, expected −{badge_pct(w)}%")
+                if not was or not was.group(1).endswith(' ' + was_text(w, lang)):
                     flag(f"{lang}/shop/index.html: {w['id']} was-price "
                          f"{was.group(1) if was else 'missing'}, expected {op}")
             elif badge or was:
                 flag(f"{lang}/shop/index.html: {w['id']} shows a sale it does not have")
+
+    # --- 15. the year-end sale ([DB-027], 2026-12-24). inapp.js stops it in the browser and shop.js
+    # draws the grid from inapp.js, so its four values are held to catalog_stats here. Every price
+    # that can go back carries data-iws, on every page that shows one, and no page carries it once
+    # the sale is over: that would be a price for a promotion that ended.
+    from catalog_stats import LEK_RATE
+    js = corpus.sig(BASE / "inapp.js")
+    m = re.search(r"var PCT = (\d+), END = '([^']+)', RATE = ([\d.]+);", js)
+    if not m or (int(m.group(1)), m.group(2), float(m.group(3))) != (SALE["pct"], SALE["end"], LEK_RATE):
+        flag(f"inapp.js: sale constants {m and m.groups()} != {SALE['pct']}, {SALE['end']}, {LEK_RATE}")
+    for w in j.values():
+        s = sale_view(w)
+        if s is not w and (s["price"] * 100 > w["price"] * (100 - SALE["pct"])
+                           or lek(s["price"]) * 100 > lek(w["price"]) * (100 - SALE["pct"])):
+            flag(f"{w['id']}: {s['price']} euro is less than {SALE['pct']}% off {w['price']}")
+    price_tag = re.compile(r'<(?:p|span) class="(?:watch-price|watch-price-pg|hw-price|rel-price)"[^>]*>')
+    for f in corpus.html_files():
+        t = corpus.sig(f)
+        rel = f.relative_to(BASE).as_posix()
+        if not sale_on():
+            if "data-iws" in t:
+                flag(f"{rel}: still carries the prices of a sale that is over")
+            continue
+        for tag in price_tag.findall(t):
+            if "data-iws=" not in tag:
+                after = t[t.index(tag) + len(tag):][:40]
+                if "€" in after or " L" in after:
+                    flag(f"{rel}: a price without its sale data: {after[:30]!r}")
+                    break
+    if sale_on():
+        for lang in LANGS:
+            page = corpus.sig(BASE / lang / "shop" / "index.html")
+            for w in j.values():
+                a = sale_attr(sale_view(w), lang)
+                if a and not w.get("deleted") and a not in page:
+                    flag(f"{lang}/shop/index.html: {w['id']} does not carry {a.strip()}")
 
     # --- 14. the card's condition word speaks the page's language (2026-10-15). The static
     # cards printed the English "New" on every Italian and Albanian shop index, New Arrivals and

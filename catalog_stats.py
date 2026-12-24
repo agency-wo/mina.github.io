@@ -34,8 +34,10 @@ it touched. Stats still computes them because the gates and the generators need
 to reason about the catalogue; nothing may print them. {b} and the prices stay.
 """
 import json
+import os
 import re
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).parent
@@ -86,6 +88,83 @@ def pct_off(price, original):
     in the browser, and the static card and the repainted one would disagree.
     """
     return int((original - price) * 100 / original + 0.5)
+
+
+# [DB-027] THE YEAR-END SALE (the owner, 2026-12-24): 10% off every watch until the end of the year.
+# watches.json keeps the REGULAR price. sale_view() is the one place that lowers it, so a watch
+# added during the sale is discounted too, the admin panel never shows a sale price as the real
+# one, and nothing has to be put back by hand: past `end` sale_view() returns the record as it is.
+# inapp.js ([UI-021]) carries the same four values for the browser, where it stops the sale at the
+# second it ends; tools/gates/audit-watches.py check 15 holds the two copies together.
+# THE END DATE IS A PROMISE. The page counts down to it, so it is never moved: a limited time that
+# is not true is on the consumer law's list of banned practices, and it is dishonest anyway.
+SALE = {"pct": 10,
+        "start": "2026-12-24T00:00:00+01:00",
+        "end": "2027-01-01T00:00:00+01:00",
+        "last_day": "2026-12-31"}
+
+
+def sale_on(at=None):
+    """[DB-027.a] True between start and end. IW_NOW (an ISO time) stands in for the clock in tests."""
+    if at is None:
+        at = os.environ.get("IW_NOW")
+    at = datetime.fromisoformat(at) if at else datetime.now().astimezone()
+    return datetime.fromisoformat(SALE["start"]) <= at < datetime.fromisoformat(SALE["end"])
+
+
+def sale_price(price):
+    """[DB-027.b] The whole euro at which BOTH printed prices are at least 10% lower.
+
+    Lek is rounded to hundreds from the euro, so 10% off 60 euro (54) printed 5,000 L against
+    5,500 L, which is 9.1%: a claim of 10% that the price an Albanian buyer pays did not keep.
+    Integers only, mirrored by salePrice() in inapp.js."""
+    keep = 100 - SALE["pct"]
+    s = price * keep // 100
+    while lek(s) * 100 > lek(price) * keep:
+        s -= 1
+    return s
+
+
+def sale_view(w, at=None):
+    """[DB-027.c] The record as it is sold now. Outside the sale it is the record itself.
+
+    originalPrice becomes the price struck through. A watch already reduced keeps the price it had
+    before its first reduction, which is what the reference price is when a reduction grows."""
+    if not w.get("price") or w.get("currency", "EUR") != "EUR" or not sale_on(at):
+        return w
+    v = dict(w)
+    base = w["price"]
+    v["regularPrice"] = base
+    v["price"] = sale_price(base)
+    if not (w.get("originalPrice") or 0) > base:
+        v["originalPrice"] = base
+    return v
+
+
+def badge_pct(w):
+    """[DB-027.d] The percentage on the ribbon: the sale's own figure, or the whole reduction for a
+    watch that was reduced before it. Rounding gives up to 12% on a few watches; they say 10."""
+    if w.get("regularPrice") and w["regularPrice"] == w["originalPrice"]:
+        return SALE["pct"]
+    return pct_off(w["price"], w["originalPrice"])
+
+
+def sale_attr(w, lang):
+    """[DB-027.e] What inapp.js needs to put the regular price back the second the sale ends, on a
+    page not rebuilt yet: euro now, euro after, Lek now, Lek after, ribbon after (0 = none)."""
+    reg = w.get("regularPrice")
+    if not reg:
+        return ""
+    after = pct_off(reg, w["originalPrice"]) if w["originalPrice"] > reg else 0
+    return (f' data-iws="{w["price"]}|{reg}|{nfmt(lek(w["price"]), lang)}|'
+            f'{nfmt(lek(reg), lang)}|{after}"')
+
+
+def was_text(w, lang):
+    """[DB-027.f] The struck-through figure, in the currency the page leads with."""
+    op = w["originalPrice"]
+    return f"{nfmt(lek(op), lang)}\u00a0L" if lang == "sq" and w.get("currency", "EUR") == "EUR" \
+        else f"\u20ac{op}"
 
 
 # [DB-013.c] slugify — brand display name -> the slug used in tokens and URLs

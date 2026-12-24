@@ -21,6 +21,11 @@ on:
     types: [stock-sync]
   schedule:
     - cron: '17 5 * * *'   # daily reconcile, 05:17 UTC (quiet hour in Durrës)
+    # [DB-027] the year-end sale ends at midnight in Durrës, 23:00 UTC. Pages already open put the
+    # regular prices back by themselves (inapp.js); these runs rebuild the pages. Two, because a
+    # scheduled run can start late or be dropped, and the daily one above is the third.
+    - cron: '4 23 31 12 *'
+    - cron: '34 23 31 12 *'
   workflow_dispatch:
 
 permissions:

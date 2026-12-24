@@ -533,6 +533,7 @@ def main():
     # --- E. every published price pair is arithmetically true --------------
     prices = {w["price"] for w in json.loads(
         corpus.sig((BASE / "watches.json"))) if w.get("price")}
+    prices |= {C.sale_view({"price": p})["price"] for p in prices}   # [DB-027] as sold during a sale
     allow = {}
     af = Path(__file__).resolve().parent / "stats-allow.json"
     if af.exists():

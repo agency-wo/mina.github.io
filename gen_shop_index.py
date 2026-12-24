@@ -85,6 +85,7 @@ def img_size(rel):
 #         badge, Lek-first price for SQ, WhatsApp CTA) so runtime hydration is a
 #         visual no-op. gen_brand_pages imports this for its grids too.
 def card(w, lang):
+    w = catalog_stats.sale_view(w)  # [DB-027] mirrored by IWSale.view in renderWatches
     t = L[lang]
     swiss = " Swiss Watch" if w["brand"] in SWISS_BRANDS else ""
     name = f'{w["brand"]} {w["model"]}'
@@ -119,9 +120,11 @@ def card(w, lang):
     # shop.js's pctOff() mirrors it.
     op = w.get("originalPrice")
     on_sale = bool(op and w.get("price") and op > w["price"])
-    sale = (f'<span class="sale-badge">\u2212{catalog_stats.pct_off(w["price"], op)}%</span>'
+    sale = (f'<span class="sale-badge">\u2212{catalog_stats.badge_pct(w)}%</span>'
             if on_sale else "")
-    was = f'<p class="was-price-line">{t["was"]}\u20ac{op}</p>' if on_sale else ""
+    was = (f'<p class="was-price-line">{t["was"]}{catalog_stats.was_text(w, lang)}</p>'
+           if on_sale else "")
+    iws = catalog_stats.sale_attr(w, lang)
     # SQ leads with Lek; mirrored by shop.js. Single definition in shop_bits.
     price = card_price_html(w["price"], w.get("currency"), lang)
     sold_cls = " sold-card" if w.get("sold") else ""
@@ -137,7 +140,7 @@ def card(w, lang):
         ref_line,
         f'<p class="watch-desc">{desc}</p>',
         '<div class="watch-card-footer"><div>',
-        f'<p class="watch-price">{price}</p>{was}</div>',
+        f'<p class="watch-price"{iws}>{price}</p>{was}</div>',
         '<a href="https://instagram.com/iglisiwatch" target="_blank" rel="noopener noreferrer" '
         f'class="watch-ig-link" aria-label="{t["ig"]}">'
         '<i class="fab fa-instagram" aria-hidden="true"></i></a>',
@@ -165,7 +168,7 @@ def list_entry(i, item, w):
 #         fields via dict(old).
 def itemlist(lang, old):
     items = []
-    for i, w in enumerate([x for x in W if not x.get("sold")], 1):
+    for i, w in enumerate([catalog_stats.sale_view(x) for x in W if not x.get("sold")], 1):
         item = {
             "@type": "Product",
             "name": f'{w["brand"]} {w["model"]}' + (" Swiss Watch" if w["brand"] in SWISS_BRANDS else ""),
@@ -202,7 +205,8 @@ def itemlist(lang, old):
                 # equalled scripts/add-price-valid-until.VALID_UNTIL. It did not - that
                 # script said 2026-12-31 and this said 2027-12-31, a year apart for one
                 # catalogue.
-                "priceValidUntil": f"{date.today().year + 1}-12-31",
+                "priceValidUntil": (catalog_stats.SALE["last_day"] if w.get("regularPrice")
+                                    else f"{date.today().year + 1}-12-31"),
                 "itemCondition": "https://schema.org/NewCondition",
                 "seller": {"@type": "Organization", "name": "Iglisi Watch"},
                 "url": f'https://watch.al/{lang}/shop/{w["id"]}.html',
@@ -330,7 +334,7 @@ def build_new_page(lang, src):
         ]}
     # the ItemList on THIS page is the arrivals, not the catalogue
     els = []
-    for i, w in enumerate(items, 1):
+    for i, w in enumerate(map(catalog_stats.sale_view, items), 1):
         item = {"@type": "Product",
                 "name": f'{w["brand"]} {w["model"]}'
                         + (" Swiss Watch" if w["brand"] in SWISS_BRANDS else ""),
@@ -427,6 +431,80 @@ def home_strip(lang):
 
 
 HOME_RE = re.compile(r'(<div data-new-arrivals[^>]*>)(.*?)(</div>)', re.S)
+
+
+# [DB-027] home_prices — the prices of the watches the homepages feature
+# WHY:    six cards, two hero watches and their eight Offers are typed into three hand-written pages.
+#         A sale has to reach them, and has to leave them again.
+# DOES:   finds each watch by its link and writes its price, was-line, ribbon and Offer from
+#         watches.json through sale_view, whatever stood there. Out of a sale it writes exactly the
+#         bytes the pages were typed with, so it changes nothing.
+HOME_CARD_RE = re.compile(r'<article class="watch-card.*?</article>', re.S)
+HOME_HERO_RE = re.compile(r'<a class="hero-watch".*?</a>', re.S)
+HOME_PRICE_RE = re.compile(
+    r'(?:<div>)?<p class="watch-price"[^>]*>.*?</p>(?:<p class="was-price-line">.*?</p></div>)?', re.S)
+HOME_BADGE_RE = re.compile(r'\n\s*<span class="sale-badge">.*?</span>')
+HOME_OFFER_RE = re.compile(
+    r'"price": "\d+",(?P<mid>(?:(?!"@type": "Product").)*?)"priceValidUntil": "[0-9-]+",'
+    r'(?P<end>(?:(?!"@type": "Product").)*?"url": "https://watch\.al/[a-z]{2}/shop/(?P<id>[a-z0-9.-]+)\.html")',
+    re.S)
+
+
+def home_prices(html, lang):
+    by_id = {w["id"]: catalog_stats.sale_view(w) for w in W}
+
+    def find(block):
+        m = re.search(rf'href="/{lang}/shop/([a-z0-9.-]+)\.html"', block)
+        assert m and m.group(1) in by_id, f"{lang}: a homepage watch is not in the catalogue"
+        return by_id[m.group(1)]
+
+    def figures(w):
+        return f'\u20ac{w["price"]}', f'{catalog_stats.nfmt(catalog_stats.lek(w["price"]), lang)} L'
+
+    def one_card(m):
+        block, w = m.group(0), find(m.group(0))
+        op = w.get("originalPrice")
+        on = bool(op and op > w["price"])
+        eur, lk = figures(w)
+        price = (f'<p class="watch-price"{catalog_stats.sale_attr(w, lang)}>{eur}'
+                 f'<span style="font-size:.78rem;color:#6b6b6b;font-weight:400"> &middot; {lk}</span></p>')
+        if on:
+            price = (f'<div>{price}<p class="was-price-line">{L[lang]["was"]}'
+                     f'\u20ac{op}</p></div>')   # these pages lead with the euro in all three languages
+        block, n = HOME_PRICE_RE.subn(lambda _: price, block)
+        assert n == 1, f"{lang}: {w['id']} has {n} price lines on the homepage"
+        block = HOME_BADGE_RE.sub("", block)
+        if on:
+            block, n = re.subn(r'(\n(\s*)<span class="watch-badge">[^<]*</span>)',
+                               lambda b: f'{b.group(1)}\n{b.group(2)}<span class="sale-badge">'
+                                         f'\u2212{catalog_stats.badge_pct(w)}%</span>', block, count=1)
+            assert n == 1, f"{lang}: {w['id']} has no badge line on the homepage"
+        return block
+
+    def one_hero(m):
+        w = find(m.group(0))
+        eur, lk = figures(w)
+        op = w.get("originalPrice")
+        old = (f' <s class="hw-was">\u20ac{op}</s>'
+               if op and op > w["price"] else "")
+        new = (f'<span class="hw-price"{catalog_stats.sale_attr(w, lang)}>{eur}'
+               f'<small> &middot; {lk}</small>{old}</span>')
+        out, n = re.subn(r'<span class="hw-price"[^>]*>.*?</small>(?: <s class="hw-was">[^<]*</s>)?</span>',
+                         lambda _: new, m.group(0), flags=re.S)
+        assert n == 1, f"{lang}: hero {w['id']} has {n} price lines"
+        return out
+
+    def one_offer(m):
+        w = by_id[m.group("id")]
+        until = (catalog_stats.SALE["last_day"] if w.get("regularPrice")
+                 else f"{date.today().year + 1}-12-31")
+        return (f'"price": "{w["price"]}",{m.group("mid")}"priceValidUntil": "{until}",{m.group("end")}')
+
+    html = HOME_CARD_RE.sub(one_card, html)
+    html = HOME_HERO_RE.sub(one_hero, html)
+    html, n = HOME_OFFER_RE.subn(one_offer, html)
+    assert n == 8, f"{lang}: {n} homepage Offers rewritten, expected 8"
+    return html
 
 
 def arrivals_html(lang):
@@ -648,6 +726,7 @@ def main():
         m = HOME_RE.search(norm)
         assert m, f"{lang}: no <div data-new-arrivals> region on the homepage"
         norm = norm[:m.start(2)] + home_strip(lang) + norm[m.end(2):]
+        norm = home_prices(norm, lang)
         f.write_bytes((BOM if bom else b"") + norm.replace("\n", eol).encode("utf-8"))
         chk = f.read_text(encoding="utf-8-sig")
         for w in arrivals()[:4]:

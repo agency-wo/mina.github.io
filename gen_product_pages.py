@@ -24,7 +24,8 @@ from datetime import date
 import urllib.parse
 from pathlib import Path
 
-from catalog_stats import REVIEWS, lek, nfmt, pct_off
+from catalog_stats import (REVIEWS, SALE, badge_pct, lek, nfmt, pct_off, sale_attr, sale_view,
+                           was_text)
 from contact import phone  # [CFG-010] en/it reach the owner, sq reaches his father
 from shop_bits import (PRICE_ON_REQUEST, SOLD_LABEL, SWISS_BRANDS, cond_label, crumb_html,
                        crumb_jsonld, CRUMB_CSS, open_now_html,
@@ -370,7 +371,8 @@ def build_price_html(price, currency, lang="en"):
 #         A watch with a folder in /w3d/ also turns by hand: w3d.js lays the canvas over the
 #         photo once the photo is painted, so the photo stays the LCP and the fallback.
 #         The hint is shown by the class w3d.js sets, never without a working canvas.
-W3D_JS = hashlib.sha1((BASE / "w3d.js").read_bytes()).hexdigest()[:8]
+# line endings folded: the cloud job checks out CRLF and this PC LF, and the two hashes fought over 48 pages
+W3D_JS = hashlib.sha1((BASE / "w3d.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 W3D_HINT = {"en": "Drag to turn it", "it": "Trascina per girarlo", "sq": "T&euml;rhiqeni p&euml;r ta rrotulluar"}
 
 
@@ -403,7 +405,7 @@ def build_img_html(w, lang, cfg):
     sale = ""
     op, p = w.get("originalPrice"), w.get("price")
     if op and p and op > p:
-        sale = f'<span class="sale-badge">-{pct_off(p, op)}%</span>'
+        sale = f'<span class="sale-badge">-{badge_pct(w)}%</span>'
     pic = (
         f"<picture>"
         f'<source srcset="{webp}" type="image/webp">'
@@ -644,7 +646,12 @@ PDP_CSS = "<style id=\"pdp-css\">" + (
     "padding:.18rem .6rem;color:#5a5a5a;text-decoration:none}"
     ".pdp-rating .stars{color:var(--accent-gold,#b4945c);letter-spacing:.5px}"
     ".pdp-rating:hover{border-color:var(--accent-gold,#b4945c)}"
-    ".was-price-pg{font-size:.9rem;color:#aaa;text-decoration:line-through;margin:0}"
+    ".was-price-pg{font-size:.95rem;color:#6b6b6b;text-decoration:line-through;margin:0}"
+    # [DB-027] the sale line under the price, and the digits that count down in it
+    ".pdp-sale{display:flex;align-items:center;justify-content:space-between;gap:.35rem .9rem;flex-wrap:wrap;"
+    "background:#06153b;color:#fff;border-radius:.6rem;padding:.55rem .85rem;font-size:.86rem;line-height:1.35}"
+    ".pdp-sale-clock{font-weight:700;color:#e3c690;font-variant-numeric:tabular-nums;white-space:nowrap;min-height:1.35em}"
+    ".stock-oos .pdp-sale{display:none}"
     # left:auto and border-radius:0 undo shared.css's .sale-badge, a pill pinned top-LEFT for
     # the shop cards. Without them left won over right and this ribbon sat across the condition
     # badge, which is top-left here (seen 2026-10-15 on the 30%-off Lorus; watch-3 had it too).
@@ -758,7 +765,7 @@ def add_call_bar(html: str, lang: str, w=None) -> str:
         l = lek(price, cur)
         shown = f"{nfmt(l, lang)} L" if (lang == "sq" and l) else f"€{price}"
         bar = (f'<div class="call-bar pdp-buybar" role="complementary" aria-label="{CALL_BAR_ARIA[lang]}">'
-               f'<span class="buybar-price">{shown}</span>'
+               f'<span class="buybar-price"{sale_attr(w, lang)}>{shown}</span>'
                f'<a class="buybar-wa" href="{wa_url("order", w, lang)}" target="_blank" '
                f'rel="noopener noreferrer" data-fb-contact="pdp-bar">'
                f'<i class="fab fa-whatsapp" aria-hidden="true"></i> {LANGS[lang]["cta_label"]}</a>'
@@ -1075,9 +1082,10 @@ def reading_for(w, n=3):
 def build_related_html(w, lang, cfg):
     cards = []
     for r, role in related_for(w):
-        price = r.get("price")
+        rv = sale_view(r)
+        price = rv.get("price")
         l = lek(price, r.get("currency", "EUR")) if price else 0
-        price_html = (f'<span class="rel-price">€{price}'
+        price_html = (f'<span class="rel-price"{sale_attr(rv, lang)}>€{price}'
                       + (f' · {nfmt(l, lang)} L' if l else "") + "</span>") if price else ""
         img = r.get("image", "")
         # <picture>, not a bare <img>. This rewrote .webp to .jpg and shipped the
@@ -1115,6 +1123,11 @@ def build_reading_html(w, lang, cfg):
         return ""
     return (f'<section class="watch-reading"><h2>{cfg["reading_h"]}</h2>'
             f'<ul class="read-list">{"".join(items)}</ul></section>')
+
+
+SALE_LINE = {"en": "Christmas and end-of-year sale: 10% off until 31 December",
+             "it": "Sconti di Natale e fine anno: -10% fino al 31 dicembre",
+             "sq": "Zbritje p&euml;r Krishtlindje dhe fundvit: -10% deri m&euml; 31 dhjetor"}
 
 
 # [DB-017.u] build_watch_div — the whole #watch-content hero
@@ -1176,7 +1189,12 @@ def build_watch_div(w, lang, cfg):
     was_html = ""
     op = w.get("originalPrice")
     if op and price and op > price:
-        was_html = f'<p class="was-price-pg">{cfg["was_label"]} &euro;{op}</p>'
+        was_html = f'<p class="was-price-pg">{cfg["was_label"]} {was_text(w, lang)}</p>'
+    # [DB-027] the sale line: the date in words for everyone, the clock from inapp.js
+    sale_html = ""
+    if w.get("regularPrice"):
+        sale_html = (f'<p class="pdp-sale"><span>{SALE_LINE[lang]}</span>'
+                     f'<span class="pdp-sale-clock" data-iws-clock aria-hidden="true"></span></p>')
 
     # Instagram moves out of the buy row. It was a saturated gradient pill sitting
     # beside the only button that earns money, which made the clearest exit from the
@@ -1198,8 +1216,9 @@ def build_watch_div(w, lang, cfg):
         f'<h1 class="watch-title-pg">{brand} {model}</h1>'
         f"</div>"
         f'<div class="pdp-pricerow"><div>{was_html}'
-        f'<p class="watch-price-pg">{price_html}</p></div>'
+        f'<p class="watch-price-pg"{sale_attr(w, lang)}>{price_html}</p></div>'
         f"{build_rating_html(lang)}</div>"
+        f"{sale_html}"
         f"{cta_html}"
         f"{risk_html}"
         f'<p class="watch-desc-pg">{desc}</p>'
@@ -1348,7 +1367,7 @@ def build_extra_div(w, lang, cfg):
     return (
         f'<div id="watch-extra" class="watch-extra">'
         f"{EXTRA_CSS}"
-        f"{build_specs_html(w, lang, cfg)}"
+        f"{build_specs_html(sale_view(w), lang, cfg)}"
         f"{build_buy_html(cfg)}"
         f"{build_help_html(w, lang)}"
         f"{build_related_html(w, lang, cfg)}"
@@ -1507,7 +1526,10 @@ for w in watches:
                 print(f"  STUB (deleted): {lang}/shop/{wid}.html")
             continue
 
-        new_html = replace_watch_content(html, build_watch_div(w, lang, cfg))
+        # [DB-027] v is the watch as it is sold NOW. The title, the snippet and the choice of
+        # related watches stay on the record: a one-week price in a search result outlives the sale.
+        v = sale_view(w)
+        new_html = replace_watch_content(html, build_watch_div(v, lang, cfg))
         new_html = replace_extra(new_html, build_extra_div(w, lang, cfg))
         new_html = replace_crumb(new_html, build_crumb_div(w, lang))
 
@@ -1618,7 +1640,7 @@ for w in watches:
                 # 192 audit findings, all of them "ALL price != N", on pages the
                 # generator had just reported as updated. Deriving them here
                 # means the next rate change heals itself.
-                off["price"] = str(w["price"])
+                off["price"] = str(v["price"])
                 off["priceCurrency"] = w.get("currency", "EUR")
                 # Exactly the lesson above, one field later. priceValidUntil was written once by
                 # scripts/add-price-valid-until.py and then owned by nobody, so it sat at
@@ -1628,7 +1650,8 @@ for w in watches:
                 # the owning script could not have fixed it: its idempotency guard skips any
                 # page that already carries the field, so a re-run changes nothing and says so
                 # cheerfully. Derived here, it cannot expire and cannot drift.
-                off["priceValidUntil"] = f"{date.today().year + 1}-12-31"
+                off["priceValidUntil"] = (SALE["last_day"] if v.get("regularPrice")
+                                          else f"{date.today().year + 1}-12-31")
                 # THE REGULAR PRICE OF A SALE is derived the same way (2026-10-15): rebuilt from
                 # originalPrice on every run, so it is gone the run after a sale ends. Google
                 # reads it from a UnitPriceSpecification whose priceType is StrikethroughPrice,
@@ -1638,11 +1661,11 @@ for w in watches:
                 specs = [s for s in off.get("priceSpecification", []) if not s.get("priceType")]
                 for spec in specs:
                     if spec.get("priceCurrency") == "ALL":
-                        spec["price"] = str(lek(w["price"], w.get("currency", "EUR")))
+                        spec["price"] = str(lek(v["price"], w.get("currency", "EUR")))
                     elif spec.get("priceCurrency") == "EUR":
-                        spec["price"] = str(w["price"])
-                op = w.get("originalPrice")
-                if op and op > w["price"]:
+                        spec["price"] = str(v["price"])
+                op = v.get("originalPrice")
+                if op and op > v["price"]:
                     specs.append({"@type": "UnitPriceSpecification",
                                   "priceType": "https://schema.org/StrikethroughPrice",
                                   "price": str(op), "priceCurrency": w.get("currency", "EUR")})
@@ -1676,9 +1699,12 @@ for w in watches:
         if w3d_folder(w) and not w.get("sold"):
             css = css.replace("</style>", W3D_CSS + "</style>")
         new_html = replace_pdp_css(new_html, css)
-        new_html = rewrite_ambient_wa(new_html, w, lang)
+        # the price meta that pixel.js and every catalogue reader take the price from
+        new_html = re.sub(r'(<meta property="product:price:amount" content=")[^"]*(")',
+                          lambda m: m.group(1) + str(v["price"]) + m.group(2), new_html, count=1)
+        new_html = rewrite_ambient_wa(new_html, v, lang)
         new_html = replace_biz_ld(new_html, lang)
-        new_html = add_call_bar(new_html, lang, w)
+        new_html = add_call_bar(new_html, lang, v)
         new_html = fix_footer_year(new_html)
         new_html = strip_runtime_renderer(new_html)
         new_html = pre_render_twitter(new_html, t, meta_desc, w)

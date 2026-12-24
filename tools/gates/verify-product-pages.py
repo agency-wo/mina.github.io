@@ -101,7 +101,7 @@ COND_ROW = {"en": "Condition", "it": "Condizione", "sq": "Gjendja"}
 
 def main():
     sys.path.insert(0, str(BASE))
-    from catalog_stats import nfmt
+    from catalog_stats import nfmt, sale_on
     # The "price on request" wording is data, not arithmetic, so unlike the Lek
     # formula above it is imported rather than restated.
     from shop_bits import PRICE_ON_REQUEST as POR, SWISS_BRANDS
@@ -193,8 +193,22 @@ def main():
                 # catalog_stats rather than agree with it by construction. If the
                 # two ever diverge this check fails loudly on all 183 pages,
                 # which is the intended alarm, not a bug. Update both together.
-                lek = int(w["price"] * 92.25 / 100 + 0.5) * 100 if w.get("price") else 0
+                # Written out here for the same reason: the sale price is the highest whole euro
+                # that is at least 10% off in euro AND in Lek. Only the dates are imported.
+                now = w.get("price")
+                if now and sale_on():
+                    now = max(s for s in range(now) if s * 10 <= now * 9
+                              and int(s * 92.25 / 100 + 0.5) * 10 <= int(now * 92.25 / 100 + 0.5) * 9)
+                lek = int(now * 92.25 / 100 + 0.5) * 100 if now else 0
                 lek_s = nfmt(lek, lang) if lek else ""
+                was = re.search(r'<p class="was-price-pg">([^<]*)</p>', t)
+                op = max(w.get("originalPrice") or 0, w["price"]) if now else 0
+                want_was = "" if not now or op <= now else (
+                    f"{nfmt(int(op * 92.25 / 100 + 0.5) * 100, lang)}\u00a0L" if lang == "sq" else f"€{op}")
+                if (was.group(1).replace("&euro;", "€").split(" ")[-1] if was else "") != want_was:
+                    flag(f"{rel}: was-price {was and was.group(1)!r}, expected {want_was!r}")
+                if ('class="pdp-sale"' in t) != bool(now and sale_on()):
+                    flag(f"{rel}: the sale line is {'missing' if sale_on() else 'still there'}")
                 if lek and f"{lek_s} L" not in price:
                     flag(f"{rel}: Lek price {lek_s} L missing from {price[:60]!r}")
                 if not w.get("price"):
@@ -208,7 +222,7 @@ def main():
                              f"reads {price.strip()[:40]!r}")
                     if "€" in price or re.search(r"\d", price):
                         flag(f"{rel}: unpriced watch is showing a figure")
-                elif f'€{w["price"]}' not in price:
+                elif f'€{now}' not in price:
                     flag(f"{rel}: euro price missing")
                 if lek and lang == "sq" and not price.lstrip().startswith(f"{lek_s} L"):
                     flag(f"{rel}: Albanian page must lead with Lek")
@@ -272,9 +286,9 @@ def main():
                     if not isinstance(off, dict):
                         flag(f"{rel}: priced watch with no Offer")
                     else:
-                        if off.get("price") != str(w["price"]):
+                        if off.get("price") != str(now):
                             flag(f"{rel}: offer price {off.get('price')!r} "
-                                 f"!= {str(w['price'])!r}")
+                                 f"!= {str(now)!r}")
                         want = ("https://schema.org/OutOfStock" if w.get("sold")
                                 else "https://schema.org/InStock")
                         if off.get("availability") != want:
