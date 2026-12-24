@@ -631,7 +631,7 @@ window.WATCHES_DATA = [
     "price": 50,
     "currency": "EUR",
     "image": "/images/watches/belonni-collection.webp",
-    "sold": false,
+    "sold": true,
     "added": "2026-06-25",
     "styles": [
       "dress"

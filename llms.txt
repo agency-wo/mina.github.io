@@ -1,7 +1,7 @@
 # Iglisi Watch, watch.al
 
 > Family-owned watch shop and repair workshop in Durrës, Albania, open since 2009.
-> We sell brand-new watches from €50 to €249 (4,600 to 23,000 Lek) across 15
+> We sell brand-new watches from €52 to €249 (4,800 to 23,000 Lek) across 14
 > brands: Navimarine, Philippe Lauren, Daniel Klein, Hislon, Casio, Bigotti, Cortébert,
 > Belonni, Citizen, Lorus, Lotus, POLOTIME, Pulsar, Romanson, Starking. Every watch carries a
 > 1-year guarantee, and you pay the courier on delivery anywhere in Albania, with delivery
@@ -34,12 +34,12 @@ The site is trilingual: English (/en/), Albanian (/sq/), Italian (/it/).
 
 ## Albanian (Shqip)
 
-- [Dyqani](https://watch.al/sq/shop/): orë të reja nga €50 deri €249 me garanci 1-vjeçare
+- [Dyqani](https://watch.al/sq/shop/): orë të reja nga €52 deri €249 me garanci 1-vjeçare
 - [Shërbimet](https://watch.al/sq/services.html): riparim orësh, ndërrim baterie, prerje çelësash
 - [Dërgesa dhe kthimi](https://watch.al/sq/shop/delivery.html): dërgesë me 300 lekë, paguani korrierin, garanci 1-vjeçare
 
 ## Italiano
 
-- [Negozio](https://watch.al/it/shop/): orologi nuovi da €50 a €249 con garanzia di 1 anno
+- [Negozio](https://watch.al/it/shop/): orologi nuovi da €52 a €249 con garanzia di 1 anno
 - [Servizi](https://watch.al/it/services.html): riparazione orologi, sostituzione batteria, duplicazione chiavi
 - [Consegna e resi](https://watch.al/it/shop/delivery.html): consegna a €3, pagate il corriere, garanzia di 1 anno
