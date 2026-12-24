@@ -1125,9 +1125,9 @@ def build_reading_html(w, lang, cfg):
             f'<ul class="read-list">{"".join(items)}</ul></section>')
 
 
-SALE_LINE = {"en": "Christmas and end-of-year sale: 10% off until 31 December",
-             "it": "Sconti di Natale e fine anno: -10% fino al 31 dicembre",
-             "sq": "Zbritje p&euml;r Krishtlindje dhe fundvit: -10% deri m&euml; 31 dhjetor"}
+SALE_LINE = {"en": f"Christmas and end-of-year sale: {SALE['pct']}% off until 31 December",
+             "it": f"Sconti di Natale e fine anno: -{SALE['pct']}% fino al 31 dicembre",
+             "sq": f"Zbritje p&euml;r Krishtlindje dhe fundvit: -{SALE['pct']}% deri m&euml; 31 dhjetor"}
 
 
 # [DB-017.u] build_watch_div — the whole #watch-content hero

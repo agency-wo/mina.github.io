@@ -194,11 +194,11 @@ def main():
                 # two ever diverge this check fails loudly on all 183 pages,
                 # which is the intended alarm, not a bug. Update both together.
                 # Written out here for the same reason: the sale price is the highest whole euro
-                # that is at least 10% off in euro AND in Lek. Only the dates are imported.
+                # that is at least 15% off in euro AND in Lek. Only the dates are imported.
                 now = w.get("price")
                 if now and sale_on():
-                    now = max(s for s in range(now) if s * 10 <= now * 9
-                              and int(s * 92.25 / 100 + 0.5) * 10 <= int(now * 92.25 / 100 + 0.5) * 9)
+                    now = max(s for s in range(now) if s * 100 <= now * 85
+                              and int(s * 92.25 / 100 + 0.5) * 100 <= int(now * 92.25 / 100 + 0.5) * 85)
                 lek = int(now * 92.25 / 100 + 0.5) * 100 if now else 0
                 lek_s = nfmt(lek, lang) if lek else ""
                 was = re.search(r'<p class="was-price-pg">([^<]*)</p>', t)

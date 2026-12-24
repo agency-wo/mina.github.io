@@ -90,7 +90,8 @@ def pct_off(price, original):
     return int((original - price) * 100 / original + 0.5)
 
 
-# [DB-027] THE YEAR-END SALE (the owner, 2026-12-24): 10% off every watch until the end of the year.
+# [DB-027] THE YEAR-END SALE (the owner, 2026-12-24): 15% off every watch until the end of the year.
+# It opened at 10% that morning and the owner made it 15% the same day, off the same regular prices.
 # watches.json keeps the REGULAR price. sale_view() is the one place that lowers it, so a watch
 # added during the sale is discounted too, the admin panel never shows a sale price as the real
 # one, and nothing has to be put back by hand: past `end` sale_view() returns the record as it is.
@@ -98,7 +99,7 @@ def pct_off(price, original):
 # second it ends; tools/gates/audit-watches.py check 15 holds the two copies together.
 # THE END DATE IS A PROMISE. The page counts down to it, so it is never moved: a limited time that
 # is not true is on the consumer law's list of banned practices, and it is dishonest anyway.
-SALE = {"pct": 10,
+SALE = {"pct": 15,
         "start": "2026-12-24T00:00:00+01:00",
         "end": "2027-01-01T00:00:00+01:00",
         "last_day": "2026-12-31"}
@@ -113,7 +114,7 @@ def sale_on(at=None):
 
 
 def sale_price(price):
-    """[DB-027.b] The whole euro at which BOTH printed prices are at least 10% lower.
+    """[DB-027.b] The whole euro at which BOTH printed prices are lower by the whole percentage.
 
     Lek is rounded to hundreds from the euro, so 10% off 60 euro (54) printed 5,000 L against
     5,500 L, which is 9.1%: a claim of 10% that the price an Albanian buyer pays did not keep.

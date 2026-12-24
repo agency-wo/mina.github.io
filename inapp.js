@@ -75,16 +75,16 @@
 //         Built with createElement only (Trusted Types).
 (function(){
   if(typeof window === 'undefined' || typeof document === 'undefined') return;
-  var PCT = 10, END = '2027-01-01T00:00:00+01:00', RATE = 92.25;
+  var PCT = 15, END = '2027-01-01T00:00:00+01:00', RATE = 92.25;
   var end = Date.parse(END), root = document.documentElement;
   var lang = /^\/(en|it|sq)\//.test(location.pathname) ? RegExp.$1 : (root.getAttribute('lang') || 'en').slice(0, 2);
   var T = {
-    en: { offer: '10% off every watch', name: 'Christmas and end-of-year sale', ends: 'Ends in', go: 'See the watches',
-          say: 'Christmas and end-of-year sale: 10% off every watch until 31 December. See the watches', u: ['d', 'h', 'm', 's'], left: '{d}d {h}h left', last: '{h}h {m}m left' },
-    it: { offer: '-10% su tutti gli orologi', name: 'Sconti di Natale e fine anno', ends: 'Finisce tra', go: 'Vedi gli orologi',
-          say: 'Sconti di Natale e fine anno: -10% su tutti gli orologi fino al 31 dicembre. Vedi gli orologi', u: ['g', 'h', 'm', 's'], left: 'Ancora {d}g {h}h', last: 'Ancora {h}h {m}m' },
-    sq: { offer: '10% zbritje për çdo orë', name: 'Për Krishtlindje dhe fundvit', ends: 'Mbaron pas', go: 'Shiko orët',
-          say: 'Zbritje për Krishtlindje dhe fundvit: 10% zbritje për çdo orë deri më 31 dhjetor. Shiko orët', u: ['ditë', 'orë', 'min', 'sek'], left: 'Edhe {d} ditë {h} orë', last: 'Edhe {h} orë {m} min' }
+    en: { offer: PCT + '% off every watch', name: 'Christmas and end-of-year sale', ends: 'Ends in', go: 'See the watches',
+          say: 'Christmas and end-of-year sale: ' + PCT + '% off every watch until 31 December. See the watches', u: ['d', 'h', 'm', 's'], left: '{d}d {h}h left', last: '{h}h {m}m left' },
+    it: { offer: '-' + PCT + '% su tutti gli orologi', name: 'Sconti di Natale e fine anno', ends: 'Finisce tra', go: 'Vedi gli orologi',
+          say: 'Sconti di Natale e fine anno: -' + PCT + '% su tutti gli orologi fino al 31 dicembre. Vedi gli orologi', u: ['g', 'h', 'm', 's'], left: 'Ancora {d}g {h}h', last: 'Ancora {h}h {m}m' },
+    sq: { offer: PCT + '% zbritje për çdo orë', name: 'Për Krishtlindje dhe fundvit', ends: 'Mbaron pas', go: 'Shiko orët',
+          say: 'Zbritje për Krishtlindje dhe fundvit: ' + PCT + '% zbritje për çdo orë deri më 31 dhjetor. Shiko orët', u: ['ditë', 'orë', 'min', 'sek'], left: 'Edhe {d} ditë {h} orë', last: 'Edhe {h} orë {m} min' }
   }[lang];
   if(!T) return;
 
