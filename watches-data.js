@@ -611,7 +611,7 @@ window.WATCHES_DATA = [
     "condition": "New",
     "price": 60,
     "currency": "EUR",
-    "image": "/images/watches/citizen-quartz-gn.webp",
+    "image": "/images/watches/citizen-quartz-gn-new.webp",
     "sold": false,
     "added": "2026-06-25",
     "styles": [
@@ -729,7 +729,7 @@ window.WATCHES_DATA = [
     "condition": "New",
     "price": 60,
     "currency": "EUR",
-    "image": "/images/watches/daniel-klein-f.webp",
+    "image": "/images/watches/daniel-klein-f-new.webp",
     "sold": false,
     "added": "2026-07-05",
     "styles": [
@@ -749,7 +749,7 @@ window.WATCHES_DATA = [
     "condition": "New",
     "price": 74,
     "currency": "EUR",
-    "image": "/images/watches/starking-bm-664.webp",
+    "image": "/images/watches/starking-bm-664-new.webp",
     "sold": false,
     "added": "2026-07-05",
     "styles": [
@@ -868,7 +868,7 @@ window.WATCHES_DATA = [
     "condition": "New",
     "price": 67,
     "currency": "EUR",
-    "image": "/images/watches/casio-w-737hx.webp",
+    "image": "/images/watches/casio-w-737hx-new.webp",
     "sold": false,
     "added": "2026-07-12",
     "styles": [
@@ -888,7 +888,7 @@ window.WATCHES_DATA = [
     "condition": "New",
     "price": 67,
     "currency": "EUR",
-    "image": "/images/watches/casio-ae-1500wh.webp",
+    "image": "/images/watches/casio-ae-1500wh-new.webp",
     "sold": false,
     "added": "2026-07-12",
     "styles": [
