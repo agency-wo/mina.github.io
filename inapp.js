@@ -163,16 +163,16 @@
     // one band above the header, not two: the brown notice comes back when the sale is over
     'html.iws .urgent-banner{display:none}' +
     '#iwsBar{position:absolute;top:0;left:0;right:0;z-index:40;height:calc(var(--iws-h) + var(--iws-top));padding:var(--iws-top) 1rem 0;box-sizing:border-box;' +
-      'display:flex;align-items:center;justify-content:center;gap:1.1rem;background:#e6cd9c;color:#06153b;text-decoration:none;' +
+      'display:flex;align-items:center;justify-content:center;gap:1.1rem;background:#a3121c;color:#fff;text-decoration:none;' +
       'font:500 .92rem/1.2 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden}' +
     '#iwsBar b{font-weight:700}' +
     '#iwsBar .iws-txt{display:flex;align-items:baseline;gap:.7rem}' +
     '#iwsBar .iws-clock{display:flex;align-items:center;gap:.5rem;font-variant-numeric:tabular-nums}' +
-    '#iwsBar .iws-u{display:inline-flex;align-items:baseline;gap:.12rem;background:#06153b;color:#fff;border-radius:.35rem;padding:.24rem .45rem;font-weight:700}' +
-    '#iwsBar .iws-u i{font-style:normal;font-weight:500;font-size:.74em;color:#e6cd9c}' +
+    '#iwsBar .iws-u{display:inline-flex;align-items:baseline;gap:.12rem;background:#fff;color:#a3121c;border-radius:.35rem;padding:.24rem .45rem;font-weight:700}' +
+    '#iwsBar .iws-u i{font-style:normal;font-weight:600;font-size:.74em;color:#5a1a1f}' +
     '#iwsBar .iws-units{display:flex;gap:.25rem}' +
     '#iwsBar .iws-go{text-decoration:underline;text-underline-offset:.2em}' +
-    '#iwsBar:focus-visible{outline:3px solid #06153b;outline-offset:-5px}' +
+    '#iwsBar:focus-visible{outline:3px solid #fff;outline-offset:-5px}' +
     '@media(max-width:1023px){#iwsBar .iws-go{display:none}}' +
     '@media(max-width:767px){html.iws{--iws-h:56px}' +
       '#iwsBar{justify-content:space-between;gap:.6rem;font-size:.86rem;padding-left:.85rem;padding-right:.85rem}' +
@@ -182,8 +182,14 @@
       '#iwsBar .iws-u{flex-direction:column;align-items:center;gap:0;min-width:1.95rem;box-sizing:border-box;padding:.2rem .2rem .16rem;line-height:1.1}' +
       '#iwsBar .iws-u i{font-size:.62rem}}' +
     '@media(max-width:374px){#iwsBar{padding-left:.7rem;padding-right:.7rem}#iwsBar .iws-txt b{font-size:.88rem}#iwsBar .iws-u:last-child{display:none}}' +
-    '.was-price-line::after{content:var(--iws-left,"");display:inline-block;width:100%;text-decoration:none;color:#8a1c1c;font-weight:600;margin-top:.1rem}' +
+    '.was-price-line::after{content:var(--iws-left,"");display:inline-block;width:100%;text-decoration:none;color:#a3121c;font-weight:600;margin-top:.1rem}' +
     '.sold-card .was-price-line::after{content:none}' +
+    // RED IS CHRISTMAS ONLY (the owner, 2026-12-24). It is written here and nowhere else, so it goes
+    // with the sale. A watch that was already reduced before it (data-iws does not end in |0) keeps
+    // the shop's navy ribbon, like any other discount.
+    'html.iws .pdp-sale{background:#a3121c}html.iws .pdp-sale-clock{color:#fff}' +
+    'html.iws .watch-card:not(.sold-card):has(.watch-price[data-iws$="|0"]) .sale-badge,' +
+    'html.iws #watch-content:not(.stock-oos):has(.watch-price-pg[data-iws$="|0"]) .sale-badge{background:#b3121d;color:#fff}' +
     '@media print{html.iws body{padding-top:0}#iwsBar{display:none}}';
   (document.head || root).appendChild(css);
 
