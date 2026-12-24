@@ -1616,7 +1616,7 @@
     <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/casio-mtp-vd01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/casio-mtp-vd01.html"/>
     <image:image>
-      <image:loc>https://watch.al/images/watches/casio-mtp-vd01.webp</image:loc>
+      <image:loc>https://watch.al/images/watches/casio-mtp-vd01-black.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1629,7 +1629,7 @@
     <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/casio-mtp-vd01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/casio-mtp-vd01.html"/>
     <image:image>
-      <image:loc>https://watch.al/images/watches/casio-mtp-vd01.webp</image:loc>
+      <image:loc>https://watch.al/images/watches/casio-mtp-vd01-black.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -1642,7 +1642,7 @@
     <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/casio-mtp-vd01.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/casio-mtp-vd01.html"/>
     <image:image>
-      <image:loc>https://watch.al/images/watches/casio-mtp-vd01.webp</image:loc>
+      <image:loc>https://watch.al/images/watches/casio-mtp-vd01-black.webp</image:loc>
     </image:image>
   </url>
   <!-- shop/bigotti-bg1-10154-1.html - Bigotti Steel White Multifunction -->
@@ -4366,7 +4366,7 @@
   <!-- blog/best-watch-gifts-men-albania.html -->
   <url>
     <loc>https://watch.al/en/blog/best-watch-gifts-men-albania.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/best-watch-gifts-men-albania.html"/>
@@ -4376,7 +4376,7 @@
   </url>
   <url>
     <loc>https://watch.al/it/blog/regalo-orologio-uomo-albania.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/best-watch-gifts-men-albania.html"/>
@@ -4386,7 +4386,7 @@
   </url>
   <url>
     <loc>https://watch.al/sq/blog/dhurata-ore-burra-shqiperi.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/best-watch-gifts-men-albania.html"/>
@@ -4924,7 +4924,7 @@
   <!-- blog/gold-or-steel-watch.html -->
   <url>
     <loc>https://watch.al/en/blog/gold-or-steel-watch.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/gold-or-steel-watch.html"/>
@@ -4934,7 +4934,7 @@
   </url>
   <url>
     <loc>https://watch.al/it/blog/orologio-oro-o-acciaio.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/gold-or-steel-watch.html"/>
@@ -4944,7 +4944,7 @@
   </url>
   <url>
     <loc>https://watch.al/sq/blog/ore-ari-apo-celik.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/gold-or-steel-watch.html"/>
@@ -4955,7 +4955,7 @@
   <!-- blog/gold-watches-albania.html -->
   <url>
     <loc>https://watch.al/en/blog/gold-watches-albania.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/gold-watches-albania.html"/>
@@ -4965,7 +4965,7 @@
   </url>
   <url>
     <loc>https://watch.al/it/blog/orologi-oro-albania.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/gold-watches-albania.html"/>
@@ -4975,7 +4975,7 @@
   </url>
   <url>
     <loc>https://watch.al/sq/blog/ore-ari-shqiperi.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/gold-watches-albania.html"/>
@@ -5017,7 +5017,7 @@
   <!-- blog/hislon-classic-review.html -->
   <url>
     <loc>https://watch.al/en/blog/hislon-classic-review.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/hislon-classic-review.html"/>
@@ -5027,7 +5027,7 @@
   </url>
   <url>
     <loc>https://watch.al/it/blog/recensione-hislon-classic.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/hislon-classic-review.html"/>
@@ -5037,7 +5037,7 @@
   </url>
   <url>
     <loc>https://watch.al/sq/blog/recensim-hislon-classic.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/hislon-classic-review.html"/>
@@ -6412,7 +6412,7 @@
   <!-- blog/womens-watches-albania.html -->
   <url>
     <loc>https://watch.al/en/blog/womens-watches-albania.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/womens-watches-albania.html"/>
@@ -6422,7 +6422,7 @@
   </url>
   <url>
     <loc>https://watch.al/it/blog/orologi-donna-albania.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/womens-watches-albania.html"/>
@@ -6432,7 +6432,7 @@
   </url>
   <url>
     <loc>https://watch.al/sq/blog/ore-per-femra-shqiperi.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/womens-watches-albania.html"/>

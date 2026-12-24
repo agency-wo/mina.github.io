@@ -552,7 +552,7 @@ window.WATCHES_DATA = [
     "condition": "New",
     "price": 52,
     "currency": "EUR",
-    "image": "/images/watches/casio-mtp-vd01.webp",
+    "image": "/images/watches/casio-mtp-vd01-black.webp",
     "sold": false,
     "added": "2026-05-19",
     "styles": [
