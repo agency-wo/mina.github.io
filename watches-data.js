@@ -204,7 +204,8 @@ window.WATCHES_DATA = [
     "price": 95,
     "currency": "EUR",
     "image": "/images/watches/navimarine-navi-009-col6.webp",
-    "sold": false,
+    "sold": true,
+    "deleted": true,
     "added": "2026-04-12",
     "styles": [
       "sport",
@@ -808,7 +809,8 @@ window.WATCHES_DATA = [
     "price": 72,
     "currency": "EUR",
     "image": "/images/watches/philippe-lauren-pl2435-5.webp",
-    "sold": false,
+    "sold": true,
+    "deleted": true,
     "added": "2026-07-08",
     "styles": [
       "chronograph",
@@ -966,7 +968,8 @@ window.WATCHES_DATA = [
     "price": 69,
     "currency": "EUR",
     "image": "/images/watches/philippe-lauren-pl2427-5.webp",
-    "sold": false,
+    "sold": true,
+    "deleted": true,
     "added": "2026-07-24",
     "styles": [
       "chronograph"

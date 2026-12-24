@@ -1,10 +1,10 @@
 {
   "https://watch.al/": {
-    "fp": "4ffc8bb9fc680f0d23be4fd97aaf71d0532cbe521cc13d105c67f05d91d32adf",
+    "fp": "d85e800d4e89487a7d8fd647b8e844941b3190dfe1233a11542a0f814d5c37ba",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/": {
-    "fp": "4ffc8bb9fc680f0d23be4fd97aaf71d0532cbe521cc13d105c67f05d91d32adf",
+    "fp": "d85e800d4e89487a7d8fd647b8e844941b3190dfe1233a11542a0f814d5c37ba",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/about.html": {
@@ -40,11 +40,11 @@
     "lastmod": "2026-12-07"
   },
   "https://watch.al/en/blog/blue-dial-watches-albania.html": {
-    "fp": "d9fb61db3ad1bab274d6e7e4deb18eddb40b4fd6e6fb3c2c4414f5d3a3878b7e",
-    "lastmod": "2026-12-07"
+    "fp": "56e43dc425b348a85260b6b7da9b96dbf3a5e0cfa2f0e805fe9d510efd7215bf",
+    "lastmod": "2026-12-24"
   },
   "https://watch.al/en/blog/buy-watch-instagram-albania.html": {
-    "fp": "c6d1e824ae3240f320ccdf967ea0588b0b405cbea263cc50ca0a77536037eb77",
+    "fp": "016750ac9c99b4ea08c1412eddbf2983054e957b4b95f4c688c962803ced6112",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/blog/buy-watch-tirana.html": {
@@ -320,7 +320,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/": {
-    "fp": "fde54cc80af166d71cd6dfdfdfe83699ab67c203317b2ca8287e2af7eb3ee793",
+    "fp": "e5b77872734dd36925dbc9d95bc47196a50530de0ad6d009af506d8b48b47036",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/belonni-collection.html": {
@@ -332,7 +332,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/bigotti-bg1-10409-5.html": {
-    "fp": "72d03d9c1156ce44d60f78288d23676860f8903207cd802a6ac37f64c0e8c570",
+    "fp": "576427ca936bb907a105880968c14adbd1711b8c5745c1da542d4fc14192d371",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/bigotti-bg1-10416-2.html": {
@@ -388,11 +388,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/brand/navimarine.html": {
-    "fp": "6947d819f1849833c18e5534dcd4a24e5ada603438cb9db4e3010d539f8709ae",
+    "fp": "fbc6beff55330bfb5b1df72479c1d57ef017813d367cd1a505de5017a6d686ef",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/brand/philippe-lauren.html": {
-    "fp": "3a7b809009ae2b6c99d7318199aac38decfe5927cbbfa2cef656dc24160c43a8",
+    "fp": "d575bfc795c4ed6bf231c674f6d462ca2945c0a536bcbd8d0e4b55fc41489ecd",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/brand/polotime.html": {
@@ -444,7 +444,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/daniel-klein-14165.html": {
-    "fp": "4f0d6705fa551e46272d4b3569bc32da67815ef2db0aea725ffad14bf7da1796",
+    "fp": "1d289be89a7d95eeea8f7ebf76d9e90dc63db117fb4e61e1af598ff9e9f236be",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/daniel-klein-14173.html": {
@@ -512,7 +512,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/navimarine-001808-col07.html": {
-    "fp": "bccecb85a631ffcdedc90462ca05a07f1752977643dd27b6c605c3043a4acf64",
+    "fp": "dc94c3302d995428f92fa256ba470a5953ebf30fb045a2c19b61adc03ae22f52",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/navimarine-navi-s046-col4.html": {
@@ -540,7 +540,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/navimarine-steel-5atm-blue.html": {
-    "fp": "6d21547a9c03bdf4cd406e9afa4e21b0e78463fa96302304339e90801f308093",
+    "fp": "cdc437929dbe0818753009ec17edac5e7b7a064f2a09d5914f2a7964aba1ae60",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/new.html": {
@@ -575,16 +575,8 @@
     "fp": "55cd29d81f4bda1eb88d4fab40c9feb9418f491f91f20bdc57e30599ce08a311",
     "lastmod": "2026-12-24"
   },
-  "https://watch.al/en/shop/philippe-lauren-pl2427-5.html": {
-    "fp": "ec56c36c283fd1438cc4a9ba246819d3f6991dd3374c22fb70ab01a4fcbf97cf",
-    "lastmod": "2026-12-24"
-  },
   "https://watch.al/en/shop/philippe-lauren-pl2435-2.html": {
     "fp": "7e7507a48cb13f47af2a88c609147facc16434abe5c510a5b7dcab7ecbec3e5d",
-    "lastmod": "2026-12-24"
-  },
-  "https://watch.al/en/shop/philippe-lauren-pl2435-5.html": {
-    "fp": "eac5a7390413bdaabf3f8eb96e776267b40b413640b9e6a4c2f2cb8ba522b2c6",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/philippe-lauren-pl2924-2.html": {
@@ -596,11 +588,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/philippe-lauren-steel-octagon-arabic.html": {
-    "fp": "b096f2f66e1ab13f60c6ccfec8bab65c5a48da26e870fa4c9778b84c3fc76e49",
+    "fp": "8d156c660aad3468cc627e8dd4ee6af8fb573d8c3185868ab0838f289d4ee759",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/polotime-gold-crystal.html": {
-    "fp": "12e92105e98d9850ef8d34aa5ee9f5aea3fc2d513c5f2377e0fb6e648380fde2",
+    "fp": "3dbdedd85b0f6035c2aa8a10e1deb4b88cd6ebd90ad8124d3b5e48cfcba440fc",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/pulsar-crystal-chronograph.html": {
@@ -608,11 +600,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/romanson-bh3054gbr.html": {
-    "fp": "a57c7fcbf70326916ad656172965f19c0fe4144398e7e14f2ce72eb568802ff9",
+    "fp": "57702bc872605a66afde75136ef132d77e6baa11643a781335ec324f6af1e9a0",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/starking-bm-664.html": {
-    "fp": "a94ffd51a3524d9074fdb6af341c1fa121f639823f9b7769acf6883dcbfd0929",
+    "fp": "85cee61ecc704d3e44dda5b44f031aa4fa426eb2b5e40f0ed2f3d60f5cc255c8",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-1.html": {
@@ -621,10 +613,6 @@
   },
   "https://watch.al/en/shop/watch-10.html": {
     "fp": "06a10cf5f9023033c914f08a41191b7597257c579b6717cf751dbbf37e587da6",
-    "lastmod": "2026-12-24"
-  },
-  "https://watch.al/en/shop/watch-11.html": {
-    "fp": "651a9ee6badb451253d6d7c5f4834cd4e122fe014248a96b5ca44c1b7a1ae006",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-12.html": {
@@ -664,7 +652,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-20.html": {
-    "fp": "399cc2eafffad38db2f473f49ec5785912c348d9f9462b77649903b3f0373c99",
+    "fp": "6f644d2f8e5c5e0e62f6444c34173fa7fb6333c801a9534f7322b93644ee9243",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-21.html": {
@@ -672,7 +660,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-22.html": {
-    "fp": "25c7955015116e33879c7e4e7909de5df15487cb99e7390246de5a07c98a5d30",
+    "fp": "a902ad173cc352393729593fc46cebb2743d46eaf4e8cbc3512389153adea8d5",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-23.html": {
@@ -692,11 +680,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-27.html": {
-    "fp": "a2e7e9a52360c28a88dfb69b6848981223f05ba781ab5905dea375f1cf20e34d",
+    "fp": "bed395680281a6a95b0a0f99c7d416090974cfdaed78a69ac262d61803ef7604",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-28.html": {
-    "fp": "cdf0dc8be0832159b1c93eac30da7f32fb8ac69d44b8c170d8e54af1777b8e9b",
+    "fp": "f4e89194dc4877e9497b507767e615ac3267b1072476f554e33c78da4866bffd",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/en/shop/watch-3.html": {
@@ -728,7 +716,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/": {
-    "fp": "9942840f6d1f52fac6ad0bff603e38ec7b06f332e2e7ee29f8220be646d99263",
+    "fp": "553ce9c2d2109e44960d0667f4c74e5b1c6522200e0049e49b1418f9ca182fab",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/about.html": {
@@ -760,7 +748,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/blog/comprare-orologio-instagram-albania.html": {
-    "fp": "30873f33fafdedd7b06c7cc534c6870c1c6dfe3cf003a0ad80d8bb3adfe22c9a",
+    "fp": "dcaa39b92507eadd397fd3dd3751aeabbe8971ec605796327d6fc906fda80394",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/blog/comprare-orologio-senza-provare.html": {
@@ -872,8 +860,8 @@
     "lastmod": "2026-12-07"
   },
   "https://watch.al/it/blog/orologi-quadrante-blu-albania.html": {
-    "fp": "88fd27cf6123e38a891b9a96d7b310bbed620c43bd8be8880a3927bce758f567",
-    "lastmod": "2026-12-07"
+    "fp": "ca7d0eadee72bd5b254a37e46070421db75aef6d79e6f58e27a421e2ea388747",
+    "lastmod": "2026-12-24"
   },
   "https://watch.al/it/blog/orologi-sotto-10000-lek.html": {
     "fp": "29039573030b71e72e206b6ae7f78e87bf1adbfc67b2505a960a119517c0c34e",
@@ -1044,7 +1032,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/": {
-    "fp": "5c6ef0310b679918b6a185589eadedefedb68d822ac07da747c5a73d299254f7",
+    "fp": "4d44a9580c3494f431c7e8f789f3ab8b9f31916fc3c0f5b9d86cd8006fe2c002",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/belonni-collection.html": {
@@ -1056,7 +1044,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/bigotti-bg1-10409-5.html": {
-    "fp": "30e298c779f17b988aff636c81fca9e2bc206162650ee83eef226c01b94a4fd8",
+    "fp": "e2d76326f81b04cee71ca602e66faa68945bdccae1802a7ab3e63adebf968ae4",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/bigotti-bg1-10416-2.html": {
@@ -1112,11 +1100,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/brand/navimarine.html": {
-    "fp": "a0da0069f5ea1558826f39ee1716c1ab834fc21764c0479ecacea8d012bb906b",
+    "fp": "40f38e224660b12542853a8b301975ce7a5b06b82a34719ba9eef4ecc5df8dc7",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/brand/philippe-lauren.html": {
-    "fp": "e3c70bbbd16b9664fddc1416265b2fa7626cc9de4e5bc1a103e06667a7dff5b7",
+    "fp": "0b63b54c3d56e2b60fc99fe49ca49293750bc021909c2349f783f7244654a3ad",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/brand/polotime.html": {
@@ -1168,7 +1156,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/daniel-klein-14165.html": {
-    "fp": "bb393b8da82f5c03c5e9394bf688ddab8226eeec4a1d91ae70233a16cfafba48",
+    "fp": "b8cde50febc1009ac3e10fc0a58c1b0a90e1f6446625653860c4b1fc6c9be5cd",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/daniel-klein-14173.html": {
@@ -1236,7 +1224,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/navimarine-001808-col07.html": {
-    "fp": "1833900d8b2b84d6fbafbb8b8e365975e7d15d3ffd4449a9f880954526d8456d",
+    "fp": "bb5832505d1d7bcd71b44228ea4d93e1af9dd691e0136dc723011a1891e74c10",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/navimarine-navi-s046-col4.html": {
@@ -1264,7 +1252,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/navimarine-steel-5atm-blue.html": {
-    "fp": "9672ccb4336ccdf2454fb2d998ffccb56986fba8804f6da0f9ed70deb94658e2",
+    "fp": "7e069c2cfdf1c04bcf82c357f63df73a95144ecdc96926d64a4c34b3d4735f7c",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/new.html": {
@@ -1299,16 +1287,8 @@
     "fp": "2f14c910a77b3d906bcc3ba24ee2322dafd56e54fc535a7fc810fe7afd3c1a52",
     "lastmod": "2026-12-24"
   },
-  "https://watch.al/it/shop/philippe-lauren-pl2427-5.html": {
-    "fp": "46eb8e3d985c8fe62c3f11bab48b4fe6a07d246d857d021543ca98679bb81cfb",
-    "lastmod": "2026-12-24"
-  },
   "https://watch.al/it/shop/philippe-lauren-pl2435-2.html": {
     "fp": "b676cd206c9bc4829329849e706ed5c9dff4867750fbb02ec34ffa39c28b2d4d",
-    "lastmod": "2026-12-24"
-  },
-  "https://watch.al/it/shop/philippe-lauren-pl2435-5.html": {
-    "fp": "2a00a993f30c90129f678a9788f3aea9b68e67f9e857ba049f5de92390bd9ff9",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/philippe-lauren-pl2924-2.html": {
@@ -1320,11 +1300,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/philippe-lauren-steel-octagon-arabic.html": {
-    "fp": "b9ffeba0b9dab2b727f38959ffaff9090d94ff9f780e306e16dc9b096d5bffea",
+    "fp": "0064a4ee349bb4caca43fba1e0687a590526a3098fbd5f420dd4dd9ebb900437",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/polotime-gold-crystal.html": {
-    "fp": "ee4138611c61892be5e44db1390f5b61f95884745fd954611df21729cd719dba",
+    "fp": "558787464045a5ecfb450125beb76625008fc080ab37fbc781ce56451b41b70e",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/pulsar-crystal-chronograph.html": {
@@ -1332,11 +1312,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/romanson-bh3054gbr.html": {
-    "fp": "114a4fb445c214687a02c65ddf155dad8ed116dbff2a3d290754795a17b0188b",
+    "fp": "2b32897ed8b01b17ad9865c3166b4a71a343b8815c4aa4bf1986bf1b2455878b",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/starking-bm-664.html": {
-    "fp": "74df6d1d5a2ac5a96cc4c332e8554097ba7788b9a7db5c5fbfb731062fd262a2",
+    "fp": "2e0758666fc01aa56d09a581922a9a0d24447001404fa385a25dff453027214b",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-1.html": {
@@ -1345,10 +1325,6 @@
   },
   "https://watch.al/it/shop/watch-10.html": {
     "fp": "4c53f7d122229057faffaa469dddc6c48a0c0f992059332cbd3d875791fd6c5c",
-    "lastmod": "2026-12-24"
-  },
-  "https://watch.al/it/shop/watch-11.html": {
-    "fp": "7a7bd6cbba1c5f31fbea8250ba344d085d42fd16594e9bc0e08e5583439af049",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-12.html": {
@@ -1388,7 +1364,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-20.html": {
-    "fp": "d4bf44edf477c875fa368ed62852d0eab26978dff954c4af7ca22a811df3ae94",
+    "fp": "3d2fafc4b987b06752facde8507919c4b47e3b8c8e77976df597ed6bc037cae8",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-21.html": {
@@ -1396,7 +1372,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-22.html": {
-    "fp": "bb4fd4c5d14f580eb79e74937fc4016a0a3a4e85a339b08052752de37f4a2bd3",
+    "fp": "787d73be7a0691ff2cebf7f04b1253463e9ef564a4460d3046a57cac5e31bbd3",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-23.html": {
@@ -1416,11 +1392,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-27.html": {
-    "fp": "f0ce2ab761ed9aeb046ad8a59a205de2f4f32c94e5bc13019e4f65d2c61493f5",
+    "fp": "1607f23435c119be2b654bd395eb1ab5a88a6c186601541f099b84b9ff155d39",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-28.html": {
-    "fp": "541bb13be46647e2e91a112cfedaac1b218f665c00bb7cda0cd3469ca5259fc0",
+    "fp": "731720c23abc31d4d3c82d5cb75fa119e1136eb73f33e1c8def244e088e5d27c",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/it/shop/watch-3.html": {
@@ -1452,7 +1428,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/": {
-    "fp": "3d8a8f2f8f664921eb9c92ac416945ea2d9b5de17b31c625ee040074bba8d499",
+    "fp": "85ef6a326d1a1fe6d66d19e4be89cef7aeddc3678f003e424e4f228f1d09b9c6",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/about.html": {
@@ -1472,7 +1448,7 @@
     "lastmod": "2026-12-07"
   },
   "https://watch.al/sq/blog/blej-ore-instagram-shqiperi.html": {
-    "fp": "5357d0db273161cccbcb8d3c361a3209bf623340adc6da706d271323907805d1",
+    "fp": "c6d6bc0b84f5b7eb74374c8829d751140f8995bbf196e56f1529a01a433389e3",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/blog/blej-ore-pa-e-provuar.html": {
@@ -1632,8 +1608,8 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/blog/ore-me-kadran-blu-shqiperi.html": {
-    "fp": "1ad54e4dae06abdad542b34aebba8a5d1562eeb572773150f304b587e94ecc6c",
-    "lastmod": "2026-12-07"
+    "fp": "bcc1d6464628d1cc1a147fc4c77b2e87a675d068696d811769a33b6f409706f8",
+    "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/blog/ore-nen-10000-leke.html": {
     "fp": "9f8f6229841e4e57ca5934e12f32c6923cfa949731f96c00d77289e9529a0d04",
@@ -1768,7 +1744,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/": {
-    "fp": "5b7b04e3dc5cbd551dea3cd96417be46cb718cbd5b7797b46c4c4361781cd0b9",
+    "fp": "338113bc5757e07594f8f70712cc51d740a2625e3d749e08202775c89f4762ac",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/belonni-collection.html": {
@@ -1780,7 +1756,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/bigotti-bg1-10409-5.html": {
-    "fp": "a423b2c704ef254c5708abb0b113f5871ba57e3eedabbb7a55e183c5f692dd2a",
+    "fp": "e56939f99b82cdd30df6449e7d958d12b2d1e8365c51f6ffe090cac7202420a1",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/bigotti-bg1-10416-2.html": {
@@ -1836,11 +1812,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/brand/navimarine.html": {
-    "fp": "09757e0dd1a1b5565bbb3e873aadcb15fe8ce7248a76bdd953ccad575db9c419",
+    "fp": "ac2ffa6102ad4074d5e491dfd2583ef6cf7aa94b78c8e06d5437835c1ab4fe26",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/brand/philippe-lauren.html": {
-    "fp": "abf0e53ea53fa955d2ff6ed56034cedcee128b92606aa95577fc7ab2c91684af",
+    "fp": "eb9bf53b9b7a5ff5f964db32ef4f6f1ebb01b0970fd799daabd90fed8a5a5615",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/brand/polotime.html": {
@@ -1892,7 +1868,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/daniel-klein-14165.html": {
-    "fp": "1956ef52681078a5c1a2041c5a0aa2513cedf5a8ff3d41e31df55ac0a07e76cd",
+    "fp": "881bdb0c4a4ec86299eabac1bd558c992a922903b74bce72ea974e66869aa009",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/daniel-klein-14173.html": {
@@ -1960,7 +1936,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/navimarine-001808-col07.html": {
-    "fp": "2f52932f02760db33b80e683a4f184af06a116d0547125fe59bc6d97d118d465",
+    "fp": "1bc74f1878e2e732cc53d4e7291e6db11998d716334560aced605a57d328519a",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/navimarine-navi-s046-col4.html": {
@@ -1988,7 +1964,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/navimarine-steel-5atm-blue.html": {
-    "fp": "bb2eb6cdeae01acb0879470060b4d3083b6b5ff479001c839a6ed1e6f806e762",
+    "fp": "dbc345357ba4a1eb9447637108fef886a5ea08bbea147f15ec1048b2bfaa8ffc",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/new.html": {
@@ -2023,16 +1999,8 @@
     "fp": "e4cef853fcc10db336fe200882b302be127db7e84da0ca46edb8d15eb269683f",
     "lastmod": "2026-12-24"
   },
-  "https://watch.al/sq/shop/philippe-lauren-pl2427-5.html": {
-    "fp": "5957f7c03ed3bebc63e938b2e80d20aecccbc464d60dbaa12a99243eb0169c27",
-    "lastmod": "2026-12-24"
-  },
   "https://watch.al/sq/shop/philippe-lauren-pl2435-2.html": {
     "fp": "b3c57a7108a03f1f6c8574a853755876678bba45ca7ca7106c2b158f366589c6",
-    "lastmod": "2026-12-24"
-  },
-  "https://watch.al/sq/shop/philippe-lauren-pl2435-5.html": {
-    "fp": "a2aa506f67da343f06c2a632c03d6ebbed8ff5b2ed1e76cfedbb383858b8a901",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/philippe-lauren-pl2924-2.html": {
@@ -2044,11 +2012,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/philippe-lauren-steel-octagon-arabic.html": {
-    "fp": "25045911bf6de1aef9964a80be77ff6c5d1fe4b59ed6064b5f280d374705e6ba",
+    "fp": "6e4eaaf765bee2f532a2b05dd05173f149290e6f4091aaf70192391d0efc911e",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/polotime-gold-crystal.html": {
-    "fp": "52525ed7d76604ba6b938a3e8f0344eb5f92b89013c38d050ad931bbcd814039",
+    "fp": "3463f4a07f35c59911f2ac58ff3ce1fd6ad145f2f4a0db6a40f139ffec2a1008",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/pulsar-crystal-chronograph.html": {
@@ -2056,11 +2024,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/romanson-bh3054gbr.html": {
-    "fp": "982ded7664b2cff68de7e140480b90ac2e191947ccfcecf545a13eb8e85b5f10",
+    "fp": "1b195dfc0eb7d89066314f72ff57359faa74cc4f93c5de5c4ea734179b6753fc",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/starking-bm-664.html": {
-    "fp": "10bc04c98e9420b85ae6c631b163f4f888d55793b07825b034ed3eda5d23e166",
+    "fp": "0944c4b3c8f01f50ab880a7883940c82784d83f17c214ec8062a602a44fa057b",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-1.html": {
@@ -2069,10 +2037,6 @@
   },
   "https://watch.al/sq/shop/watch-10.html": {
     "fp": "b3ce2bac8c34e8ac518633fdd66b0ed1b13fc16b9254d0acfcc465f11fdd2b5d",
-    "lastmod": "2026-12-24"
-  },
-  "https://watch.al/sq/shop/watch-11.html": {
-    "fp": "729912e885e2f0da13af5026ef5c0d5743a668ab9892202beb60107c2bff53be",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-12.html": {
@@ -2112,7 +2076,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-20.html": {
-    "fp": "9d29373bf2d995eb1abf777ced6240c6ac530afb8642074edc51feea69abe102",
+    "fp": "30d80dd3bdebd972417e483a400cac3fe01c3f67dac832af1b66a093e0bfcfa9",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-21.html": {
@@ -2120,7 +2084,7 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-22.html": {
-    "fp": "00643493a72a54b92246fd48cffbba875777149c2a0da30510ac97f27e44efd9",
+    "fp": "a9f29c06d802cee6b9518d71fb4a0a6c8cf886ba946962f3cf797d273d06981e",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-23.html": {
@@ -2140,11 +2104,11 @@
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-27.html": {
-    "fp": "6a606f604d1bdffc4aaec5f54c855fee4790b9a27ac9355682b701e28aa46e28",
+    "fp": "0b3917cba394f48446e59f1f163f2d2dd692abe676d479597ba43f2a5cf02020",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-28.html": {
-    "fp": "e89ef81a3825aaf3e3f938640b9d587b7495f8af718dc10ebc8a18dd36fa7b95",
+    "fp": "7c5a29e9ca8c6cae36a91653fad4eeb86c6a2803c117655fb5135eae176d80de",
     "lastmod": "2026-12-24"
   },
   "https://watch.al/sq/shop/watch-3.html": {

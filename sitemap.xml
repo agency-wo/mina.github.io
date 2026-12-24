@@ -885,46 +885,6 @@
       <image:loc>https://watch.al/images/watches/navimarine-nm232-04.webp</image:loc>
     </image:image>
   </url>
-  <!-- shop/watch-11.html - Navimarine Gold Tone Multifunction -->
-  <url>
-    <loc>https://watch.al/en/shop/watch-11.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/watch-11.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/navimarine-navi-009-col6.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://watch.al/it/shop/watch-11.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/watch-11.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/navimarine-navi-009-col6.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://watch.al/sq/shop/watch-11.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/watch-11.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/watch-11.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/navimarine-navi-009-col6.webp</image:loc>
-    </image:image>
-  </url>
   <!-- shop/watch-12.html - Navimarine Steel Champagne Roman Crystal -->
   <url>
     <loc>https://watch.al/en/shop/watch-12.html</loc>
@@ -2125,46 +2085,6 @@
       <image:loc>https://watch.al/images/watches/philippe-lauren-pl2427-1.webp</image:loc>
     </image:image>
   </url>
-  <!-- shop/philippe-lauren-pl2435-5.html - Philippe Lauren Black Chronograph -->
-  <url>
-    <loc>https://watch.al/en/shop/philippe-lauren-pl2435-5.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/philippe-lauren-pl2435-5.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/philippe-lauren-pl2435-5.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://watch.al/it/shop/philippe-lauren-pl2435-5.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/philippe-lauren-pl2435-5.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/philippe-lauren-pl2435-5.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://watch.al/sq/shop/philippe-lauren-pl2435-5.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/philippe-lauren-pl2435-5.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/philippe-lauren-pl2435-5.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/philippe-lauren-pl2435-5.webp</image:loc>
-    </image:image>
-  </url>
   <!-- shop/philippe-lauren-pl2435-2.html - Philippe Lauren Steel Chronograph -->
   <url>
     <loc>https://watch.al/en/shop/philippe-lauren-pl2435-2.html</loc>
@@ -2443,46 +2363,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/daniel-klein-14243.html"/>
     <image:image>
       <image:loc>https://watch.al/images/watches/daniel-klein-14243.webp</image:loc>
-    </image:image>
-  </url>
-  <!-- shop/philippe-lauren-pl2427-5.html - Philippe Lauren Black Square Chronograph -->
-  <url>
-    <loc>https://watch.al/en/shop/philippe-lauren-pl2427-5.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/philippe-lauren-pl2427-5.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/philippe-lauren-pl2427-5.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://watch.al/it/shop/philippe-lauren-pl2427-5.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/philippe-lauren-pl2427-5.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/philippe-lauren-pl2427-5.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://watch.al/sq/shop/philippe-lauren-pl2427-5.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://watch.al/it/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://watch.al/sq/shop/philippe-lauren-pl2427-5.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://watch.al/en/shop/philippe-lauren-pl2427-5.html"/>
-    <image:image>
-      <image:loc>https://watch.al/images/watches/philippe-lauren-pl2427-5.webp</image:loc>
     </image:image>
   </url>
   <!-- shop/philippe-lauren-pl2392-4.html - Philippe Lauren Gold Square Crystal -->
@@ -4459,7 +4339,7 @@
   <!-- blog/blue-dial-watches-albania.html -->
   <url>
     <loc>https://watch.al/en/blog/blue-dial-watches-albania.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/blue-dial-watches-albania.html"/>
@@ -4469,7 +4349,7 @@
   </url>
   <url>
     <loc>https://watch.al/it/blog/orologi-quadrante-blu-albania.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/blue-dial-watches-albania.html"/>
@@ -4479,7 +4359,7 @@
   </url>
   <url>
     <loc>https://watch.al/sq/blog/ore-me-kadran-blu-shqiperi.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://watch.al/en/blog/blue-dial-watches-albania.html"/>
