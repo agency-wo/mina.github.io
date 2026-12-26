@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="it" href="https://watch.al/it/legal/cookies.html">
   <link rel="alternate" hreflang="x-default" href="https://watch.al/en/legal/cookies.html">
   <title>Cookie Policy - Iglisi Watch</title>
-  <meta name="description" content="Cookie Policy for Iglisi Watch (watch.al) - what cookies and storage items we use, and how to manage them.">
+  <meta name="description" content="Every cookie and stored item on watch.al by name, when it is set and for how long, and how to change your choice.">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="https://watch.al/favicon.png">
   <link rel="stylesheet" href="/shared.css?v=61">
@@ -189,133 +189,47 @@ button{text-transform:none;-webkit-appearance:button;background-color:transparen
       </p>
 
       <h1>Cookie Policy</h1>
-      <p class="legal-meta">Last updated: 21 March 2026</p>
+      <p class="legal-meta">Last updated: 26 December 2026</p>
 
-      <p>This Cookie Policy explains how <strong>Iglisi Watch</strong> (watch.al) uses cookies and similar storage technologies when you visit our website. We believe in minimal, transparent data practices - this website is designed from the ground up to respect your privacy.</p>
+      <p>watch.al sets no advertising cookies until you press <strong>Accept</strong>. This page lists everything the site can store in your browser, by name, and lets you change your choice.</p>
+      <p><button type="button" class="btn-secondary" data-cookie-settings>Change my cookie choice</button></p>
 
-      <!-- 1 -->
-      <h2>1. What Are Cookies?</h2>
-      <p>Cookies are small text files that a website places on your device (computer, tablet, or smartphone) when you visit it. They are stored by your web browser and allow the website to recognise your device on return visits or remember certain preferences.</p>
-      <p>Cookies serve a variety of purposes - some are strictly necessary for a website to function, others enable the website owner to collect anonymised analytics, and others are used for advertising or cross-site tracking. This website uses only the first two categories, and our analytics tool is specifically designed not to use cookies at all.</p>
-      <p><strong>localStorage</strong> is a related browser-side storage mechanism that works similarly to cookies but stores data locally on your device only - it is never transmitted to a server as part of an HTTP request. We use localStorage for one purpose: storing your cookie consent preferences.</p>
-
-      <!-- 2 -->
-      <h2>2. How We Use Cookies</h2>
-      <p>We have built this website with a privacy-first approach. Most of our functionality is <strong>completely cookie-free</strong>:</p>
-      <ul>
-        <li>Our <strong>Cloudflare Web Analytics</strong> integration does not use any cookies or persistent storage on your device.</li>
-        <li>Our <strong>fonts, icons, and layout</strong> are served entirely from our own domain with no third-party calls on page load.</li>
-        <li>We do not run <strong>advertising networks</strong>, social media tracking pixels, or remarketing scripts.</li>
-        <li>We do not use <strong>session cookies</strong> for user authentication, as this website has no login system.</li>
-      </ul>
-      <p>The only storage item we set ourselves is a <strong>localStorage entry</strong> to remember your cookie consent choice. The only cookies that may be set on this website come from <strong>Google Maps</strong>, and only if you actively click to load the map.</p>
-
-      <!-- 3 -->
-      <h2>3. Cookies &amp; Storage Items We Use</h2>
-      <p>The following table provides a complete inventory of the cookies and browser storage items that may be set when you use this website.</p>
-
+      <h2>1. What is stored, and when</h2>
+      <p>A cookie is a small file that a site saves in your browser and receives back when you return. Browser storage is similar, but it stays on your device and is not sent with each request.</p>
       <div style="overflow-x:auto">
         <table>
           <thead>
-            <tr>
-              <th>Name / Identifier</th>
-              <th>Type</th>
-              <th>Purpose</th>
-              <th>Duration</th>
-              <th>Provider</th>
-            </tr>
+            <tr><th>Name</th><th>What it does</th><th>When it is set</th><th>How long</th><th>Whose</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td><code>iglisi_consent</code></td>
-              <td>Functional (localStorage - not a cookie)</td>
-              <td>Stores your cookie consent preferences so the consent banner does not reappear on every visit. This item is stored entirely in your browser's localStorage and is never transmitted to our servers.</td>
-              <td>1 year (or until you clear browser storage)</td>
-              <td>watch.al</td>
-            </tr>
-            <tr>
-              <td>Cloudflare Web Analytics beacon</td>
-              <td>Analytics</td>
-              <td>Sends a single, cookieless HTTP request per page view to Cloudflare's analytics endpoint. Collects aggregate, anonymised traffic statistics (page views, approximate location, device type, referrer). Does <strong>not</strong> use cookies, does <strong>not</strong> store personal data, and does <strong>not</strong> track individual users.</td>
-              <td>Session (no persistent storage)</td>
-              <td>Cloudflare, Inc.</td>
-            </tr>
-            <tr>
-              <td>Google Maps embed cookies (various)</td>
-              <td>Third-party / Consent-gated</td>
-              <td>Interactive map functionality allowing you to view our workshop location, get directions, and interact with the map. These cookies are set by Google LLC and are used by Google for analytics, personalisation, and advertising purposes in accordance with Google's own privacy policy. <strong>This embed only loads if you click "Click to load map".</strong></td>
-              <td>Session and persistent (varies; up to 2 years for some Google cookies)</td>
-              <td>Google LLC</td>
-            </tr>
+            <tr><td><code>iglisi_consent_2</code><br>browser storage</td><td>Remembers your choice, so the cookie bar does not come back on every page</td><td>When you press Accept or Decline</td><td>12 months, then we ask again</td><td>watch.al</td></tr>
+            <tr><td><code>preferredLang</code><br>browser storage</td><td>Remembers the language you chose</td><td>When you use the language button</td><td>Until you clear it</td><td>watch.al</td></tr>
+            <tr><td><code>_fbp</code><br>cookie</td><td>Lets Meta recognise your browser, to measure and show our ads</td><td>Only after Accept</td><td>90 days</td><td>Meta</td></tr>
+            <tr><td><code>_fbc</code><br>cookie</td><td>Records that you came from one of our ads</td><td>Only after Accept, if you came from an ad</td><td>90 days</td><td>Meta</td></tr>
+            <tr><td>Cookies on facebook.com</td><td>Used by Meta for its own services and advertising</td><td>Only after Accept</td><td>Set by Meta</td><td>Meta</td></tr>
+            <tr><td>Cookies on google.com</td><td>Used by Google for the map and its own services</td><td>Only after you press Load the map</td><td>Set by Google</td><td>Google</td></tr>
           </tbody>
         </table>
       </div>
+      <p>The first two rows are needed for the site to respect what you chose, so they do not depend on consent.</p>
 
-      <div class="info-box">
-        <p><strong>Note on the Google Maps embed:</strong> Until you click the "Click to load map" button, no connection is made to Google's servers from our website, and Google sets no cookies on your device. The map placeholder is rendered locally. Your choice to load the map constitutes consent for Google to process data in accordance with its privacy policy.</p>
-      </div>
-
-      <!-- 4 -->
-      <h2>4. Cookie Consent &amp; Your Choices</h2>
-      <p>When you first visit watch.al, a cookie consent banner is displayed at the bottom of the page. The banner explains what storage we use and gives you the following options:</p>
+      <h2>2. Your choice</h2>
       <ul>
-        <li><strong>Accept all:</strong> You consent to the use of the Cloudflare Web Analytics beacon and, if you choose to load it, Google Maps cookies.</li>
-        <li><strong>Reject / Decline:</strong> The Cloudflare analytics beacon will not be loaded. The Google Maps embed will remain hidden until you explicitly click to load it (at which point Google's cookies may be set regardless of your analytics preference).</li>
-        <li><strong>Cookie Settings / Customise:</strong> You can granularly choose which categories of non-essential cookies you accept.</li>
+        <li><strong>Accept:</strong> the Meta pixel loads. It tells Meta which pages and watches you open and whether you press a contact button.</li>
+        <li><strong>Decline:</strong> the Meta pixel does not load. The site works the same.</li>
+        <li><strong>Nothing pressed:</strong> the same as Decline, until you choose.</li>
       </ul>
-      <p>Your preference is saved in <strong>localStorage</strong> under the key <code>iglisi_consent</code>. This is technically not a cookie - it lives only on your device and is never sent to our servers. It is used solely so we do not show you the consent banner on every page load.</p>
-      <p>You may change your preferences at any time (see Section 6 below).</p>
+      <p>To change your mind, use the button above or the <strong>Cookie settings</strong> link at the bottom of the site. If you decline after having accepted, the pixel stops and we delete <code>_fbp</code> and <code>_fbc</code> from your browser. Cookies that Meta or Google set on their own sites are deleted in your browser settings.</p>
 
-      <!-- 5 -->
-      <h2>5. Managing Cookies in Your Browser</h2>
-      <p>You can control, restrict, or delete cookies at any time through your browser settings. Note that if you delete or block certain cookies, some parts of the website (such as the Google Maps embed) may not function as expected.</p>
+      <h2>3. What runs without cookies</h2>
+      <p>Cloudflare Web Analytics counts visits on every page, whatever you choose on the cookie bar. It sets no cookies, stores nothing on your device and gives us totals only. We rely on our legitimate interest in improving the site, and you can object by writing to us.</p>
+      <p>Fonts and icons come from watch.al itself.</p>
 
-      <h3>Google Chrome</h3>
-      <p>Go to <strong>Settings &rarr; Privacy and security &rarr; Cookies and other site data</strong>. You can block all third-party cookies, clear existing cookies, or manage exceptions per site. <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome cookie help</a>.</p>
+      <h2>4. Deleting cookies in your browser</h2>
+      <p>Each browser explains how: <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a>, <a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer">Firefox</a>, <a href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a>, <a href="https://support.microsoft.com/en-us/windows/microsoft-edge-browsing-data-and-privacy-bb8174ba-9d73-dcf2-9b4a-c582b4e640dd" target="_blank" rel="noopener noreferrer">Edge</a>.</p>
 
-      <h3>Mozilla Firefox</h3>
-      <p>Go to <strong>Settings &rarr; Privacy &amp; Security</strong>. Under "Cookies and Site Data" you can clear data, set Enhanced Tracking Protection, or manage exceptions. <a href="https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer" target="_blank" rel="noopener noreferrer">Firefox cookie help</a>.</p>
-
-      <h3>Apple Safari</h3>
-      <p>Go to <strong>Safari &rarr; Settings (or Preferences) &rarr; Privacy</strong>. You can block all cookies or manage website data individually. <a href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari cookie help</a>.</p>
-
-      <h3>Microsoft Edge</h3>
-      <p>Go to <strong>Settings &rarr; Cookies and site permissions &rarr; Cookies and data stored</strong>. You can block third-party cookies and manage individual site permissions. <a href="https://support.microsoft.com/en-us/windows/microsoft-edge-browsing-data-and-privacy-bb8174ba-9d73-dcf2-9b4a-c582b4e640dd" target="_blank" rel="noopener noreferrer">Edge cookie help</a>.</p>
-
-      <h3>Clearing localStorage</h3>
-      <p>To clear our <code>iglisi_consent</code> localStorage entry manually, open your browser's Developer Tools (usually by pressing <kbd>F12</kbd>), navigate to the <strong>Application</strong> (Chrome/Edge) or <strong>Storage</strong> (Firefox) tab, select <strong>Local Storage</strong> &rarr; <strong>https://watch.al</strong>, and delete the <code>iglisi_consent</code> entry. This will cause the consent banner to reappear on your next visit.</p>
-
-      <!-- 6 -->
-      <h2>6. Withdrawing Consent</h2>
-      <p>You can withdraw or change your cookie consent at any time without affecting the lawfulness of processing that took place before withdrawal. To do so:</p>
-      <ul>
-        <li>Click the <strong>cookie settings icon</strong> (typically a shield or cookie icon) displayed at the bottom-left corner of any page on watch.al, or</li>
-        <li>Click the <strong>"Cookie Settings"</strong> link in the footer of any page.</li>
-      </ul>
-      <p>This will reopen the cookie preference panel, allowing you to review and update your choices. Your new preferences will be saved immediately and the <code>iglisi_consent</code> entry in localStorage will be updated accordingly.</p>
-      <p>You may also withdraw consent for Google Maps at any time by simply not clicking the "Click to load map" button on pages that feature the map. If you have already loaded the map in a previous session, you can clear Google's cookies using your browser settings as described in Section 5.</p>
-
-      <!-- 7 -->
-      <h2>7. Cloudflare Web Analytics - A Privacy-First Note</h2>
-      <p>We want to be transparent about our choice of analytics tool. Many websites use Google Analytics or similar services that track individual users across sessions and sites using persistent cookies. We have deliberately chosen <strong>Cloudflare Web Analytics</strong> instead, for the following reasons:</p>
-      <ul>
-        <li><strong>No cookies:</strong> Cloudflare Web Analytics is entirely cookieless. It does not place any identifier on your device.</li>
-        <li><strong>No cross-site tracking:</strong> It cannot follow you across different websites or build a profile of your browsing habits.</li>
-        <li><strong>No personal data:</strong> IP addresses are not logged by the analytics system. Device data is used only to generate aggregate counts (e.g., "30% of visitors use mobile devices") and is not stored as personal data.</li>
-        <li><strong>Aggregate data only:</strong> We see only high-level statistics such as total page views, top pages, referrer sources, and approximate geographic distribution. We never see data about individual visitors.</li>
-        <li><strong>Privacy by design:</strong> This tool was specifically designed to be compliant with privacy regulations without requiring cookie consent banners for analytics purposes.</li>
-      </ul>
-      <p>For full details on how Cloudflare processes data, please review <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a>.</p>
-
-      <!-- 8 -->
-      <h2>8. Contact</h2>
-      <p>If you have any questions about our use of cookies or this Cookie Policy, please contact us:</p>
-      <ul>
-        <li><strong>Email:</strong> <a href="mailto:iglisi@watch.al">iglisi@watch.al</a></li>
-        <li><strong>Phone:</strong> <a href="tel:+355676360510">+355 67 636 0510</a></li>
-        <li><strong>Address:</strong> Rruga Aleksander Goga, Durrës 2002, Albania</li>
-      </ul>
-      <p>You may also refer to our full <a href="/en/legal/privacy.html">Privacy Policy</a> for more information on how we handle personal data more broadly.</p>
+      <h2>5. Contact</h2>
+      <p>Questions go to <a href="mailto:iglisi@watch.al">iglisi@watch.al</a> or <a href="tel:+355676360510">+355 67 636 0510</a>. The <a href="/en/legal/privacy.html">Privacy Policy</a> covers everything else we do with your details, and your rights.</p>
 
     </div>
   </main>

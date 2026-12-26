@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="it" href="https://watch.al/it/legal/cookies.html">
   <link rel="alternate" hreflang="x-default" href="https://watch.al/en/legal/cookies.html">
   <title>Politika e Cookie-ve - Iglisi Watch</title>
-  <meta name="description" content="Politika e cookie-ve për watch.al - si përdorim cookie-t dhe teknologjitë e ngjashme në faqen e Iglisi Watch.">
+  <meta name="description" content="Çdo cookie dhe e dhënë e ruajtur në watch.al me emër, kur vendoset dhe sa zgjat, dhe si ta ndryshoni zgjedhjen.">
   <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/webp" href="https://watch.al/favicon.webp?v=2">
   <link rel="manifest" href="/manifest.json">
@@ -177,108 +177,48 @@ button{text-transform:none;-webkit-appearance:button;background-color:transparen
   <div class="legal-container">
     <a href="/sq/" class="text-sm gold" style="display:inline-block;margin-bottom:1.5rem;">← Kthehu në faqen kryesore</a>
     <h1>Politika e Cookie-ve</h1>
-    <p class="legal-meta">Përditësuar: 21 Prill 2026</p>
+    <p class="legal-meta">Përditësuar: 26 dhjetor 2026</p>
 
-    <h2>1. Çfarë Janë Cookie-t</h2>
-    <p>Cookie-t janë skedarë teksti të vegjël që vendosen në pajisjen tuaj (kompjuter, telefon, tablet) kur vizitoni një faqe interneti. Ato ndihmojnë faqet të funksionojnë si duhet, të mbajnë mend preferencat tuaja dhe të mbledhin informacion statistikor mbi mënyrën si vizitorët ndërveprojnë me faqen.</p>
-    <p>Përveç cookie-ve klasikë, ekzistojnë edhe teknologji të ngjashme si ruajtja lokale (<em>localStorage</em>) dhe ruajtja e sesionit (<em>sessionStorage</em>) të shfletuesit, të cilat shërbejnë për qëllime analoge.</p>
+    <p>watch.al nuk vendos cookie reklamash derisa të shtypni <strong>Prano</strong>. Kjo faqe rendit me emër gjithçka që faqja mund të ruajë në shfletuesin tuaj dhe ju lejon ta ndryshoni zgjedhjen.</p>
+    <p><button type="button" class="btn-secondary" data-cookie-settings>Ndrysho zgjedhjen për cookie-t</button></p>
 
-    <h2>2. Si i Përdorim Cookie-t dhe Teknologjitë e Ngjashme</h2>
-    <p>Faqja watch.al është projektuar me qëllimin e minimizimit të gjurmimit. <strong>Nuk</strong> përdorim cookie-t reklamuese, gjurmuese ose të palëve të treta për profiling. Teknologjitë e ruajtjes që ne përdorim kanë vetëm qëllime funksionale dhe analitike të anonimizuara:</p>
-    <ul>
-      <li><strong>Ruajtja lokale (localStorage)</strong> - për të mbajtur mend preferencat tuaja mbi cookie-t dhe gjuhën e zgjedhur</li>
-      <li><strong>Cloudflare beacon</strong> - për analitikë të agreguar dhe anonime të faqes, pa gjurmim individual</li>
-      <li><strong>Google Maps</strong> - aktivizohet vetëm pas dhënies së pëlqimit tuaj të shprehur</li>
-    </ul>
-
-    <h2>3. Tabela e Cookie-ve dhe Ruajtjes Lokale</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Emri / Identifikuesi</th>
-          <th>Lloji</th>
-          <th>Qëllimi</th>
-          <th>Afati</th>
-          <th>Ofruesi</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>iglisi_consent</code></td>
-          <td>localStorage</td>
-          <td>Ruan zgjedhjen tuaj lidhur me cookie-t (pranuar / refuzuar) dhe gjuhën e preferuar</td>
-          <td>1 vit</td>
-          <td>watch.al (vendas)</td>
-        </tr>
-        <tr>
-          <td>Cloudflare beacon</td>
-          <td>Skript analitik (pa cookie)</td>
-          <td>Statistika anonime dhe agregate mbi vizitorët: numri i faqeve të vizituara, koha e ngarkimit, lloji i pajisjes - pa identifikues personalë</td>
-          <td>Sesion / agregar</td>
-          <td>Cloudflare Inc.</td>
-        </tr>
-        <tr>
-          <td>Google Maps</td>
-          <td>Cookie të palëve të treta (me pëlqim)</td>
-          <td>Shfaqja e hartës interaktive të vendndodhjes sonë; Google mund të vendosë cookie-t e vet nëse klikoni mbi hartë</td>
-          <td>Sipas politikës së Google</td>
-          <td>Google LLC</td>
-        </tr>
-      </tbody>
-    </table>
-    <p><strong>Nuk</strong> vendosim cookie-t të reklamimit (si Google AdSense, Meta Pixel), cookie-t e rrjeteve sociale (si butonat "Like" të ngarkuar automatikisht), ose cookie-t e gjurmimit ndër-faqe.</p>
-
-    <h2>4. Pëlqimi dhe Zgjedhjet Tuaja</h2>
-    <p>Kur vizitoni faqen watch.al për herë të parë, shfaqet një njoftim i cookie-ve që ju lejon të:</p>
-    <ul>
-      <li><strong>Pranoni</strong> të gjitha cookie-t dhe teknologjitë e ngjashme (duke përfshirë Google Maps)</li>
-      <li><strong>Refuzoni</strong> cookie-t jo-thelbësorë - faqja do të vazhdojë të funksionojë normalisht; vetëm Google Maps nuk do të ngarkohet</li>
-    </ul>
-    <p>Zgjedhja juaj ruhet në <code>iglisi_consent</code> (localStorage) për një vit. Mund ta ndryshoni në çdo kohë duke ndjekur udhëzimet e seksionit 6 më poshtë.</p>
-    <div class="info-box">
-      <p><strong>Shënim i rëndësishëm:</strong> Cloudflare Web Analytics funksionon pa cookie-t gjurmuese dhe pa identifikues personalë. Ai aktivizohet pavarësisht nga zgjedhja juaj e cookie-ve, pasi bazohet mbi interesin legjitim për statistika anonime të faqes dhe nuk kërkon pëlqim individual sipas Ligjit Nr. 124/2024.</p>
+    <h2>1. Çfarë ruhet, dhe kur</h2>
+    <p>Cookie është një skedar i vogël që një faqe e ruan në shfletues dhe e merr përsëri kur ktheheni. Hapësira e shfletuesit është e ngjashme, por mbetet në pajisjen tuaj dhe nuk dërgohet me çdo kërkesë.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Emri</th><th>Për çfarë shërben</th><th>Kur vendoset</th><th>Sa zgjat</th><th>E kujt është</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>iglisi_consent_2</code><br>hapësira e shfletuesit</td><td>Mban mend zgjedhjen tuaj, që njoftimi të mos dalë në çdo faqe</td><td>Kur shtypni Prano ose Refuzo</td><td>12 muaj, pastaj pyesim përsëri</td><td>watch.al</td></tr>
+          <tr><td><code>preferredLang</code><br>hapësira e shfletuesit</td><td>Mban mend gjuhën që zgjodhët</td><td>Kur përdorni butonin e gjuhës</td><td>Derisa ta fshini</td><td>watch.al</td></tr>
+          <tr><td><code>_fbp</code><br>cookie</td><td>I lejon Meta-s të njohë shfletuesin, për të matur dhe shfaqur reklamat tona</td><td>Vetëm pasi shtypni Prano</td><td>90 ditë</td><td>Meta</td></tr>
+          <tr><td><code>_fbc</code><br>cookie</td><td>Shënon që erdhët nga një reklamë jona</td><td>Vetëm pasi shtypni Prano, nëse erdhët nga një reklamë</td><td>90 ditë</td><td>Meta</td></tr>
+          <tr><td>Cookie-t në facebook.com</td><td>I përdor Meta për shërbimet dhe reklamat e veta</td><td>Vetëm pasi shtypni Prano</td><td>E vendos Meta</td><td>Meta</td></tr>
+          <tr><td>Cookie-t në google.com</td><td>I përdor Google për hartën dhe shërbimet e veta</td><td>Vetëm pasi shtypni Hap hartën</td><td>E vendos Google</td><td>Google</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p>Dy rreshtat e parë duhen që faqja të respektojë atë që zgjodhët, prandaj nuk varen nga pëlqimi.</p>
 
-    <h2>5. Menaxhimi i Cookie-ve Nëpërmjet Shfletuesit</h2>
-    <p>Mund të kontrolloni dhe fshini cookie-t drejtpërdrejt nëpërmjet cilësimeve të shfletuesit tuaj. Udhëzimet ndryshojnë sipas shfletuesit:</p>
+    <h2>2. Zgjedhja juaj</h2>
     <ul>
-      <li><strong>Google Chrome:</strong> Cilësimet → Privatësia dhe siguria → Cookie-t dhe të dhënat e tjera të faqeve</li>
-      <li><strong>Mozilla Firefox:</strong> Cilësimet → Privatësia dhe siguria → Cookie-t dhe të dhënat e faqes</li>
-      <li><strong>Safari:</strong> Preferencat → Privatësia → Menaxho të dhënat e faqeve</li>
-      <li><strong>Microsoft Edge:</strong> Cilësimet → Cookie-t dhe lejet e faqes → Menaxho dhe fshi cookie-t</li>
+      <li><strong>Prano:</strong> pikseli i Meta-s hapet. Ai i tregon Meta-s cilat faqe dhe orë hapni dhe nëse shtypni një buton kontakti.</li>
+      <li><strong>Refuzo:</strong> pikseli i Meta-s nuk hapet. Faqja punon njësoj.</li>
+      <li><strong>Pa zgjedhur:</strong> vlen si Refuzo, derisa të zgjidhni.</li>
     </ul>
-    <p>Nëse bllokoni të gjitha cookie-t, disa funksionalitete të faqes (si harta) mund të mos funksionojnë siç duhet. Cookie-t thelbësorë funksionalë mund të jenë të nevojshëm për navigimin bazë.</p>
+    <p>Për ta ndryshuar mendimin, përdorni butonin e mësipërm ose lidhjen <strong>Cilësimet e cookie-ve</strong> në fund të faqes. Nëse refuzoni pasi keni pranuar, pikseli ndalet dhe ne i fshijmë <code>_fbp</code> dhe <code>_fbc</code> nga shfletuesi juaj. Cookie-t që Meta ose Google i vendosin në faqet e tyre fshihen nga cilësimet e shfletuesit.</p>
 
-    <h2>6. Tërheqja e Pëlqimit</h2>
-    <p>Mund të tërhiqni ose ndryshoni pëlqimin tuaj në çdo kohë duke:</p>
-    <ol>
-      <li>Fshirë localStorage-in e shfletuesit tuaj për domenin watch.al (shihni udhëzimet e shfletuesit tuaj)</li>
-      <li>Vizituar sërish faqen - njoftimi i cookie-ve do të shfaqet përsëri dhe mund të bëni zgjedhjen tuaj të re</li>
-    </ol>
-    <p>Tërheqja e pëlqimit nuk prek ligjshmërinë e çdo përpunimi të kryer para tërheqjes.</p>
+    <h2>3. Çfarë punon pa cookie</h2>
+    <p>Cloudflare Web Analytics numëron vizitat në çdo faqe, pavarësisht zgjedhjes suaj. Nuk përdor cookie, nuk ruan asgjë në pajisje dhe na jep vetëm shifra të përgjithshme. Mbështetemi te interesi ynë i ligjshëm për ta përmirësuar faqen, dhe ju mund ta kundërshtoni duke na shkruar.</p>
+    <p>Shkronjat dhe ikonat vijnë nga vetë watch.al.</p>
 
-    <h2>7. Cloudflare Web Analytics - Analitika Miqësore me Privatësinë</h2>
-    <p>Faqja watch.al zgjedh <strong>Cloudflare Web Analytics</strong> si alternativë etike ndaj Google Analytics dhe mjeteve të tjera analitike gjurmuese. Karakteristikat kryesore:</p>
-    <ul>
-      <li>Pa cookie-t gjurmuese - nuk vendos asgjë në pajisjen tuaj për qëllime analitike</li>
-      <li>Pa ndjekje individuale - nuk krijon profilin tuaj si vizitor unik</li>
-      <li>Anonimizim i plotë i adresës IP - nuk ruhet asnjë adresë IP e plotë</li>
-      <li>Pa ndarje me palë të treta për reklamim</li>
-      <li>Përputhje me sinjalet "Do Not Track" (DNT)</li>
-      <li>Të dhënat grumbullohen si statistika agregate: numri total i vizitorëve, faqet më popullore, koha mesatare e qëndrimit</li>
-    </ul>
-    <p>Ky zgjedhje reflekton angazhimin tonë ndaj privatësisë së vizitorëve duke mbajtur njëkohësisht aftësinë për të kuptuar si funksionon faqja jonë. Politika e plotë e privatësisë të Cloudflare disponohet në <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">cloudflare.com/privacypolicy</a>.</p>
+    <h2>4. Fshirja e cookie-ve nga shfletuesi</h2>
+    <p>Çdo shfletues e shpjegon si bëhet: <a href="https://support.google.com/chrome/answer/95647?hl=sq" target="_blank" rel="noopener noreferrer">Chrome</a>, <a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer">Firefox</a>, <a href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a>, <a href="https://support.microsoft.com/en-us/windows/microsoft-edge-browsing-data-and-privacy-bb8174ba-9d73-dcf2-9b4a-c582b4e640dd" target="_blank" rel="noopener noreferrer">Edge</a>.</p>
 
-    <h2>8. Kontakti</h2>
-    <p>Për çdo pyetje lidhur me cookie-t ose privatësinë tuaj në faqen watch.al:</p>
-    <div class="info-box">
-      <p><strong>Iglisi Watch</strong></p>
-      <p>Email: <a href="mailto:iglisi@watch.al">iglisi@watch.al</a></p>
-      <p>Telefon: <a href="tel:+355676360510">+355 67 636 0510</a></p>
-      <p>Adresa: Rruga Aleksander Goga, Durrës 2002, Shqipëri</p>
-      <p>Autoritet mbikëqyrës: <strong>IDPC</strong> - <a href="https://www.idp.al" target="_blank" rel="noopener noreferrer">www.idp.al</a></p>
-    </div>
-    <p>Shikoni gjithashtu <a href="/sq/legal/privacy.html">Politikën e Privatësisë</a> për informacion të plotë mbi mënyrën si mbrojtim të dhënat tuaja personale.</p>
+    <h2>5. Kontakti</h2>
+    <p>Për pyetje: <a href="mailto:iglisi@watch.al">iglisi@watch.al</a> ose <a href="tel:+355676360510">+355 67 636 0510</a>. <a href="/sq/legal/privacy.html">Politika e Privatësisë</a> shpjegon gjithçka tjetër që bëjmë me të dhënat tuaja dhe të drejtat tuaja.</p>
+
   </div>
 </main>
 

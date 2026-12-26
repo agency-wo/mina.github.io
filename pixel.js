@@ -1,46 +1,46 @@
-// [SEC-004] pixel.js — consent-gated Meta Pixel loader (consent map in the note below)
-// DOES:   loads fbevents.js ONLY after analytics consent (its own storage key or
-//         cookie.js's), fires PageView + a product ViewContent when product metas
-//         exist, and buffers [data-fb-contact] clicks made before the pixel loads
-//         so the delayed load loses nothing.
-// IN:     localStorage consent keys; product metas; [data-fb-contact] click targets
-// OUT:    fbq events after consent; builds its own banner ONLY when cookie.js's
-//         #cookie-banner is absent from the page
-// NOTES:  a denial empties the click queue — nothing buffered ever leaves the
-//         browser; returning granted visitors load the pixel on a fixed 5s delay
-//         (perf rationale inline).
-/* ── Cookie Consent + Meta Pixel ──────────────────────────────────────────
-   Consent is required before the pixel fires.
-   Preference is stored in localStorage under 'iglisi_cookie_consent':
-     'granted'  → pixel fires, banner never shown again
-     'denied'   → pixel suppressed, banner never shown again
-     (absent)   → show banner, pixel does NOT fire until user accepts
-   ──────────────────────────────────────────────────────────────────────── */
+// [SEC-004] pixel.js — the cookie bar, and the Meta Pixel that loads only behind it
+// DOES:   asks once for the Meta (Facebook) pixel, loads fbevents.js ONLY after Accept,
+//         fires PageView + a product ViewContent when product metas exist, buffers
+//         [data-fb-contact] clicks made before the pixel loads so the delayed load
+//         loses nothing, and lets the visitor change the choice on any page.
+// IN:     localStorage choice; product metas; [data-fb-contact] clicks; clicks on any
+//         [data-cookie-settings] control
+// OUT:    fbq events after consent; the bar; a "Cookie settings" control beside the
+//         cookie policy link in the footer of every page
+// NOTES:  consent law (124/2024, Art. 8) wants the question in plain words and taking
+//         it back as easy as giving it. So the bar names Facebook, and declining later
+//         stops the pixel and deletes its two cookies. A "yes" given to the earlier
+//         bars is asked again, because they never named Facebook; a "no" still counts.
+//         A denial empties the click queue: nothing buffered ever leaves the browser.
+//         The legal pages describe this file: change one and change the other.
 
 (function(){
-  var STORAGE_KEY = 'iglisi_cookie_consent';
+  var KEY = 'iglisi_consent_2', YEAR = 365 * 24 * 3600 * 1000;
 
   /* ── i18n ──────────────────────────────────────────────────────────────── */
   var path = window.location.pathname;
   var lang = path.indexOf('/it/') > -1 ? 'it' : path.indexOf('/sq/') > -1 ? 'sq' : 'en';
   var copy = {
     en: {
-      msg:     'We use cookies to improve your experience and measure how people use our site.',
+      msg:     'May we use Facebook cookies to measure our ads? You can change this at any time.',
       policy:  'Cookie policy',
       accept:  'Accept',
-      decline: 'Decline'
+      decline: 'Decline',
+      change:  'Cookie settings'
     },
     it: {
-      msg:     'Usiamo i cookie per migliorare la tua esperienza e misurare l\'utilizzo del sito.',
+      msg:     'Possiamo usare i cookie di Facebook per misurare gli annunci? Puoi cambiare idea sempre.',
       policy:  'Cookie policy',
       accept:  'Accetta',
-      decline: 'Rifiuta'
+      decline: 'Rifiuta',
+      change:  'Impostazioni cookie'
     },
     sq: {
-      msg:     'Përdorim cookie për të përmirësuar eksperiencën tuaj dhe për të matur trafikun e faqes.',
-      policy:  'Politika e cookies',
+      msg:     'A pranoni cookie-t e Facebook-ut për të matur reklamat tona? Mund ta ndryshoni kurdo.',
+      policy:  'Politika e cookie-ve',
       accept:  'Prano',
-      decline: 'Refuzo'
+      decline: 'Refuzo',
+      change:  'Cilësimet e cookie-ve'
     }
   }[lang];
 
@@ -52,7 +52,7 @@
   //         processing, fires PageView, ViewContent when product context exists,
   //         then flushes every queued Contact event.
   function loadPixel(){
-    if(window._fbPixelLoaded) return;
+    if(_denied || window._fbPixelLoaded) return;
     window._fbPixelLoaded = true;
     !function(f,b,e,v,n,t,s){
       if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -111,103 +111,146 @@
     fire('Contact', p);
   });
 
-  /* ── Check stored preference ───────────────────────────────────────────── */
-  var stored = localStorage.getItem(STORAGE_KEY);
+  /* ── The stored choice ─────────────────────────────────────────────────── */
+  // [SEC-004.c] readChoice — 'granted', 'denied' or null (ask)
+  // DOES:   returns a choice made on this bar in the last 12 months, else a refusal
+  //         given to one of the two earlier bars, else null. Unreadable storage = ask.
+  function readChoice(){
+    try{
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(d && (d.c === 'granted' || d.c === 'denied') && Date.now() - d.t < YEAR) return d.c;
+      if(localStorage.getItem('iglisi_cookie_consent') === 'denied') return 'denied';
+      var old = JSON.parse(localStorage.getItem('iglisi_consent') || 'null');
+      if(old && old.analytics === false) return 'denied';
+    }catch(e){}
+    return null;
+  }
+
+  // [SEC-004.d] choose — store the decision, act on it, take the bar away
+  // DOES:   a grant loads the pixel at once (the visitor just interacted, so TTI has
+  //         passed). A denial empties the queue, tells a loaded pixel to stop and
+  //         deletes its two cookies from every domain level they can sit on.
+  function choose(c){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({ c: c, t: Date.now() }));
+      localStorage.removeItem('iglisi_cookie_consent');
+      localStorage.removeItem('iglisi_consent');
+    }catch(e){}
+    _denied = c === 'denied';
+    if(_denied){
+      _queue.length = 0;
+      if(window.fbq) fbq('consent', 'revoke');
+      var host = location.hostname.split('.');
+      ['_fbp','_fbc'].forEach(function(n){
+        var gone = n + '=; Max-Age=0; path=/';
+        document.cookie = gone;
+        for(var i = 0; i < host.length - 1; i++) document.cookie = gone + '; domain=.' + host.slice(i).join('.');
+      });
+    } else {
+      if(window._fbPixelLoaded && window.fbq) fbq('consent', 'grant');
+      loadPixel();
+    }
+    hideBar();
+  }
+
+  /* ── The bar ───────────────────────────────────────────────────────────── */
+  // [SEC-004.e] showBar — build the bar; focusIt when the visitor asked for it
+  function showBar(focusIt){
+    if(document.getElementById('iglisi-consent')) return;
+    var bar = document.createElement('div');
+    bar.id = 'iglisi-consent';
+    bar.setAttribute('role','region');
+    bar.setAttribute('aria-label', copy.change);
+    bar.innerHTML =
+      '<p style="margin:0 0 .6rem;font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.88)">' +
+        copy.msg + ' <a href="' + policyUrl + '" style="color:#b4945c;text-decoration:underline;text-underline-offset:2px">' + copy.policy + '</a>.' +
+      '</p>' +
+      '<div style="display:flex;gap:.6rem;flex-wrap:wrap">' +
+        '<button type="button" id="iglisi-accept" style="flex:1 1 auto;min-width:80px;background:linear-gradient(145deg,#b4945c,#8c6d3f);color:#fff;border:none;padding:.5rem 1.1rem;border-radius:6px;font-size:.82rem;font-weight:700;cursor:pointer">' + copy.accept + '</button>' +
+        '<button type="button" id="iglisi-decline" style="flex:1 1 auto;min-width:80px;background:transparent;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.2);padding:.5rem 1.1rem;border-radius:6px;font-size:.82rem;font-weight:700;cursor:pointer">' + copy.decline + '</button>' +
+      '</div>';
+
+    Object.assign(bar.style, {
+      position:       'fixed',
+      bottom:         '0',
+      left:           '0',
+      right:          '0',
+      background:     '#06153b',
+      borderTop:      '1px solid rgba(180,148,92,.3)',
+      padding:        '.9rem 1.2rem',
+      zIndex:         '99998',
+      boxShadow:      '0 -4px 20px rgba(0,0,0,.35)',
+      maxWidth:       '100%',
+      boxSizing:      'border-box'
+    });
+
+    /* Offset the call bar on mobile (call bar sits at bottom on small screens) */
+    if(!document.getElementById('iglisi-consent-css')){
+      var style = document.createElement('style');
+      style.id = 'iglisi-consent-css';
+      style.textContent =
+        /* Phones (2026-12-02): one compact row, 118 -> about 60 px of a 664 px first screen; Accept and
+           Decline the same size and both readable; over the call bar while it is open. */
+        '@media(max-width:768px){#iglisi-consent{display:flex;align-items:center;gap:.6rem;'+
+          'padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px))!important}' +
+        '#iglisi-consent p{flex:1 1 auto;margin:0!important;font-size:.72rem!important;line-height:1.35!important}' +
+        '#iglisi-consent>div{flex:none;gap:.4rem!important;flex-wrap:nowrap!important}' +
+        '#iglisi-consent button{flex:none!important;min-width:4.4rem!important;min-height:40px;'+
+          'padding:.4rem .6rem!important;font-size:.78rem!important;font-weight:700!important}}' +
+        '#iglisi-decline{color:rgba(255,255,255,.9)!important;border-color:rgba(255,255,255,.5)!important}' +
+        '#iglisi-accept:hover{opacity:.88}' +
+        '#iglisi-decline:hover{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.45)}';
+      document.head.appendChild(style);
+    }
+
+    document.body.appendChild(bar);
+    var yes = document.getElementById('iglisi-accept'), no = document.getElementById('iglisi-decline');
+    yes.addEventListener('click', function(){ choose('granted'); });
+    no.addEventListener('click',  function(){ choose('denied'); });
+    if(focusIt) yes.focus();
+  }
+
+  function hideBar(){
+    var bar = document.getElementById('iglisi-consent');
+    if(!bar) return;
+    bar.id = '';
+    bar.style.transition = 'transform .3s ease, opacity .3s ease';
+    bar.style.transform  = 'translateY(100%)';
+    bar.style.opacity    = '0';
+    setTimeout(function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); }, 320);
+  }
+
+  // [SEC-004.f] addSettings — the way back to the choice, on every page
+  // DOES:   puts a "Cookie settings" button beside the footer's cookie policy link, in
+  //         that link's own look. Built here so no page can ship without it.
+  function addSettings(){
+    var a = document.querySelector('footer a[href$="/legal/cookies.html"]');
+    if(!a || a.parentNode.querySelector('[data-cookie-settings]')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-cookie-settings', '');
+    b.className = a.className;
+    b.style.cssText = 'background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;color:inherit';
+    b.textContent = copy.change;
+    a.insertAdjacentElement('afterend', b);
+  }
+  document.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('[data-cookie-settings]')) showBar(true);
+  });
+
+  /* ── Start ─────────────────────────────────────────────────────────────── */
+  var stored = readChoice();
+  _denied = stored === 'denied';
+  function start(){ addSettings(); if(!stored) showBar(false); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
   if(stored === 'granted'){
     /* Hard 5-second delay for returning visitors.
        requestIdleCallback fired at ~3-4s on throttled mobile, still inside
        the TBT measurement window. A fixed 5s setTimeout guarantees the
        138KB of Facebook scripts load and run AFTER TTI on any device.
        On real (fast) phones this is imperceptible for conversion tracking.
-       New visitors who click Accept (below) still fire immediately. */
+       New visitors who click Accept (above) still fire immediately. */
     setTimeout(loadPixel, 5000);
-    return;
   }
-  if(stored === 'denied'){ _denied = true; _queue.length = 0; return; }
-
-  /* Also honour consent recorded by cookie.js (key: 'iglisi_consent') */
-  var ck; try{ ck = JSON.parse(localStorage.getItem('iglisi_consent')); }catch(e){}
-  if(ck && ck.analytics === true){ setTimeout(loadPixel, 5000); return; }
-  if(ck && ck.analytics === false){ _denied = true; _queue.length = 0; return; }
-
-  /* If cookie.js is managing consent on this page (#cookie-banner present),
-     skip building our own banner — wait for cookie.js to fire the event. */
-  if(document.getElementById('cookie-banner')){
-    document.addEventListener('iglisi:consent', function(e){
-      if(e.detail && e.detail.analytics === true) loadPixel();
-    }, { once: true });
-    return;
-  }
-
-  /* ── Build banner ──────────────────────────────────────────────────────── */
-  var banner = document.createElement('div');
-  banner.id = 'iglisi-consent';
-  banner.setAttribute('role','dialog');
-  banner.setAttribute('aria-label','Cookie consent');
-  banner.innerHTML =
-    '<p style="margin:0 0 .6rem;font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.88)">' +
-      copy.msg + ' <a href="' + policyUrl + '" style="color:#b4945c;text-underline-offset:2px">' + copy.policy + '</a>.' +
-    '</p>' +
-    '<div style="display:flex;gap:.6rem;flex-wrap:wrap">' +
-      '<button id="iglisi-accept" style="flex:1 1 auto;min-width:80px;background:linear-gradient(145deg,#b4945c,#8c6d3f);color:#fff;border:none;padding:.5rem 1.1rem;border-radius:6px;font-size:.82rem;font-weight:700;cursor:pointer">' + copy.accept + '</button>' +
-      '<button id="iglisi-decline" style="flex:1 1 auto;min-width:80px;background:transparent;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.2);padding:.5rem 1.1rem;border-radius:6px;font-size:.82rem;cursor:pointer">' + copy.decline + '</button>' +
-    '</div>';
-
-  Object.assign(banner.style, {
-    position:       'fixed',
-    bottom:         '0',
-    left:           '0',
-    right:          '0',
-    background:     '#06153b',
-    borderTop:      '1px solid rgba(180,148,92,.3)',
-    padding:        '.9rem 1.2rem',
-    zIndex:         '99998',
-    boxShadow:      '0 -4px 20px rgba(0,0,0,.35)',
-    maxWidth:       '100%',
-    boxSizing:      'border-box'
-  });
-
-  /* Offset the call bar on mobile (call bar sits at bottom on small screens) */
-  var style = document.createElement('style');
-  style.textContent =
-    /* Phones (2026-12-02): one compact row, 118 -> about 60 px of a 664 px first screen; Accept and
-       Decline the same size and both readable; over the call bar while it is open. */
-    '@media(max-width:768px){#iglisi-consent{display:flex;align-items:center;gap:.6rem;'+
-      'padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px))!important}' +
-    '#iglisi-consent p{flex:1 1 auto;margin:0!important;font-size:.72rem!important;line-height:1.35!important}' +
-    '#iglisi-consent>div{flex:none;gap:.4rem!important;flex-wrap:nowrap!important}' +
-    '#iglisi-consent button{flex:none!important;min-width:4.4rem!important;min-height:40px;'+
-      'padding:.4rem .6rem!important;font-size:.78rem!important;font-weight:700!important}}' +
-    '#iglisi-decline{color:rgba(255,255,255,.9)!important;border-color:rgba(255,255,255,.5)!important}' +
-    '#iglisi-accept:hover{opacity:.88}' +
-    '#iglisi-decline:hover{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.45)}';
-  document.head.appendChild(style);
-
-  // [SEC-004.c] dismiss — record the banner decision and act on it
-  // DOES:   persists granted/denied, empties the queue on denial, slides the banner
-  //         away, and on a grant loads the pixel immediately (no 5s delay: the
-  //         visitor just interacted, TTI has passed).
-  function dismiss(choice){
-    localStorage.setItem(STORAGE_KEY, choice);
-    if(choice === 'denied'){ _denied = true; _queue.length = 0; }
-    banner.style.transition = 'transform .3s ease, opacity .3s ease';
-    banner.style.transform  = 'translateY(100%)';
-    banner.style.opacity    = '0';
-    setTimeout(function(){ if(banner.parentNode) banner.parentNode.removeChild(banner); }, 320);
-    if(choice === 'granted') loadPixel();
-  }
-
-  document.addEventListener('DOMContentLoaded', function(){
-    document.body.appendChild(banner);
-    document.getElementById('iglisi-accept').addEventListener('click',  function(){ dismiss('granted'); });
-    document.getElementById('iglisi-decline').addEventListener('click', function(){ dismiss('denied'); });
-  });
-
-  /* If DOM already ready (script loaded late) */
-  if(document.readyState !== 'loading'){
-    document.body.appendChild(banner);
-    document.getElementById('iglisi-accept').addEventListener('click',  function(){ dismiss('granted'); });
-    document.getElementById('iglisi-decline').addEventListener('click', function(){ dismiss('denied'); });
-  }
-
 })();

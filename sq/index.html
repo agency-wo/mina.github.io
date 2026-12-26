@@ -926,7 +926,6 @@ a.trust-stat-link:hover{transform:translateY(-3px)}
   .watch-card-footer .watch-price span { font-size: .7rem !important; }
 }
 </style>
-  <link rel="preconnect" href="https://www.google.com" crossorigin>
   <link rel="stylesheet" href="/shared.css?v=61">
 
   <!-- STRUCTURED DATA -->
@@ -2029,13 +2028,11 @@ a.trust-stat-link:hover{transform:translateY(-3px)}
           </div>
           <div>
             <div class="map-wrapper" style="cursor:default">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2991.418269398786!2d19.4431676!3d41.3201564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134fd18602527253%3A0x8ae611f6da018076!2sOrendreqes%20%26%20Kopje%20Celsash%20Igli!5e0!3m2!1sen!2s!4v1700000000000"
-                title="Vendndodhja e Iglisi Watch në Google Maps"
-                loading="lazy"
-                allowfullscreen
-                referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
+              <div class="map-placeholder">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <button type="button" class="btn-primary" data-map-load="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2991.418269398786!2d19.4431676!3d41.3201564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134fd18602527253%3A0x8ae611f6da018076!2sOrendreqes%20%26%20Kopje%20Celsash%20Igli!5e0!3m2!1sen!2s!4v1700000000000" data-map-title="Vendndodhja e Iglisi Watch në Google Maps">Hap hartën</button>
+                <p>Google do të shohë adresën tuaj IP dhe mund të vendosë cookie.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -2074,5 +2071,6 @@ a.trust-stat-link:hover{transform:translateY(-3px)}
   <script src="/watch-effects.js?v=7" nonce="aWdsaXNpd2F0Y2g4" defer></script>
   <script src="/watch-effects-init.js?v=3" nonce="aWdsaXNpd2F0Y2g4" defer></script>
   <script src="/shared.js?v=26" nonce="aWdsaXNpd2F0Y2g4" defer></script>
+  <script src="/map.js" defer></script>
 </body>
 </html>
