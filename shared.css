@@ -277,6 +277,7 @@ button{text-transform:none;-webkit-appearance:button;background-color:transparen
 .article-container li{margin-bottom:.5rem}
 .article-container a{color:var(--accent-gold-accessible);text-decoration:underline;text-underline-offset:2px}
 .article-container a:hover{color:var(--accent-gold)}
+.article-container .cta-card strong{color:#fff}
 .article-container a.btn-gold,.article-container a.btn-outline{color:#fff;text-decoration:none}
 .article-container a.btn-outline:hover{color:var(--accent-gold)}
 /* ── ARTICLE NAV REDESIGN ───────────────────────────────────────────────── */

@@ -273,7 +273,12 @@ SHOP_INDEX_RE = re.compile(r'href="/(en|it|sq)/shop/"')
 # href. It is opt-in per card, so the hand-written cards that say something better than
 # anything derived are left alone.
 CTA_SHOP_RE = re.compile(
-    r'(<a data-cta-shop href=")[^"]*("[^>]*class="btn-outline"[^>]*>)[^<]*(</a>)')
+    r'(<a data-cta-shop href=")[^"]*("[^>]*class="btn-(?:outline|gold)"[^>]*>)(\s*(?:<i\b[^>]*></i>\s*)?)[^<]*(</a>)')
+# A hand-written card button whose watch has SOLD is adopted: marked, its aria-label dropped (the
+# visible label names the watch), then maintained like the rest. Until 2026-12-27 those stayed on the
+# sold watch: 13 cards pointed at a Casio A159WA, a Belonni and a Bigotti nobody could buy.
+SOLD_BTN_RE = re.compile(
+    r'<a href="/(?:en|it|sq)/shop/([a-z0-9-]+)\.html"([^>]*class="btn-(?:outline|gold)"[^>]*)>')
 
 # A bare WhatsApp button: no text=, so it opens an empty chat.
 # The optional marker in the middle is not decoration. Five gift articles ship
@@ -340,9 +345,11 @@ def fix_actions(t, lang, prod_href, prod_label=""):
     # a watch their own page no longer offers. The marker is opt-in per card so the
     # hand-written anchor text of the others is left alone, per the house rule to match
     # the anchor text and never the href.
+    acts2 = SOLD_BTN_RE.sub(lambda b: b.group(0) if not by_id.get(b.group(1), {}).get("sold") else
+                            f'<a data-cta-shop href="{prod_href}"' + re.sub(r'\s+aria-label="[^"]*"', "", b.group(2)) + ">", acts2)
     acts2, n_shop = CTA_SHOP_RE.subn(
-        rf"\g<1>{prod_href}\g<2>{LABEL[lang].format(n=prod_label)}\g<3>", acts2)
-    if "data-cta-shop" in acts and not n_shop:
+        rf"\g<1>{prod_href}\g<2>\g<3>{LABEL[lang].format(n=prod_label)}\g<4>", acts2)
+    if "data-cta-shop" in acts2 and not n_shop:
         raise SystemExit("cta-shop marker present but not rewritten; the card's shape "
                          "drifted from CTA_SHOP_RE. Five gift articles once shipped a "
                          "button that opened a blank chat exactly this way.")

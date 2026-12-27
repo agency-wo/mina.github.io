@@ -574,7 +574,7 @@ window.WATCHES_DATA = [
     "price": 84,
     "currency": "EUR",
     "image": "/images/watches/bigotti-bg1-10154-1.webp",
-    "sold": false,
+    "sold": true,
     "added": "2026-06-03",
     "styles": [
       "sport"
