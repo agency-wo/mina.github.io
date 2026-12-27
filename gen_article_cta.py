@@ -436,7 +436,10 @@ def main():
             # consistency. A mixed file is the real bug.
             assert raw.count(b"\r\n") in (0, raw.count(b"\n")), f"{p}: mixed line endings"
             t = (raw[3:] if bom else raw).decode("utf-8")
-            if "noindex" in t:            # redirect stubs carry no CTA, correctly
+            # Skip redirect stubs only. This used to test "noindex", which also skipped the
+            # articles hidden from Google since October 2026: readers still reach those, and
+            # their buttons went on offering watches that had sold.
+            if 'http-equiv="refresh"' in t:
                 continue
             has_bridge = "data-shop-bridge" in t
             has_cta = '<div class="cta-actions">' in t

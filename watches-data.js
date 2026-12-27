@@ -1418,7 +1418,7 @@ window.WATCHES_DATA = [
     "price": 92,
     "currency": "EUR",
     "image": "/images/watches/navimarine-navi-s046-col4.webp",
-    "sold": false,
+    "sold": true,
     "added": "2026-09-07",
     "styles": [
       "dress",
