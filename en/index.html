@@ -775,6 +775,7 @@ i.promise-icon,i.faq-icon{display:inline-flex!important;align-items:center;justi
 }
 .watch-avail { display:flex; align-items:center; gap:.35rem; font-size:.72rem; font-weight:700; color:#15803d; margin-bottom:.6rem; }
 .watch-avail::before { content:""; width:6px; height:6px; border-radius:50%; background:#15803d; flex-shrink:0; }
+.watch-avail.is-sold { color:#5f5f5f; } .watch-avail.is-sold::before { background:#5f5f5f; }
 .watch-card-footer {
   display: flex;
   align-items: center;
@@ -1215,7 +1216,7 @@ a.trust-stat-link:hover{transform:translateY(-3px)}
             "@type": "Offer",
             "priceCurrency": "EUR",
             "price": "89",
-            "availability": "https://schema.org/InStock",
+            "availability": "https://schema.org/OutOfStock",
             "priceValidUntil": "2028-12-31",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
@@ -1561,14 +1562,13 @@ a.trust-stat-link:hover{transform:translateY(-3px)}
               <source srcset="/images/watches/daniel-klein-14243-nobg.webp" type="image/webp">
               <img src="/images/watches/daniel-klein-14243-nobg.webp" alt="Daniel Klein Exclusive Chronograph DK.1.14243-3" loading="lazy" width="422" height="600">
             </picture></a>
-              <span class="watch-badge">New</span>
             </div>
             <div class="watch-card-body">
               <p class="watch-brand">Daniel Klein</p>
               <h3 class="watch-model">Exclusive Chronograph</h3>
               <p class="watch-ref">DK.1.14243-3</p>
               <p class="watch-desc">Steel sport chronograph with a deep blue sunburst dial and a rotating dive-style bezel. Three subdials, luminous hands, a date window, and a solid steel bracelet.</p>
-              <span class="watch-avail">In&nbsp;stock</span>
+              <span class="watch-avail is-sold">Sold&nbsp;out</span>
               <div class="watch-card-footer">
                 <p class="watch-price">€89<span style="font-size:.78rem;color:#6b6b6b;font-weight:400"> &middot; 8,200 L</span></p>
               <a href="https://instagram.com/iglisiwatch" target="_blank" rel="noopener noreferrer" class="watch-ig-link" aria-label="See on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
@@ -1713,7 +1713,7 @@ a.trust-stat-link:hover{transform:translateY(-3px)}
         <div class="rev-head">
           <p class="rev-score">5.0</p>
           <p class="rev-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-          <p class="rev-google"><i class="fab fa-google" aria-hidden="true"></i><span data-review-count>107</span> Google reviews</p>
+          <p class="rev-google"><i class="fab fa-google" aria-hidden="true"></i><span data-review-count>108</span> Google reviews</p>
         </div>
         <div class="mini-review-grid">
           <div class="mini-review-card">

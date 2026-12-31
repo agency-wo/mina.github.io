@@ -54,8 +54,9 @@ BASE = Path(__file__).parent
 LEK_RATE = 92.25
 
 # Google reviews. ONE home. The owner reports this; nothing derives it.
-# 107 -> 106 (2026-08-03) -> 104 (2026-08-05) -> 102 (2026-08-20) -> 107 (2026-11-12).
-REVIEWS = 107
+# 107 -> 106 (2026-08-03) -> 104 (2026-08-05) -> 102 (2026-08-20) -> 107 (2026-11-12) -> 108 (2026-12-31,
+# the owner's word, read on the profile the same night: 5.0 from 108).
+REVIEWS = 108
 
 # Mirrored byte for byte by group() in {en,it,sq}/shop/shop.js. Never
 # toLocaleString(): the browser's locale data decides the separator, so an
