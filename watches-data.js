@@ -671,7 +671,7 @@ window.WATCHES_DATA = [
     "price": 64,
     "currency": "EUR",
     "image": "/images/watches/daniel-klein-premium.webp",
-    "sold": false,
+    "sold": true,
     "added": "2026-06-25",
     "styles": [
       "dress",
